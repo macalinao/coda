@@ -55,14 +55,14 @@
     "@macalinao/codama-renderers-js-esm": "workspace:^",
     "@macalinao/codama-renderers-markdown": "workspace:^",
     "codama": "catalog:",
-    "commander": "^15.0.0",
+    "commander": "^15.1.0",
     "glob": "^13.0.6",
     "ws": "catalog:"
   },
   "devDependencies": {
     "@macalinao/tsconfig": "catalog:",
     "@types/bun": "catalog:",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "typescript": "catalog:",
     "tsdown": "catalog:"
   }
