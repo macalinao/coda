@@ -418,6 +418,25 @@
     "limit": "12 KB"
   },
   {
+    "name": "streamflow: one instruction",
+    "path": "clients/streamflow/dist/index.js",
+    "import": "{ getWithdrawInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "750 B"
+  },
+  {
+    "name": "streamflow: entire client",
+    "path": "clients/streamflow/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "6 KB"
+  },
+  {
     "name": "svmgov: one instruction",
     "path": "clients/svmgov/dist/index.js",
     "import": "{ getCastVoteInstruction }",

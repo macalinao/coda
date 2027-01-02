@@ -412,6 +412,23 @@
         "@solana/program-client-core": "^8.5.0",
       },
     },
+    "clients/streamflow": {
+      "name": "@solana-programs/streamflow",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@macalinao/coda": "workspace:^",
+        "@macalinao/tsconfig": "catalog:",
+        "@solana/kit": "catalog:",
+        "@solana/program-client-core": "catalog:",
+        "@types/bun": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+      },
+      "peerDependencies": {
+        "@solana/kit": "^8.5.0",
+        "@solana/program-client-core": "^8.5.0",
+      },
+    },
     "clients/svmgov": {
       "name": "@solana-programs/svmgov",
       "version": "0.0.0",
@@ -1141,6 +1158,8 @@
     "@solana-programs/squads-v3": ["@solana-programs/squads-v3@workspace:clients/squads-v3"],
 
     "@solana-programs/squads-v4": ["@solana-programs/squads-v4@workspace:clients/squads-v4"],
+
+    "@solana-programs/streamflow": ["@solana-programs/streamflow@workspace:clients/streamflow"],
 
     "@solana-programs/svmgov": ["@solana-programs/svmgov@workspace:clients/svmgov"],
 
