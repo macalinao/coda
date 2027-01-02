@@ -1,0 +1,73 @@
+{
+  "programAddress": "AwyKDr1Z5BfdvK3jX1UWopyjsJSV5cq4cuJpoYLofyEn",
+  "accounts": {},
+  "instructions": {
+    "stake": {
+      "signature": "2ExHUsLcJyfrzimqvjPveeZzbtDBHDwyeazYnVQ97G2JdXhkr5f4P2vJqRHSw8jS46mDTh4cT47kvNiJ8x6Q3YLx",
+      "inner": true,
+      "accounts": [
+        {
+          "address": "A2hxMr17Kyec2Wj1jmVCg6Qhi9ZkJMDP5RxzKBoddLC8",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "address": "51Rk3nLBxwqAvo1Cv5auu7EsjtWXH1esLdBNY4tJg1bq",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "address": "8K7cy1jsghhQ53PSw6Bggwmc87BPtzPvwwrWJ84Lc9oH",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "address": "51Rk3nLBxwqAvo1Cv5auu7EsjtWXH1esLdBNY4tJg1bq",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "address": "he1iusunGwqrNtafDtLdhsUQDFvo13z9sUa36PauBtk",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "address": "StakeConfig11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "address": "GovER5Lthms3bLBqWub97yVrMmEogzX7xNjdXpPPCVZw",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "address": "Stake11111111111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "address": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "address": "SysvarRent111111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "address": "SysvarC1ock11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "address": "SysvarStakeHistory1111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "ceb0ca12c8d1b36c0000ab904100000000"
+    }
+  }
+}

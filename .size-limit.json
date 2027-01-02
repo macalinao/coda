@@ -532,6 +532,25 @@
     "limit": "9.5 KB"
   },
   {
+    "name": "validator-dao: one instruction",
+    "path": "clients/validator-dao/dist/index.js",
+    "import": "{ getStakeInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "750 B"
+  },
+  {
+    "name": "validator-dao: entire client",
+    "path": "clients/validator-dao/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "1.5 KB"
+  },
+  {
     "name": "voter-stake-registry: one instruction",
     "path": "clients/voter-stake-registry/dist/index.js",
     "import": "{ getDepositInstruction }",
