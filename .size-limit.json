@@ -190,6 +190,25 @@
     "limit": "18.5 KB"
   },
   {
+    "name": "spl-name-service: one instruction",
+    "path": "clients/spl-name-service/dist/index.js",
+    "import": "{ getTransferInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "450 B"
+  },
+  {
+    "name": "spl-name-service: entire client",
+    "path": "clients/spl-name-service/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "3 KB"
+  },
+  {
     "name": "spl-stake-pool: one instruction",
     "path": "clients/spl-stake-pool/dist/index.js",
     "import": "{ getDepositStakeInstruction }",
