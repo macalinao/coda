@@ -41,6 +41,7 @@ import {
   type ReadonlySignerAccount,
   type ReadonlyUint8Array,
   type WritableAccount,
+  type WritableSignerAccount,
 } from "@solana/kit";
 import {
   getAccountMetaFactory,
@@ -76,8 +77,12 @@ export type CreateProposalInstruction<
   TAccountSystemProgram extends string | AccountMeta<string> =
     "11111111111111111111111111111111",
   TAccountRealmConfig extends string | AccountMeta<string> = string,
-  TAccountVoterWeightRecord extends string | AccountMeta<string> = string,
-  TAccountProposalDepositAccount extends string | AccountMeta<string> = string,
+  TAccountVoterWeightRecord extends string | AccountMeta<string> | undefined =
+    undefined,
+  TAccountProposalDepositAccount extends
+    | string
+    | AccountMeta<string>
+    | undefined = undefined,
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
 > = Instruction<TProgram> &
   InstructionWithData<ReadonlyUint8Array> &
@@ -103,7 +108,7 @@ export type CreateProposalInstruction<
             AccountSignerMeta<TAccountGovernanceAuthority>
         : TAccountGovernanceAuthority,
       TAccountPayer extends string
-        ? ReadonlySignerAccount<TAccountPayer> &
+        ? WritableSignerAccount<TAccountPayer> &
             AccountSignerMeta<TAccountPayer>
         : TAccountPayer,
       TAccountSystemProgram extends string
@@ -112,12 +117,20 @@ export type CreateProposalInstruction<
       TAccountRealmConfig extends string
         ? ReadonlyAccount<TAccountRealmConfig>
         : TAccountRealmConfig,
-      TAccountVoterWeightRecord extends string
-        ? WritableAccount<TAccountVoterWeightRecord>
-        : TAccountVoterWeightRecord,
-      TAccountProposalDepositAccount extends string
-        ? ReadonlyAccount<TAccountProposalDepositAccount>
-        : TAccountProposalDepositAccount,
+      ...(TAccountVoterWeightRecord extends undefined
+        ? []
+        : [
+            TAccountVoterWeightRecord extends string
+              ? WritableAccount<TAccountVoterWeightRecord>
+              : TAccountVoterWeightRecord,
+          ]),
+      ...(TAccountProposalDepositAccount extends undefined
+        ? []
+        : [
+            TAccountProposalDepositAccount extends string
+              ? WritableAccount<TAccountProposalDepositAccount>
+              : TAccountProposalDepositAccount,
+          ]),
       ...TRemainingAccounts,
     ]
   >;
@@ -335,7 +348,7 @@ export function getCreateProposalInstruction<
       : programAddressInput.address;
 
   // Account meta helper.
-  const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
+  const getAccountMeta = getAccountMetaFactory(programAddress, "omitted");
 
   // Original accounts.
   const originalAccounts = {
@@ -369,7 +382,7 @@ export function getCreateProposalInstruction<
       isSigner: true,
       isWritable: false,
     },
-    payer: { value: input.payer ?? null, isSigner: true, isWritable: false },
+    payer: { value: input.payer ?? null, isSigner: true, isWritable: true },
     systemProgram: {
       value: input.systemProgram ?? null,
       isSigner: false,
@@ -388,7 +401,7 @@ export function getCreateProposalInstruction<
     proposalDepositAccount: {
       value: input.proposalDepositAccount ?? null,
       isSigner: false,
-      isWritable: false,
+      isWritable: true,
     },
   };
   const accounts = originalAccounts as Record<
@@ -418,7 +431,7 @@ export function getCreateProposalInstruction<
       getAccountMeta("realmConfig", accounts.realmConfig),
       getAccountMeta("voterWeightRecord", accounts.voterWeightRecord),
       getAccountMeta("proposalDepositAccount", accounts.proposalDepositAccount),
-    ],
+    ].filter(<T>(x: T | undefined): x is T => x !== undefined),
     data: getCreateProposalInstructionDataEncoder().encode(
       args as CreateProposalInstructionDataArgs,
     ),
@@ -514,12 +527,12 @@ export function parseCreateProposalInstruction<
     InstructionWithAccounts<TAccountMetas> &
     InstructionWithData<ReadonlyUint8Array>,
 ): ParsedCreateProposalInstruction<TProgram, TAccountMetas> {
-  if (instruction.accounts.length < 11) {
+  if (instruction.accounts.length < 9) {
     throw new SolanaError(
       SOLANA_ERROR__PROGRAM_CLIENTS__INSUFFICIENT_ACCOUNT_METAS,
       {
         actualAccountMetas: instruction.accounts.length,
-        expectedAccountMetas: 11,
+        expectedAccountMetas: 9,
       },
     );
   }
@@ -529,11 +542,11 @@ export function parseCreateProposalInstruction<
     accountIndex += 1;
     return accountMeta;
   };
+  let optionalAccountsRemaining = instruction.accounts.length - 9;
   const getNextOptionalAccount = () => {
-    const accountMeta = getNextAccount();
-    return accountMeta.address === SPL_GOVERNANCE_PROGRAM_ADDRESS
-      ? undefined
-      : accountMeta;
+    if (optionalAccountsRemaining === 0) return undefined;
+    optionalAccountsRemaining -= 1;
+    return getNextAccount();
   };
   return {
     programAddress: instruction.programAddress,

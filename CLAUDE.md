@@ -176,6 +176,8 @@ export default defineConfig({
 });
 ```
 
+All the programs are rendered into one flat module, so names which several programs share overwrite each other. Rename them with `updateAccountsVisitor`, `updateInstructionsVisitor`, and `updateDefinedTypesVisitor`, whose keys can be scoped as `"program.node"`. See [governance-program-library](https://github.com/macalinao/coda/tree/master/clients/governance-program-library), which prefixes every name with its program.
+
 ### Multiple IDL Configuration with Array
 
 You can also explicitly list IDL files:
@@ -265,6 +267,10 @@ Tasks are defined in turbo.json:
 3. **Add package.json**: Include build (`"build": "tsdown"`) and codegen scripts
 4. **Generate client**: Run `bun run codegen`
 5. **Build**: Run `bun run build`
+6. **Verify**: Decode real accounts, and check every PDA against a real address. CI cannot detect wrong seeds or an outdated IDL. Keep small fixtures in `tests/` (see `clients/spl-governance/tests/`)
+7. **Add size budgets**: Add two entries to `.size-limit.json` and a row to `apps/docs/content/docs/tree-shaking.mdx`
+
+Anchor expects the program ID in place of an unused optional account, and generated clients send it by default. Programs that read optional accounts by position need `optionalAccountStrategy: "omitted"` instead (see `clients/spl-governance/coda.config.ts`).
 
 No per-package `tsdown.config.ts` is needed — tsdown walks up to the shared root `tsdown.config.ts`.
 

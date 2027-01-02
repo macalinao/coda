@@ -8,12 +8,12 @@
 
 import {
   combineCodec,
-  getAddressDecoder,
-  getAddressEncoder,
+  fixDecoderSize,
+  fixEncoderSize,
+  getBytesDecoder,
+  getBytesEncoder,
   getStructDecoder,
   getStructEncoder,
-  getU8Decoder,
-  getU8Encoder,
   SOLANA_ERROR__PROGRAM_CLIENTS__INSUFFICIENT_ACCOUNT_METAS,
   SolanaError,
   transformEncoder,
@@ -23,12 +23,10 @@ import {
   type FixedSizeCodec,
   type FixedSizeDecoder,
   type FixedSizeEncoder,
-  type HasAddress,
   type Instruction,
   type InstructionWithAccounts,
   type InstructionWithData,
   type ReadonlyAccount,
-  type ReadonlySignerAccount,
   type ReadonlyUint8Array,
   type WritableAccount,
   type WritableSignerAccount,
@@ -41,19 +39,21 @@ import {
   type ResolvedInstructionAccount,
   type ResolvedInstructionAccountMeta,
 } from "@solana/program-client-core";
-import { SPL_GOVERNANCE_PROGRAM_ADDRESS } from "../programs/index.ts";
+import { REALM_VOTER_PROGRAM_ADDRESS } from "../programs/index.ts";
 
-export const ADD_REQUIRED_SIGNATORY_DISCRIMINATOR = 29;
+export const REALM_VOTER_CREATE_MAX_VOTER_WEIGHT_RECORD_DISCRIMINATOR: ReadonlyUint8Array =
+  new Uint8Array([182, 70, 243, 119, 162, 176, 38, 248]);
 
-export function getAddRequiredSignatoryDiscriminatorBytes(): ReadonlyUint8Array {
-  return getU8Encoder().encode(ADD_REQUIRED_SIGNATORY_DISCRIMINATOR);
+export function getRealmVoterCreateMaxVoterWeightRecordDiscriminatorBytes(): ReadonlyUint8Array {
+  return fixEncoderSize(getBytesEncoder(), 8).encode(
+    REALM_VOTER_CREATE_MAX_VOTER_WEIGHT_RECORD_DISCRIMINATOR,
+  );
 }
 
-export type AddRequiredSignatoryInstruction<
-  TProgram extends string = typeof SPL_GOVERNANCE_PROGRAM_ADDRESS,
-  TAccountGovernanceAccount extends string | AccountMeta<string> = string,
-  TAccountRequiredSignatoryAccount extends string | AccountMeta<string> =
-    string,
+export type RealmVoterCreateMaxVoterWeightRecordInstruction<
+  TProgram extends string = typeof REALM_VOTER_PROGRAM_ADDRESS,
+  TAccountRegistrar extends string | AccountMeta<string> = string,
+  TAccountMaxVoterWeightRecord extends string | AccountMeta<string> = string,
   TAccountPayer extends string | AccountMeta<string> = string,
   TAccountSystemProgram extends string | AccountMeta<string> =
     "11111111111111111111111111111111",
@@ -62,15 +62,14 @@ export type AddRequiredSignatoryInstruction<
   InstructionWithData<ReadonlyUint8Array> &
   InstructionWithAccounts<
     [
-      TAccountGovernanceAccount extends string
-        ? WritableSignerAccount<TAccountGovernanceAccount> &
-            AccountSignerMeta<TAccountGovernanceAccount>
-        : TAccountGovernanceAccount,
-      TAccountRequiredSignatoryAccount extends string
-        ? WritableAccount<TAccountRequiredSignatoryAccount>
-        : TAccountRequiredSignatoryAccount,
+      TAccountRegistrar extends string
+        ? ReadonlyAccount<TAccountRegistrar>
+        : TAccountRegistrar,
+      TAccountMaxVoterWeightRecord extends string
+        ? WritableAccount<TAccountMaxVoterWeightRecord>
+        : TAccountMaxVoterWeightRecord,
       TAccountPayer extends string
-        ? ReadonlySignerAccount<TAccountPayer> &
+        ? WritableSignerAccount<TAccountPayer> &
             AccountSignerMeta<TAccountPayer>
         : TAccountPayer,
       TAccountSystemProgram extends string
@@ -80,72 +79,62 @@ export type AddRequiredSignatoryInstruction<
     ]
   >;
 
-export type AddRequiredSignatoryInstructionData = {
-  discriminator: number;
-  signatory: Address;
+export type RealmVoterCreateMaxVoterWeightRecordInstructionData = {
+  discriminator: ReadonlyUint8Array;
 };
 
-export type AddRequiredSignatoryInstructionDataArgs = {
-  signatory: Address | HasAddress;
-};
+export type RealmVoterCreateMaxVoterWeightRecordInstructionDataArgs = {};
 
-export function getAddRequiredSignatoryInstructionDataEncoder(): FixedSizeEncoder<AddRequiredSignatoryInstructionDataArgs> {
+export function getRealmVoterCreateMaxVoterWeightRecordInstructionDataEncoder(): FixedSizeEncoder<RealmVoterCreateMaxVoterWeightRecordInstructionDataArgs> {
   return transformEncoder(
-    getStructEncoder([
-      ["discriminator", getU8Encoder()],
-      ["signatory", getAddressEncoder()],
-    ]),
+    getStructEncoder([["discriminator", fixEncoderSize(getBytesEncoder(), 8)]]),
     (value) => ({
       ...value,
-      discriminator: ADD_REQUIRED_SIGNATORY_DISCRIMINATOR,
+      discriminator: REALM_VOTER_CREATE_MAX_VOTER_WEIGHT_RECORD_DISCRIMINATOR,
     }),
   );
 }
 
-export function getAddRequiredSignatoryInstructionDataDecoder(): FixedSizeDecoder<AddRequiredSignatoryInstructionData> {
+export function getRealmVoterCreateMaxVoterWeightRecordInstructionDataDecoder(): FixedSizeDecoder<RealmVoterCreateMaxVoterWeightRecordInstructionData> {
   return getStructDecoder([
-    ["discriminator", getU8Decoder()],
-    ["signatory", getAddressDecoder()],
+    ["discriminator", fixDecoderSize(getBytesDecoder(), 8)],
   ]);
 }
 
-export function getAddRequiredSignatoryInstructionDataCodec(): FixedSizeCodec<
-  AddRequiredSignatoryInstructionDataArgs,
-  AddRequiredSignatoryInstructionData
+export function getRealmVoterCreateMaxVoterWeightRecordInstructionDataCodec(): FixedSizeCodec<
+  RealmVoterCreateMaxVoterWeightRecordInstructionDataArgs,
+  RealmVoterCreateMaxVoterWeightRecordInstructionData
 > {
   return combineCodec(
-    getAddRequiredSignatoryInstructionDataEncoder(),
-    getAddRequiredSignatoryInstructionDataDecoder(),
+    getRealmVoterCreateMaxVoterWeightRecordInstructionDataEncoder(),
+    getRealmVoterCreateMaxVoterWeightRecordInstructionDataDecoder(),
   );
 }
 
-export type AddRequiredSignatoryInput<
-  TAccountGovernanceAccount extends InstructionSignerInput =
-    InstructionSignerInput,
-  TAccountRequiredSignatoryAccount extends InstructionAccountInput =
+export type RealmVoterCreateMaxVoterWeightRecordInput<
+  TAccountRegistrar extends InstructionAccountInput = InstructionAccountInput,
+  TAccountMaxVoterWeightRecord extends InstructionAccountInput =
     InstructionAccountInput,
   TAccountPayer extends InstructionSignerInput = InstructionSignerInput,
   TAccountSystemProgram extends InstructionAccountInput =
     InstructionAccountInput,
 > = {
-  /** The Governance account the config is for */
-  governanceAccount: TAccountGovernanceAccount;
-  requiredSignatoryAccount: TAccountRequiredSignatoryAccount;
+  registrar: TAccountRegistrar;
+  maxVoterWeightRecord: TAccountMaxVoterWeightRecord;
   payer: TAccountPayer;
   systemProgram?: TAccountSystemProgram;
-  signatory: AddRequiredSignatoryInstructionDataArgs["signatory"];
 };
 
-export function getAddRequiredSignatoryInstruction<
-  TAccountGovernanceAccount extends InstructionSignerInput,
-  TAccountRequiredSignatoryAccount extends InstructionAccountInput,
+export function getRealmVoterCreateMaxVoterWeightRecordInstruction<
+  TAccountRegistrar extends InstructionAccountInput,
+  TAccountMaxVoterWeightRecord extends InstructionAccountInput,
   TAccountPayer extends InstructionSignerInput,
   TAccountSystemProgram extends InstructionAccountInput,
-  TProgramAddress extends Address = typeof SPL_GOVERNANCE_PROGRAM_ADDRESS,
+  TProgramAddress extends Address = typeof REALM_VOTER_PROGRAM_ADDRESS,
 >(
-  input: AddRequiredSignatoryInput<
-    TAccountGovernanceAccount,
-    TAccountRequiredSignatoryAccount,
+  input: RealmVoterCreateMaxVoterWeightRecordInput<
+    TAccountRegistrar,
+    TAccountMaxVoterWeightRecord,
     TAccountPayer,
     TAccountSystemProgram
   >,
@@ -155,15 +144,15 @@ export function getAddRequiredSignatoryInstruction<
       | { readonly address: TProgramAddress }
       | undefined;
   },
-): AddRequiredSignatoryInstruction<
+): RealmVoterCreateMaxVoterWeightRecordInstruction<
   TProgramAddress,
   ResolvedInstructionAccountMeta<
-    TAccountGovernanceAccount,
-    InstructionAccountInputAddress<TAccountGovernanceAccount>
+    TAccountRegistrar,
+    InstructionAccountInputAddress<TAccountRegistrar>
   >,
   ResolvedInstructionAccountMeta<
-    TAccountRequiredSignatoryAccount,
-    InstructionAccountInputAddress<TAccountRequiredSignatoryAccount>
+    TAccountMaxVoterWeightRecord,
+    InstructionAccountInputAddress<TAccountMaxVoterWeightRecord>
   >,
   ResolvedInstructionAccountMeta<
     TAccountPayer,
@@ -176,7 +165,7 @@ export function getAddRequiredSignatoryInstruction<
 > {
   // Program address.
   const programAddressInput =
-    config?.programAddress ?? SPL_GOVERNANCE_PROGRAM_ADDRESS;
+    config?.programAddress ?? REALM_VOTER_PROGRAM_ADDRESS;
   const programAddress =
     typeof programAddressInput === "string"
       ? programAddressInput
@@ -187,17 +176,17 @@ export function getAddRequiredSignatoryInstruction<
 
   // Original accounts.
   const originalAccounts = {
-    governanceAccount: {
-      value: input.governanceAccount ?? null,
-      isSigner: true,
-      isWritable: true,
+    registrar: {
+      value: input.registrar ?? null,
+      isSigner: false,
+      isWritable: false,
     },
-    requiredSignatoryAccount: {
-      value: input.requiredSignatoryAccount ?? null,
+    maxVoterWeightRecord: {
+      value: input.maxVoterWeightRecord ?? null,
       isSigner: false,
       isWritable: true,
     },
-    payer: { value: input.payer ?? null, isSigner: true, isWritable: false },
+    payer: { value: input.payer ?? null, isSigner: true, isWritable: true },
     systemProgram: {
       value: input.systemProgram ?? null,
       isSigner: false,
@@ -209,9 +198,6 @@ export function getAddRequiredSignatoryInstruction<
     ResolvedInstructionAccount
   >;
 
-  // Original args.
-  const args = { ...input };
-
   // Resolve default values.
   if (!accounts.systemProgram.value) {
     accounts.systemProgram.value =
@@ -220,27 +206,24 @@ export function getAddRequiredSignatoryInstruction<
 
   return Object.freeze({
     accounts: [
-      getAccountMeta("governanceAccount", accounts.governanceAccount),
-      getAccountMeta(
-        "requiredSignatoryAccount",
-        accounts.requiredSignatoryAccount,
-      ),
+      getAccountMeta("registrar", accounts.registrar),
+      getAccountMeta("maxVoterWeightRecord", accounts.maxVoterWeightRecord),
       getAccountMeta("payer", accounts.payer),
       getAccountMeta("systemProgram", accounts.systemProgram),
     ],
-    data: getAddRequiredSignatoryInstructionDataEncoder().encode(
-      args as AddRequiredSignatoryInstructionDataArgs,
+    data: getRealmVoterCreateMaxVoterWeightRecordInstructionDataEncoder().encode(
+      {},
     ),
     programAddress,
-  } as AddRequiredSignatoryInstruction<
+  } as RealmVoterCreateMaxVoterWeightRecordInstruction<
     TProgramAddress,
     ResolvedInstructionAccountMeta<
-      TAccountGovernanceAccount,
-      InstructionAccountInputAddress<TAccountGovernanceAccount>
+      TAccountRegistrar,
+      InstructionAccountInputAddress<TAccountRegistrar>
     >,
     ResolvedInstructionAccountMeta<
-      TAccountRequiredSignatoryAccount,
-      InstructionAccountInputAddress<TAccountRequiredSignatoryAccount>
+      TAccountMaxVoterWeightRecord,
+      InstructionAccountInputAddress<TAccountMaxVoterWeightRecord>
     >,
     ResolvedInstructionAccountMeta<
       TAccountPayer,
@@ -253,29 +236,31 @@ export function getAddRequiredSignatoryInstruction<
   >);
 }
 
-export type ParsedAddRequiredSignatoryInstruction<
-  TProgram extends string = typeof SPL_GOVERNANCE_PROGRAM_ADDRESS,
+export type ParsedRealmVoterCreateMaxVoterWeightRecordInstruction<
+  TProgram extends string = typeof REALM_VOTER_PROGRAM_ADDRESS,
   TAccountMetas extends readonly AccountMeta[] = readonly AccountMeta[],
 > = {
   programAddress: Address<TProgram>;
   accounts: {
-    /** The Governance account the config is for */
-    governanceAccount: TAccountMetas[0];
-    requiredSignatoryAccount: TAccountMetas[1];
+    registrar: TAccountMetas[0];
+    maxVoterWeightRecord: TAccountMetas[1];
     payer: TAccountMetas[2];
     systemProgram: TAccountMetas[3];
   };
-  data: AddRequiredSignatoryInstructionData;
+  data: RealmVoterCreateMaxVoterWeightRecordInstructionData;
 };
 
-export function parseAddRequiredSignatoryInstruction<
+export function parseRealmVoterCreateMaxVoterWeightRecordInstruction<
   TProgram extends string,
   TAccountMetas extends readonly AccountMeta[],
 >(
   instruction: Instruction<TProgram> &
     InstructionWithAccounts<TAccountMetas> &
     InstructionWithData<ReadonlyUint8Array>,
-): ParsedAddRequiredSignatoryInstruction<TProgram, TAccountMetas> {
+): ParsedRealmVoterCreateMaxVoterWeightRecordInstruction<
+  TProgram,
+  TAccountMetas
+> {
   if (instruction.accounts.length < 4) {
     throw new SolanaError(
       SOLANA_ERROR__PROGRAM_CLIENTS__INSUFFICIENT_ACCOUNT_METAS,
@@ -294,12 +279,12 @@ export function parseAddRequiredSignatoryInstruction<
   return {
     programAddress: instruction.programAddress,
     accounts: {
-      governanceAccount: getNextAccount(),
-      requiredSignatoryAccount: getNextAccount(),
+      registrar: getNextAccount(),
+      maxVoterWeightRecord: getNextAccount(),
       payer: getNextAccount(),
       systemProgram: getNextAccount(),
     },
-    data: getAddRequiredSignatoryInstructionDataDecoder().decode(
+    data: getRealmVoterCreateMaxVoterWeightRecordInstructionDataDecoder().decode(
       instruction.data,
     ),
   };

@@ -1,5 +1,5 @@
 {
-  "version": "3.1.1",
+  "version": "3.1.7",
   "name": "spl_governance",
   "instructions": [
     {
@@ -73,6 +73,15 @@
           "isOptional": true,
           "docs": [
             "The account to hold the council tokens.\n    PDA seeds: ['governance',realm,council_mint]\n    "
+          ]
+        },
+        {
+          "name": "councilTokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": true,
+          "docs": [
+            "Token program of the Council Token Mint. Defaults to tokenProgram"
           ]
         },
         {
@@ -190,6 +199,15 @@
           "isMut": false,
           "isSigner": false,
           "docs": ["seeds=['realm-config', realm]"]
+        },
+        {
+          "name": "governingTokenMint",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true,
+          "docs": [
+            "Governing Token Mint. Required for SPL Token 2022 mints, in which case it is followed by the extra accounts of the mint's transfer hook, if any"
+          ]
         }
       ],
       "args": [
@@ -246,6 +264,15 @@
           "isMut": false,
           "isSigner": false,
           "docs": ["seeds=['realm-config', realm]"]
+        },
+        {
+          "name": "governingTokenMint",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true,
+          "docs": [
+            "Governing Token Mint. Required for SPL Token 2022 mints, in which case it is followed by the extra accounts of the mint's transfer hook, if any"
+          ]
         }
       ],
       "args": [],
@@ -313,7 +340,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -402,7 +429,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -495,7 +522,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -518,7 +545,7 @@
         },
         {
           "name": "proposalDepositAccount",
-          "isMut": false,
+          "isMut": true,
           "isSigner": false,
           "isOptional": true,
           "docs": [
@@ -590,7 +617,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -654,7 +681,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -869,7 +896,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -1090,7 +1117,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -1180,7 +1207,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -1391,7 +1418,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true,
           "isOptional": true,
           "docs": [
@@ -1440,7 +1467,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -1466,7 +1493,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -1498,7 +1525,7 @@
         },
         {
           "name": "payer",
-          "isMut": false,
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -1624,22 +1651,288 @@
       }
     },
     {
-      "name": "addRequiredSignatory",
+      "name": "createTransactionBuffer",
+      "docs": [
+        "Creates a buffer to upload a transaction message that is too large for a single transaction"
+      ],
       "accounts": [
         {
           "name": "governanceAccount",
-          "isMut": true,
-          "isSigner": true,
-          "docs": ["The Governance account the config is for"]
+          "isMut": false,
+          "isSigner": false
         },
         {
-          "name": "requiredSignatoryAccount",
+          "name": "proposalAccount",
           "isMut": true,
           "isSigner": false
         },
         {
-          "name": "payer",
+          "name": "tokenOwnerRecord",
           "isMut": false,
+          "isSigner": false,
+          "docs": ["TokenOwnerRecord account of the Proposal owner"]
+        },
+        {
+          "name": "governanceAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": ["Governance Authority (Token Owner or Governance Delegate)"]
+        },
+        {
+          "name": "proposalTransactionBufferAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "ProposalTransactionBuffer account. PDA seeds: ['transaction_buffer', proposal, creator, buffer_index]"
+          ]
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true,
+          "docs": ["Payer, who becomes the creator of the buffer"]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "bufferIndex",
+          "type": "u8"
+        },
+        {
+          "name": "finalBufferHash",
+          "type": {
+            "array": ["u8", 32]
+          }
+        },
+        {
+          "name": "finalBufferSize",
+          "type": "u16"
+        },
+        {
+          "name": "buffer",
+          "type": "bytes"
+        }
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 29
+      }
+    },
+    {
+      "name": "extendTransactionBuffer",
+      "docs": ["Appends data to a transaction buffer"],
+      "accounts": [
+        {
+          "name": "governanceAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "proposalAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "proposalTransactionBufferAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "ProposalTransactionBuffer account. PDA seeds: ['transaction_buffer', proposal, creator, buffer_index]"
+          ]
+        },
+        {
+          "name": "creator",
+          "isMut": false,
+          "isSigner": true,
+          "docs": ["Creator of the buffer"]
+        }
+      ],
+      "args": [
+        {
+          "name": "bufferIndex",
+          "type": "u8"
+        },
+        {
+          "name": "buffer",
+          "type": "bytes"
+        }
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 30
+      }
+    },
+    {
+      "name": "closeTransactionBuffer",
+      "docs": ["Closes a transaction buffer"],
+      "accounts": [
+        {
+          "name": "governanceAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "proposalAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenOwnerRecord",
+          "isMut": false,
+          "isSigner": false,
+          "docs": ["TokenOwnerRecord account of the Proposal owner"]
+        },
+        {
+          "name": "governanceAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": ["Governance Authority (Token Owner or Governance Delegate)"]
+        },
+        {
+          "name": "proposalTransactionBufferAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "ProposalTransactionBuffer account. PDA seeds: ['transaction_buffer', proposal, creator, buffer_index]"
+          ]
+        },
+        {
+          "name": "beneficiaryAccount",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "Creator of the buffer, who receives the lamports of the closed account"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "bufferIndex",
+          "type": "u8"
+        }
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 31
+      }
+    },
+    {
+      "name": "insertVersionedTransactionFromBuffer",
+      "docs": [
+        "Inserts a versioned transaction into the Proposal from a completed transaction buffer, and closes the buffer"
+      ],
+      "accounts": [
+        {
+          "name": "governanceAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "proposalAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenOwnerRecord",
+          "isMut": false,
+          "isSigner": false,
+          "docs": ["TokenOwnerRecord account of the Proposal owner"]
+        },
+        {
+          "name": "governanceAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": ["Governance Authority (Token Owner or Governance Delegate)"]
+        },
+        {
+          "name": "proposalVersionedTransactionAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "ProposalVersionedTransaction account. PDA seeds: ['version_transaction', proposal, option_index, transaction_index]"
+          ]
+        },
+        {
+          "name": "proposalTransactionBufferAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "ProposalTransactionBuffer account. PDA seeds: ['transaction_buffer', proposal, creator, buffer_index]"
+          ]
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true,
+          "docs": ["Payer. Must be the creator of the buffer"]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "optionIndex",
+          "type": "u8"
+        },
+        {
+          "name": "ephemeralSigners",
+          "type": "u8"
+        },
+        {
+          "name": "transactionIndex",
+          "type": "u16"
+        }
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 32
+      }
+    },
+    {
+      "name": "insertVersionedTransaction",
+      "docs": ["Inserts a versioned transaction into the Proposal"],
+      "accounts": [
+        {
+          "name": "governanceAccount",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "proposalAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenOwnerRecord",
+          "isMut": false,
+          "isSigner": false,
+          "docs": ["TokenOwnerRecord account of the Proposal owner"]
+        },
+        {
+          "name": "governanceAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": ["Governance Authority (Token Owner or Governance Delegate)"]
+        },
+        {
+          "name": "proposalVersionedTransactionAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "ProposalVersionedTransaction account. PDA seeds: ['version_transaction', proposal, option_index, transaction_index]"
+          ]
+        },
+        {
+          "name": "payer",
+          "isMut": true,
           "isSigner": true
         },
         {
@@ -1650,41 +1943,94 @@
       ],
       "args": [
         {
-          "name": "signatory",
-          "type": "publicKey"
+          "name": "optionIndex",
+          "type": "u8"
+        },
+        {
+          "name": "ephemeralSigners",
+          "type": "u8"
+        },
+        {
+          "name": "transactionIndex",
+          "type": "u16"
+        },
+        {
+          "name": "transactionMessage",
+          "type": "bytes"
         }
       ],
       "discriminant": {
         "type": "u8",
-        "value": 29
+        "value": 33
       }
     },
     {
-      "name": "removeRequiredSignatory",
+      "name": "executeVersionedTransaction",
+      "docs": [
+        "Executes a versioned transaction of the Proposal. The remaining accounts must be, in order: the address lookup tables of the message, its static account keys, and the accounts it loads from the lookup tables"
+      ],
       "accounts": [
         {
           "name": "governanceAccount",
-          "isMut": true,
-          "isSigner": true
+          "isMut": false,
+          "isSigner": false
         },
         {
-          "name": "requiredSignatoryAccount",
+          "name": "proposalAccount",
           "isMut": true,
           "isSigner": false
         },
         {
-          "name": "beneficiaryAccount",
+          "name": "proposalVersionedTransactionAccount",
           "isMut": true,
           "isSigner": false,
-          "docs": [
-            "Beneficiary Account which would receive lamports from the disposed RequiredSignatory Account"
-          ]
+          "docs": ["ProposalVersionedTransaction account to execute"]
         }
       ],
       "args": [],
       "discriminant": {
         "type": "u8",
-        "value": 30
+        "value": 34
+      }
+    },
+    {
+      "name": "removeVersionedTransaction",
+      "docs": ["Removes a versioned transaction from the Proposal"],
+      "accounts": [
+        {
+          "name": "proposalAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenOwnerRecord",
+          "isMut": false,
+          "isSigner": false,
+          "docs": ["TokenOwnerRecord account of the Proposal owner"]
+        },
+        {
+          "name": "governanceAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": ["Governance Authority (Token Owner or Governance Delegate)"]
+        },
+        {
+          "name": "proposalVersionedTransactionAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": ["ProposalVersionedTransaction account to remove"]
+        },
+        {
+          "name": "beneficiaryAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": ["Receives the lamports of the closed account"]
+        }
+      ],
+      "args": [],
+      "discriminant": {
+        "type": "u8",
+        "value": 35
       }
     }
   ],
@@ -2708,6 +3054,100 @@
           }
         ]
       }
+    },
+    {
+      "name": "proposalVersionedTransaction",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "accountType",
+            "type": {
+              "defined": "GovernanceAccountType"
+            }
+          },
+          {
+            "name": "proposal",
+            "type": "publicKey"
+          },
+          {
+            "name": "optionIndex",
+            "type": "u8"
+          },
+          {
+            "name": "transactionIndex",
+            "type": "u16"
+          },
+          {
+            "name": "executionIndex",
+            "type": "u8"
+          },
+          {
+            "name": "executedAt",
+            "type": {
+              "option": {
+                "defined": "UnixTimestamp"
+              }
+            }
+          },
+          {
+            "name": "executionStatus",
+            "type": {
+              "defined": "TransactionExecutionStatus"
+            }
+          },
+          {
+            "name": "ephemeralSignerBumps",
+            "type": "bytes"
+          },
+          {
+            "name": "message",
+            "type": {
+              "defined": "ProposalTransactionMessage"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "proposalTransactionBuffer",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "accountType",
+            "type": {
+              "defined": "GovernanceAccountType"
+            }
+          },
+          {
+            "name": "proposal",
+            "type": "publicKey"
+          },
+          {
+            "name": "creator",
+            "type": "publicKey"
+          },
+          {
+            "name": "bufferIndex",
+            "type": "u8"
+          },
+          {
+            "name": "finalBufferHash",
+            "type": {
+              "array": ["u8", 32]
+            }
+          },
+          {
+            "name": "finalBufferSize",
+            "type": "u16"
+          },
+          {
+            "name": "buffer",
+            "type": "bytes"
+          }
+        ]
+      }
     }
   ],
   "types": [
@@ -3185,6 +3625,12 @@
           },
           {
             "name": "RequiredSignatory"
+          },
+          {
+            "name": "ProposalVersionedTransaction"
+          },
+          {
+            "name": "ProposalTransactionBuffer"
           }
         ]
       }
@@ -3514,6 +3960,88 @@
         "kind": "alias",
         "value": "u64"
       }
+    },
+    {
+      "name": "ProposalTransactionMessage",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "numSigners",
+            "type": "u8"
+          },
+          {
+            "name": "numWritableSigners",
+            "type": "u8"
+          },
+          {
+            "name": "numWritableNonSigners",
+            "type": "u8"
+          },
+          {
+            "name": "accountKeys",
+            "type": {
+              "vec": "publicKey"
+            }
+          },
+          {
+            "name": "instructions",
+            "type": {
+              "vec": {
+                "defined": "ProposalCompiledInstruction"
+              }
+            }
+          },
+          {
+            "name": "addressTableLookups",
+            "type": {
+              "vec": {
+                "defined": "VersionedTransactionMessageAddressTableLookup"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProposalCompiledInstruction",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "programIdIndex",
+            "type": "u8"
+          },
+          {
+            "name": "accountIndexes",
+            "type": "bytes"
+          },
+          {
+            "name": "data",
+            "type": "bytes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VersionedTransactionMessageAddressTableLookup",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "accountKey",
+            "type": "publicKey"
+          },
+          {
+            "name": "writableIndexes",
+            "type": "bytes"
+          },
+          {
+            "name": "readonlyIndexes",
+            "type": "bytes"
+          }
+        ]
+      }
     }
   ],
   "errors": [
@@ -3545,7 +4073,7 @@
     {
       "code": 505,
       "name": "GoverningTokenOwnerOrDelegateMustSign",
-      "msg": "Governing Token Owner or Delegate  must sign transaction"
+      "msg": "Governing Token Owner or Delegate must sign transaction"
     },
     {
       "code": 506,
@@ -4124,23 +4652,133 @@
     },
     {
       "code": 621,
-      "name": "InvalidGovernanceForRequiredSignatory",
-      "msg": "Invalid Governance for RequiredSignatory"
-    },
-    {
-      "code": 622,
-      "name": "SignatoryRecordAlreadyExists",
-      "msg": "Signatory Record has already been created"
-    },
-    {
-      "code": 623,
       "name": "InstructionDeprecated",
       "msg": "Instruction has been removed"
     },
     {
+      "code": 622,
+      "name": "MathematicalOverflow",
+      "msg": "Mathematical Overflow"
+    },
+    {
+      "code": 623,
+      "name": "InvalidLookupTableAccountOwner",
+      "msg": "Invalid lookup table account owner"
+    },
+    {
       "code": 624,
-      "name": "MissingRequiredSignatories",
-      "msg": "Proposal is missing required signatories"
+      "name": "InvalidLookupTableAccountKey",
+      "msg": "Invalid lookup table account key"
+    },
+    {
+      "code": 625,
+      "name": "InvalidNumberOfAccountsInMessage",
+      "msg": "Invalid number of accounts in message"
+    },
+    {
+      "code": 626,
+      "name": "InvalidAccountFoundInMessage",
+      "msg": "Invalid account found in message"
+    },
+    {
+      "code": 627,
+      "name": "InvalidAccountSigner",
+      "msg": "Invalid account signer found in message"
+    },
+    {
+      "code": 628,
+      "name": "InvalidAccountWritable",
+      "msg": "Invalid writable account found in message"
+    },
+    {
+      "code": 629,
+      "name": "InvalidAccountFound",
+      "msg": "Invalid account found"
+    },
+    {
+      "code": 630,
+      "name": "MissingAddressInLookuptable",
+      "msg": "Account in lookuptable is missing"
+    },
+    {
+      "code": 631,
+      "name": "ProtectedAccount",
+      "msg": "Account is protected, it cannot be passed into a CPI as writable"
+    },
+    {
+      "code": 632,
+      "name": "InvalidTransactionMessage",
+      "msg": "TransactionMessage is malformed"
+    },
+    {
+      "code": 633,
+      "name": "TransactionBufferAlreadyExists",
+      "msg": "Transaction buffer already exists"
+    },
+    {
+      "code": 634,
+      "name": "VersionedTransactionAlreadyExists",
+      "msg": "Versioned Transaction already exists"
+    },
+    {
+      "code": 635,
+      "name": "TransactionBufferUnauthorizedExtension",
+      "msg": "Transaction buffer unauthorized extension"
+    },
+    {
+      "code": 636,
+      "name": "VersionedTransactionAlreadyRemoved",
+      "msg": "Versioned Transaction already removed"
+    },
+    {
+      "code": 637,
+      "name": "FinalBufferSizeExceeded",
+      "msg": "Final buffer exceeded 10128 bytes"
+    },
+    {
+      "code": 638,
+      "name": "FinalBufferHashMismatch",
+      "msg": "Final message buffer hash doesnt match the expected hash"
+    },
+    {
+      "code": 639,
+      "name": "FinalBufferSizeMismatch",
+      "msg": "Final buffer size mismatch"
+    },
+    {
+      "code": 640,
+      "name": "InvalidNumberOfAccounts",
+      "msg": "Invalid number of accounts in the address look up table account"
+    },
+    {
+      "code": 641,
+      "name": "TransactionBufferDoesNotExist",
+      "msg": "Transaction buffer does not exist"
+    },
+    {
+      "code": 642,
+      "name": "InvalidAccountType",
+      "msg": "Invalid account type"
+    },
+    {
+      "code": 643,
+      "name": "TransactionCreatorMustSign",
+      "msg": "Transaction creator must sign"
+    },
+    {
+      "code": 644,
+      "name": "LookupTableAccountHasBeenAltered",
+      "msg": "Lookup Table Account has been extended after vote has started"
+    },
+    {
+      "code": 645,
+      "name": "MaintenanceMode",
+      "msg": "Program is in maintenance mode and cannot create proposals"
+    },
+    {
+      "code": 646,
+      "name": "InvalidTokenProgramId",
+      "msg": "Invalid SPL Token program id"
     }
   ],
   "metadata": {

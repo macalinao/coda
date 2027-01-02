@@ -41,9 +41,11 @@ import {
   getProgramMetadataCodec,
   getProposalDepositCodec,
   getProposalInstructionV1Codec,
+  getProposalTransactionBufferCodec,
   getProposalTransactionV2Codec,
   getProposalV1Codec,
   getProposalV2Codec,
+  getProposalVersionedTransactionCodec,
   getRealmConfigAccountCodec,
   getRealmV1Codec,
   getRealmV2Codec,
@@ -66,12 +68,16 @@ import {
   type ProposalDepositArgs,
   type ProposalInstructionV1,
   type ProposalInstructionV1Args,
+  type ProposalTransactionBuffer,
+  type ProposalTransactionBufferArgs,
   type ProposalTransactionV2,
   type ProposalTransactionV2Args,
   type ProposalV1,
   type ProposalV1Args,
   type ProposalV2,
   type ProposalV2Args,
+  type ProposalVersionedTransaction,
+  type ProposalVersionedTransactionArgs,
   type RealmConfigAccount,
   type RealmConfigAccountArgs,
   type RealmV1,
@@ -94,10 +100,10 @@ import {
   type VoteRecordV2Args,
 } from "../accounts/index.ts";
 import {
-  getAddRequiredSignatoryInstruction,
   getAddSignatoryInstruction,
   getCancelProposalInstruction,
   getCastVoteInstruction,
+  getCloseTransactionBufferInstruction,
   getCompleteProposalInstruction,
   getCreateGovernanceInstruction,
   getCreateMintGovernanceInstruction,
@@ -107,16 +113,21 @@ import {
   getCreateRealmInstruction,
   getCreateTokenGovernanceInstruction,
   getCreateTokenOwnerRecordInstructionAsync,
+  getCreateTransactionBufferInstruction,
   getDepositGoverningTokensInstruction,
   getExecuteTransactionInstruction,
+  getExecuteVersionedTransactionInstruction,
+  getExtendTransactionBufferInstruction,
   getFinalizeVoteInstruction,
   getFlagTransactionErrorInstruction,
   getInsertTransactionInstruction,
+  getInsertVersionedTransactionFromBufferInstruction,
+  getInsertVersionedTransactionInstruction,
   getLegacy1Instruction,
   getRefundProposalDepositInstruction,
   getRelinquishVoteInstruction,
-  getRemoveRequiredSignatoryInstruction,
   getRemoveTransactionInstruction,
+  getRemoveVersionedTransactionInstruction,
   getRevokeGoverningTokensInstruction,
   getSetGovernanceConfigInstruction,
   getSetGovernanceDelegateInstruction,
@@ -125,10 +136,10 @@ import {
   getSignOffProposalInstruction,
   getUpdateProgramMetadataInstruction,
   getWithdrawGoverningTokensInstruction,
-  parseAddRequiredSignatoryInstruction,
   parseAddSignatoryInstruction,
   parseCancelProposalInstruction,
   parseCastVoteInstruction,
+  parseCloseTransactionBufferInstruction,
   parseCompleteProposalInstruction,
   parseCreateGovernanceInstruction,
   parseCreateMintGovernanceInstruction,
@@ -138,16 +149,21 @@ import {
   parseCreateRealmInstruction,
   parseCreateTokenGovernanceInstruction,
   parseCreateTokenOwnerRecordInstruction,
+  parseCreateTransactionBufferInstruction,
   parseDepositGoverningTokensInstruction,
   parseExecuteTransactionInstruction,
+  parseExecuteVersionedTransactionInstruction,
+  parseExtendTransactionBufferInstruction,
   parseFinalizeVoteInstruction,
   parseFlagTransactionErrorInstruction,
   parseInsertTransactionInstruction,
+  parseInsertVersionedTransactionFromBufferInstruction,
+  parseInsertVersionedTransactionInstruction,
   parseLegacy1Instruction,
   parseRefundProposalDepositInstruction,
   parseRelinquishVoteInstruction,
-  parseRemoveRequiredSignatoryInstruction,
   parseRemoveTransactionInstruction,
+  parseRemoveVersionedTransactionInstruction,
   parseRevokeGoverningTokensInstruction,
   parseSetGovernanceConfigInstruction,
   parseSetGovernanceDelegateInstruction,
@@ -156,10 +172,10 @@ import {
   parseSignOffProposalInstruction,
   parseUpdateProgramMetadataInstruction,
   parseWithdrawGoverningTokensInstruction,
-  type AddRequiredSignatoryInput,
   type AddSignatoryInput,
   type CancelProposalInput,
   type CastVoteInput,
+  type CloseTransactionBufferInput,
   type CompleteProposalInput,
   type CreateGovernanceInput,
   type CreateMintGovernanceInput,
@@ -169,16 +185,21 @@ import {
   type CreateRealmInput,
   type CreateTokenGovernanceInput,
   type CreateTokenOwnerRecordAsyncInput,
+  type CreateTransactionBufferInput,
   type DepositGoverningTokensInput,
   type ExecuteTransactionInput,
+  type ExecuteVersionedTransactionInput,
+  type ExtendTransactionBufferInput,
   type FinalizeVoteInput,
   type FlagTransactionErrorInput,
   type InsertTransactionInput,
+  type InsertVersionedTransactionFromBufferInput,
+  type InsertVersionedTransactionInput,
   type Legacy1Input,
-  type ParsedAddRequiredSignatoryInstruction,
   type ParsedAddSignatoryInstruction,
   type ParsedCancelProposalInstruction,
   type ParsedCastVoteInstruction,
+  type ParsedCloseTransactionBufferInstruction,
   type ParsedCompleteProposalInstruction,
   type ParsedCreateGovernanceInstruction,
   type ParsedCreateMintGovernanceInstruction,
@@ -188,16 +209,21 @@ import {
   type ParsedCreateRealmInstruction,
   type ParsedCreateTokenGovernanceInstruction,
   type ParsedCreateTokenOwnerRecordInstruction,
+  type ParsedCreateTransactionBufferInstruction,
   type ParsedDepositGoverningTokensInstruction,
   type ParsedExecuteTransactionInstruction,
+  type ParsedExecuteVersionedTransactionInstruction,
+  type ParsedExtendTransactionBufferInstruction,
   type ParsedFinalizeVoteInstruction,
   type ParsedFlagTransactionErrorInstruction,
   type ParsedInsertTransactionInstruction,
+  type ParsedInsertVersionedTransactionFromBufferInstruction,
+  type ParsedInsertVersionedTransactionInstruction,
   type ParsedLegacy1Instruction,
   type ParsedRefundProposalDepositInstruction,
   type ParsedRelinquishVoteInstruction,
-  type ParsedRemoveRequiredSignatoryInstruction,
   type ParsedRemoveTransactionInstruction,
+  type ParsedRemoveVersionedTransactionInstruction,
   type ParsedRevokeGoverningTokensInstruction,
   type ParsedSetGovernanceConfigInstruction,
   type ParsedSetGovernanceDelegateInstruction,
@@ -208,8 +234,8 @@ import {
   type ParsedWithdrawGoverningTokensInstruction,
   type RefundProposalDepositInput,
   type RelinquishVoteInput,
-  type RemoveRequiredSignatoryInput,
   type RemoveTransactionInput,
+  type RemoveVersionedTransactionInput,
   type RevokeGoverningTokensInput,
   type SetGovernanceConfigInput,
   type SetGovernanceDelegateInput,
@@ -225,9 +251,12 @@ import {
   findGovernancePda,
   findGoverningTokenHoldingPda,
   findNativeTreasuryPda,
+  findProgramMetadataPda,
   findProposalDepositPda,
   findProposalPda,
+  findProposalTransactionBufferPda,
   findProposalTransactionPda,
+  findProposalVersionedTransactionPda,
   findRealmConfigPda,
   findRealmPda,
   findRequiredSignatoryPda,
@@ -263,6 +292,8 @@ const SplGovernanceAccountLookup = {
   16: "TokenOwnerRecordV2",
   17: "LegacyTokenOwnerRecord",
   18: "VoteRecordV2",
+  19: "ProposalVersionedTransaction",
+  20: "ProposalTransactionBuffer",
   GovernanceV2: 0,
   RealmV1: 1,
   TokenOwnerRecordV1: 2,
@@ -282,6 +313,8 @@ const SplGovernanceAccountLookup = {
   TokenOwnerRecordV2: 16,
   LegacyTokenOwnerRecord: 17,
   VoteRecordV2: 18,
+  ProposalVersionedTransaction: 19,
+  ProposalTransactionBuffer: 20,
 } as const;
 
 export const SplGovernanceAccount: Omit<
@@ -501,6 +534,28 @@ export function identifySplGovernanceAccount(
   ) {
     return SplGovernanceAccount.VoteRecordV2;
   }
+  if (
+    containsBytes(
+      data,
+      getGovernanceAccountTypeEncoder().encode(
+        GovernanceAccountType.ProposalVersionedTransaction,
+      ),
+      0,
+    )
+  ) {
+    return SplGovernanceAccount.ProposalVersionedTransaction;
+  }
+  if (
+    containsBytes(
+      data,
+      getGovernanceAccountTypeEncoder().encode(
+        GovernanceAccountType.ProposalTransactionBuffer,
+      ),
+      0,
+    )
+  ) {
+    return SplGovernanceAccount.ProposalTransactionBuffer;
+  }
   throw new SolanaError(
     SOLANA_ERROR__PROGRAM_CLIENTS__FAILED_TO_IDENTIFY_ACCOUNT,
     { accountData: data, programName: "splGovernance" },
@@ -537,8 +592,13 @@ const SplGovernanceInstructionLookup = {
   26: "RevokeGoverningTokens",
   27: "RefundProposalDeposit",
   28: "CompleteProposal",
-  29: "AddRequiredSignatory",
-  30: "RemoveRequiredSignatory",
+  29: "CreateTransactionBuffer",
+  30: "ExtendTransactionBuffer",
+  31: "CloseTransactionBuffer",
+  32: "InsertVersionedTransactionFromBuffer",
+  33: "InsertVersionedTransaction",
+  34: "ExecuteVersionedTransaction",
+  35: "RemoveVersionedTransaction",
   CreateRealm: 0,
   DepositGoverningTokens: 1,
   WithdrawGoverningTokens: 2,
@@ -568,8 +628,13 @@ const SplGovernanceInstructionLookup = {
   RevokeGoverningTokens: 26,
   RefundProposalDeposit: 27,
   CompleteProposal: 28,
-  AddRequiredSignatory: 29,
-  RemoveRequiredSignatory: 30,
+  CreateTransactionBuffer: 29,
+  ExtendTransactionBuffer: 30,
+  CloseTransactionBuffer: 31,
+  InsertVersionedTransactionFromBuffer: 32,
+  InsertVersionedTransaction: 33,
+  ExecuteVersionedTransaction: 34,
+  RemoveVersionedTransaction: 35,
 } as const;
 
 export const SplGovernanceInstruction: Omit<
@@ -672,10 +737,25 @@ export function identifySplGovernanceInstruction(
     return SplGovernanceInstruction.CompleteProposal;
   }
   if (containsBytes(data, getU8Encoder().encode(29), 0)) {
-    return SplGovernanceInstruction.AddRequiredSignatory;
+    return SplGovernanceInstruction.CreateTransactionBuffer;
   }
   if (containsBytes(data, getU8Encoder().encode(30), 0)) {
-    return SplGovernanceInstruction.RemoveRequiredSignatory;
+    return SplGovernanceInstruction.ExtendTransactionBuffer;
+  }
+  if (containsBytes(data, getU8Encoder().encode(31), 0)) {
+    return SplGovernanceInstruction.CloseTransactionBuffer;
+  }
+  if (containsBytes(data, getU8Encoder().encode(32), 0)) {
+    return SplGovernanceInstruction.InsertVersionedTransactionFromBuffer;
+  }
+  if (containsBytes(data, getU8Encoder().encode(33), 0)) {
+    return SplGovernanceInstruction.InsertVersionedTransaction;
+  }
+  if (containsBytes(data, getU8Encoder().encode(34), 0)) {
+    return SplGovernanceInstruction.ExecuteVersionedTransaction;
+  }
+  if (containsBytes(data, getU8Encoder().encode(35), 0)) {
+    return SplGovernanceInstruction.RemoveVersionedTransaction;
   }
   throw new SolanaError(
     SOLANA_ERROR__PROGRAM_CLIENTS__FAILED_TO_IDENTIFY_INSTRUCTION,
@@ -774,11 +854,26 @@ export type ParsedSplGovernanceInstruction<
       instructionType: typeof SplGovernanceInstruction.CompleteProposal;
     } & ParsedCompleteProposalInstruction<TProgram>)
   | ({
-      instructionType: typeof SplGovernanceInstruction.AddRequiredSignatory;
-    } & ParsedAddRequiredSignatoryInstruction<TProgram>)
+      instructionType: typeof SplGovernanceInstruction.CreateTransactionBuffer;
+    } & ParsedCreateTransactionBufferInstruction<TProgram>)
   | ({
-      instructionType: typeof SplGovernanceInstruction.RemoveRequiredSignatory;
-    } & ParsedRemoveRequiredSignatoryInstruction<TProgram>);
+      instructionType: typeof SplGovernanceInstruction.ExtendTransactionBuffer;
+    } & ParsedExtendTransactionBufferInstruction<TProgram>)
+  | ({
+      instructionType: typeof SplGovernanceInstruction.CloseTransactionBuffer;
+    } & ParsedCloseTransactionBufferInstruction<TProgram>)
+  | ({
+      instructionType: typeof SplGovernanceInstruction.InsertVersionedTransactionFromBuffer;
+    } & ParsedInsertVersionedTransactionFromBufferInstruction<TProgram>)
+  | ({
+      instructionType: typeof SplGovernanceInstruction.InsertVersionedTransaction;
+    } & ParsedInsertVersionedTransactionInstruction<TProgram>)
+  | ({
+      instructionType: typeof SplGovernanceInstruction.ExecuteVersionedTransaction;
+    } & ParsedExecuteVersionedTransactionInstruction<TProgram>)
+  | ({
+      instructionType: typeof SplGovernanceInstruction.RemoveVersionedTransaction;
+    } & ParsedRemoveVersionedTransactionInstruction<TProgram>);
 
 export function parseSplGovernanceInstruction<TProgram extends string>(
   instruction: Instruction<TProgram> & InstructionWithData<ReadonlyUint8Array>,
@@ -987,18 +1082,54 @@ export function parseSplGovernanceInstruction<TProgram extends string>(
         ...parseCompleteProposalInstruction(instruction),
       };
     }
-    case SplGovernanceInstruction.AddRequiredSignatory: {
+    case SplGovernanceInstruction.CreateTransactionBuffer: {
       assertIsInstructionWithAccounts(instruction);
       return {
-        instructionType: SplGovernanceInstruction.AddRequiredSignatory,
-        ...parseAddRequiredSignatoryInstruction(instruction),
+        instructionType: SplGovernanceInstruction.CreateTransactionBuffer,
+        ...parseCreateTransactionBufferInstruction(instruction),
       };
     }
-    case SplGovernanceInstruction.RemoveRequiredSignatory: {
+    case SplGovernanceInstruction.ExtendTransactionBuffer: {
       assertIsInstructionWithAccounts(instruction);
       return {
-        instructionType: SplGovernanceInstruction.RemoveRequiredSignatory,
-        ...parseRemoveRequiredSignatoryInstruction(instruction),
+        instructionType: SplGovernanceInstruction.ExtendTransactionBuffer,
+        ...parseExtendTransactionBufferInstruction(instruction),
+      };
+    }
+    case SplGovernanceInstruction.CloseTransactionBuffer: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: SplGovernanceInstruction.CloseTransactionBuffer,
+        ...parseCloseTransactionBufferInstruction(instruction),
+      };
+    }
+    case SplGovernanceInstruction.InsertVersionedTransactionFromBuffer: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType:
+          SplGovernanceInstruction.InsertVersionedTransactionFromBuffer,
+        ...parseInsertVersionedTransactionFromBufferInstruction(instruction),
+      };
+    }
+    case SplGovernanceInstruction.InsertVersionedTransaction: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: SplGovernanceInstruction.InsertVersionedTransaction,
+        ...parseInsertVersionedTransactionInstruction(instruction),
+      };
+    }
+    case SplGovernanceInstruction.ExecuteVersionedTransaction: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: SplGovernanceInstruction.ExecuteVersionedTransaction,
+        ...parseExecuteVersionedTransactionInstruction(instruction),
+      };
+    }
+    case SplGovernanceInstruction.RemoveVersionedTransaction: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: SplGovernanceInstruction.RemoveVersionedTransaction,
+        ...parseRemoveVersionedTransactionInstruction(instruction),
       };
     }
     default:
@@ -1060,6 +1191,20 @@ export type SplGovernancePluginAccounts = {
     SelfFetchFunctions<LegacyTokenOwnerRecordArgs, LegacyTokenOwnerRecord>;
   voteRecordV2: ReturnType<typeof getVoteRecordV2Codec> &
     SelfFetchFunctions<VoteRecordV2Args, VoteRecordV2>;
+  proposalVersionedTransaction: ReturnType<
+    typeof getProposalVersionedTransactionCodec
+  > &
+    SelfFetchFunctions<
+      ProposalVersionedTransactionArgs,
+      ProposalVersionedTransaction
+    >;
+  proposalTransactionBuffer: ReturnType<
+    typeof getProposalTransactionBufferCodec
+  > &
+    SelfFetchFunctions<
+      ProposalTransactionBufferArgs,
+      ProposalTransactionBuffer
+    >;
 };
 
 export type SplGovernancePluginInstructions = {
@@ -1203,15 +1348,40 @@ export type SplGovernancePluginInstructions = {
     config?: { programAddress?: Address | HasAddress },
   ) => ReturnType<typeof getCompleteProposalInstruction> &
     SelfPlanAndSendFunctions;
-  addRequiredSignatory: (
-    input: MakeOptional<AddRequiredSignatoryInput, "payer">,
+  createTransactionBuffer: (
+    input: MakeOptional<CreateTransactionBufferInput, "payer">,
     config?: { programAddress?: Address | HasAddress },
-  ) => ReturnType<typeof getAddRequiredSignatoryInstruction> &
+  ) => ReturnType<typeof getCreateTransactionBufferInstruction> &
     SelfPlanAndSendFunctions;
-  removeRequiredSignatory: (
-    input: RemoveRequiredSignatoryInput,
+  extendTransactionBuffer: (
+    input: ExtendTransactionBufferInput,
     config?: { programAddress?: Address | HasAddress },
-  ) => ReturnType<typeof getRemoveRequiredSignatoryInstruction> &
+  ) => ReturnType<typeof getExtendTransactionBufferInstruction> &
+    SelfPlanAndSendFunctions;
+  closeTransactionBuffer: (
+    input: CloseTransactionBufferInput,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getCloseTransactionBufferInstruction> &
+    SelfPlanAndSendFunctions;
+  insertVersionedTransactionFromBuffer: (
+    input: MakeOptional<InsertVersionedTransactionFromBufferInput, "payer">,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getInsertVersionedTransactionFromBufferInstruction> &
+    SelfPlanAndSendFunctions;
+  insertVersionedTransaction: (
+    input: MakeOptional<InsertVersionedTransactionInput, "payer">,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getInsertVersionedTransactionInstruction> &
+    SelfPlanAndSendFunctions;
+  executeVersionedTransaction: (
+    input: ExecuteVersionedTransactionInput,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getExecuteVersionedTransactionInstruction> &
+    SelfPlanAndSendFunctions;
+  removeVersionedTransaction: (
+    input: RemoveVersionedTransactionInput,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getRemoveVersionedTransactionInstruction> &
     SelfPlanAndSendFunctions;
 };
 
@@ -1230,6 +1400,9 @@ export type SplGovernancePluginPdas = {
   proposalTransaction: typeof findProposalTransactionPda;
   voteRecord: typeof findVoteRecordPda;
   requiredSignatory: typeof findRequiredSignatoryPda;
+  proposalVersionedTransaction: typeof findProposalVersionedTransactionPda;
+  proposalTransactionBuffer: typeof findProposalTransactionBufferPda;
+  programMetadata: typeof findProgramMetadataPda;
 };
 
 export type SplGovernancePluginRequirements = ClientWithRpc<
@@ -1300,6 +1473,14 @@ export function splGovernanceProgram(
             getLegacyTokenOwnerRecordCodec(),
           ),
           voteRecordV2: addSelfFetchFunctions(client, getVoteRecordV2Codec()),
+          proposalVersionedTransaction: addSelfFetchFunctions(
+            client,
+            getProposalVersionedTransactionCodec(),
+          ),
+          proposalTransactionBuffer: addSelfFetchFunctions(
+            client,
+            getProposalTransactionBufferCodec(),
+          ),
         },
         instructions: {
           createRealm: (input, instructionConfig) =>
@@ -1573,10 +1754,10 @@ export function splGovernanceProgram(
                   instructionConfig?.programAddress ?? config.programAddress,
               }),
             ),
-          addRequiredSignatory: (input, instructionConfig) =>
+          createTransactionBuffer: (input, instructionConfig) =>
             addSelfPlanAndSendFunctions(
               client,
-              getAddRequiredSignatoryInstruction(
+              getCreateTransactionBufferInstruction(
                 { ...input, payer: input.payer ?? client.payer },
                 {
                   programAddress:
@@ -1584,10 +1765,56 @@ export function splGovernanceProgram(
                 },
               ),
             ),
-          removeRequiredSignatory: (input, instructionConfig) =>
+          extendTransactionBuffer: (input, instructionConfig) =>
             addSelfPlanAndSendFunctions(
               client,
-              getRemoveRequiredSignatoryInstruction(input, {
+              getExtendTransactionBufferInstruction(input, {
+                programAddress:
+                  instructionConfig?.programAddress ?? config.programAddress,
+              }),
+            ),
+          closeTransactionBuffer: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getCloseTransactionBufferInstruction(input, {
+                programAddress:
+                  instructionConfig?.programAddress ?? config.programAddress,
+              }),
+            ),
+          insertVersionedTransactionFromBuffer: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getInsertVersionedTransactionFromBufferInstruction(
+                { ...input, payer: input.payer ?? client.payer },
+                {
+                  programAddress:
+                    instructionConfig?.programAddress ?? config.programAddress,
+                },
+              ),
+            ),
+          insertVersionedTransaction: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getInsertVersionedTransactionInstruction(
+                { ...input, payer: input.payer ?? client.payer },
+                {
+                  programAddress:
+                    instructionConfig?.programAddress ?? config.programAddress,
+                },
+              ),
+            ),
+          executeVersionedTransaction: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getExecuteVersionedTransactionInstruction(input, {
+                programAddress:
+                  instructionConfig?.programAddress ?? config.programAddress,
+              }),
+            ),
+          removeVersionedTransaction: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getRemoveVersionedTransactionInstruction(input, {
                 programAddress:
                   instructionConfig?.programAddress ?? config.programAddress,
               }),
@@ -1661,6 +1888,21 @@ export function splGovernanceProgram(
             }),
           requiredSignatory: (seeds, pdaConfig) =>
             findRequiredSignatoryPda(seeds, {
+              programAddress:
+                pdaConfig?.programAddress ?? config.programAddress,
+            }),
+          proposalVersionedTransaction: (seeds, pdaConfig) =>
+            findProposalVersionedTransactionPda(seeds, {
+              programAddress:
+                pdaConfig?.programAddress ?? config.programAddress,
+            }),
+          proposalTransactionBuffer: (seeds, pdaConfig) =>
+            findProposalTransactionBufferPda(seeds, {
+              programAddress:
+                pdaConfig?.programAddress ?? config.programAddress,
+            }),
+          programMetadata: (pdaConfig) =>
+            findProgramMetadataPda({
               programAddress:
                 pdaConfig?.programAddress ?? config.programAddress,
             }),
