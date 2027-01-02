@@ -26,6 +26,7 @@ import {
   SolanaError,
   transformEncoder,
   type AccountMeta,
+  type AccountSignerMeta,
   type Address,
   type FixedSizeCodec,
   type FixedSizeDecoder,
@@ -34,6 +35,7 @@ import {
   type InstructionWithAccounts,
   type InstructionWithData,
   type ReadonlyAccount,
+  type ReadonlySignerAccount,
   type ReadonlyUint8Array,
   type WritableAccount,
 } from "@solana/kit";
@@ -42,6 +44,7 @@ import {
   getAddressFromResolvedInstructionAccount,
   type InstructionAccountInput,
   type InstructionAccountInputAddress,
+  type InstructionSignerInput,
   type ResolvedInstructionAccount,
   type ResolvedInstructionAccountMeta,
 } from "@solana/program-client-core";
@@ -199,9 +202,12 @@ export function getTransferInstructionDataCodec(): FixedSizeCodec<
 export type TransferAsyncInput<
   TAccountTreeAuthority extends InstructionAccountInput =
     InstructionAccountInput,
-  TAccountLeafOwner extends InstructionAccountInput = InstructionAccountInput,
-  TAccountLeafDelegate extends InstructionAccountInput =
-    InstructionAccountInput,
+  TAccountLeafOwner extends InstructionAccountInput | InstructionSignerInput =
+    | InstructionAccountInput
+    | InstructionSignerInput,
+  TAccountLeafDelegate extends
+    | InstructionAccountInput
+    | InstructionSignerInput = InstructionAccountInput | InstructionSignerInput,
   TAccountNewLeafOwner extends InstructionAccountInput =
     InstructionAccountInput,
   TAccountMerkleTree extends InstructionAccountInput = InstructionAccountInput,
@@ -257,8 +263,8 @@ export type TransferAsyncInput<
  */
 export async function getTransferInstructionAsync<
   TAccountTreeAuthority extends InstructionAccountInput,
-  TAccountLeafOwner extends InstructionAccountInput,
-  TAccountLeafDelegate extends InstructionAccountInput,
+  TAccountLeafOwner extends InstructionAccountInput | InstructionSignerInput,
+  TAccountLeafDelegate extends InstructionAccountInput | InstructionSignerInput,
   TAccountNewLeafOwner extends InstructionAccountInput,
   TAccountMerkleTree extends InstructionAccountInput,
   TAccountLogWrapper extends InstructionAccountInput,
@@ -291,11 +297,17 @@ export async function getTransferInstructionAsync<
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafOwner,
-      InstructionAccountInputAddress<TAccountLeafOwner>
+      InstructionAccountInputAddress<TAccountLeafOwner>,
+      ReadonlySignerAccount<InstructionAccountInputAddress<TAccountLeafOwner>> &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafOwner>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafDelegate,
-      InstructionAccountInputAddress<TAccountLeafDelegate>
+      InstructionAccountInputAddress<TAccountLeafDelegate>,
+      ReadonlySignerAccount<
+        InstructionAccountInputAddress<TAccountLeafDelegate>
+      > &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafDelegate>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountNewLeafOwner,
@@ -339,12 +351,12 @@ export async function getTransferInstructionAsync<
     },
     leafOwner: {
       value: input.leafOwner ?? null,
-      isSigner: false,
+      isSigner: "either",
       isWritable: false,
     },
     leafDelegate: {
       value: input.leafDelegate ?? null,
-      isSigner: false,
+      isSigner: "either",
       isWritable: false,
     },
     newLeafOwner: {
@@ -429,11 +441,17 @@ export async function getTransferInstructionAsync<
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafOwner,
-      InstructionAccountInputAddress<TAccountLeafOwner>
+      InstructionAccountInputAddress<TAccountLeafOwner>,
+      ReadonlySignerAccount<InstructionAccountInputAddress<TAccountLeafOwner>> &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafOwner>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafDelegate,
-      InstructionAccountInputAddress<TAccountLeafDelegate>
+      InstructionAccountInputAddress<TAccountLeafDelegate>,
+      ReadonlySignerAccount<
+        InstructionAccountInputAddress<TAccountLeafDelegate>
+      > &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafDelegate>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountNewLeafOwner,
@@ -461,9 +479,12 @@ export async function getTransferInstructionAsync<
 export type TransferInput<
   TAccountTreeAuthority extends InstructionAccountInput =
     InstructionAccountInput,
-  TAccountLeafOwner extends InstructionAccountInput = InstructionAccountInput,
-  TAccountLeafDelegate extends InstructionAccountInput =
-    InstructionAccountInput,
+  TAccountLeafOwner extends InstructionAccountInput | InstructionSignerInput =
+    | InstructionAccountInput
+    | InstructionSignerInput,
+  TAccountLeafDelegate extends
+    | InstructionAccountInput
+    | InstructionSignerInput = InstructionAccountInput | InstructionSignerInput,
   TAccountNewLeafOwner extends InstructionAccountInput =
     InstructionAccountInput,
   TAccountMerkleTree extends InstructionAccountInput = InstructionAccountInput,
@@ -519,8 +540,8 @@ export type TransferInput<
  */
 export function getTransferInstruction<
   TAccountTreeAuthority extends InstructionAccountInput,
-  TAccountLeafOwner extends InstructionAccountInput,
-  TAccountLeafDelegate extends InstructionAccountInput,
+  TAccountLeafOwner extends InstructionAccountInput | InstructionSignerInput,
+  TAccountLeafDelegate extends InstructionAccountInput | InstructionSignerInput,
   TAccountNewLeafOwner extends InstructionAccountInput,
   TAccountMerkleTree extends InstructionAccountInput,
   TAccountLogWrapper extends InstructionAccountInput,
@@ -552,11 +573,17 @@ export function getTransferInstruction<
   >,
   ResolvedInstructionAccountMeta<
     TAccountLeafOwner,
-    InstructionAccountInputAddress<TAccountLeafOwner>
+    InstructionAccountInputAddress<TAccountLeafOwner>,
+    ReadonlySignerAccount<InstructionAccountInputAddress<TAccountLeafOwner>> &
+      AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafOwner>>
   >,
   ResolvedInstructionAccountMeta<
     TAccountLeafDelegate,
-    InstructionAccountInputAddress<TAccountLeafDelegate>
+    InstructionAccountInputAddress<TAccountLeafDelegate>,
+    ReadonlySignerAccount<
+      InstructionAccountInputAddress<TAccountLeafDelegate>
+    > &
+      AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafDelegate>>
   >,
   ResolvedInstructionAccountMeta<
     TAccountNewLeafOwner,
@@ -599,12 +626,12 @@ export function getTransferInstruction<
     },
     leafOwner: {
       value: input.leafOwner ?? null,
-      isSigner: false,
+      isSigner: "either",
       isWritable: false,
     },
     leafDelegate: {
       value: input.leafDelegate ?? null,
-      isSigner: false,
+      isSigner: "either",
       isWritable: false,
     },
     newLeafOwner: {
@@ -678,11 +705,17 @@ export function getTransferInstruction<
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafOwner,
-      InstructionAccountInputAddress<TAccountLeafOwner>
+      InstructionAccountInputAddress<TAccountLeafOwner>,
+      ReadonlySignerAccount<InstructionAccountInputAddress<TAccountLeafOwner>> &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafOwner>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafDelegate,
-      InstructionAccountInputAddress<TAccountLeafDelegate>
+      InstructionAccountInputAddress<TAccountLeafDelegate>,
+      ReadonlySignerAccount<
+        InstructionAccountInputAddress<TAccountLeafDelegate>
+      > &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafDelegate>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountNewLeafOwner,

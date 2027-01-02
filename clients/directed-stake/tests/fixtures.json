@@ -1,0 +1,84 @@
+{
+  "programAddress": "DStkUE3DjxBhVwEGNzv89eni1p7LpYuHSxxm1foggbEv",
+  "accounts": {
+    "director": {
+      "address": "2G1u7iYkB8yGqP9qsk3M74ysLxrA3DbaxbZksuBw3HL6",
+      "data": "3AER1DoQ52YGhVs1Ko5p3PwbG1jjM/TLxxr0A6wqjbzeyL70zD+7ORUZLGkAAAAA"
+    }
+  },
+  "instructions": {
+    "closeDirector": {
+      "signature": "34c57wGGvXoSNDmQSquqnwMfFQD5aHVUyShn5GrvgjU6C6vFkCer8zN4JCBCszgsUtavfv6up59aBBejZ1farDNX",
+      "accounts": [
+        {
+          "address": "8jfJaDSuwovJ8qB32JgHYCu6sa8EzKn3GeJ5ZfqWkEM3",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "address": "3m2iK4K5yavNmzDE9eKwwhwBHR9NiP2bYyT5vyojUy3Z",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "address": "8jfJaDSuwovJ8qB32JgHYCu6sa8EzKn3GeJ5ZfqWkEM3",
+          "signer": true,
+          "writable": true
+        }
+      ],
+      "data": "f3227f215dca602f"
+    },
+    "initDirector": {
+      "signature": "4ucg6BhKusZRmNJdZfqTo6a7FEdPqzp32JseHvqWW6ntV48mt8qjhgn6NC8pT6yTBe7nH9n5HXo17xS7WfhxZ1xd",
+      "accounts": [
+        {
+          "address": "7u4if1hxQgYkS2oecLBZ3pKPTU2WyDQkSv8zTacpFYYi",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "address": "4E1ySrYXwrbBraXufMWuxXyj3S7d5K3VuHvpv1xA9ug2",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "address": "7u4if1hxQgYkS2oecLBZ3pKPTU2WyDQkSv8zTacpFYYi",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "address": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "bbb0d7e52ff9bec7"
+    },
+    "setStakeTarget": {
+      "signature": "eP3kCEufhfGXQZMSXaTmssN18prYsiJgk5dnQrKnktZnfgCWu1GvssCkYbcfTRwnWXVqf1z23rcdavattevfEMK",
+      "accounts": [
+        {
+          "address": "4buuVLWgghi2LTxzJDg9ciyfZ7x8Zrirqwg6pz96Lq4H",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "address": "5DeC8GeiNJZAYRQ7zdswnj4XAGDrdyVQKKqt7aE6zVCY",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "address": "BaHDa4q6kQDggCKwx24p3zut5pZANjVavYPKmwx3vEu4",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "address": "SysvarC1ock11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "52ac6aff6a1899f3"
+    }
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "version": "0.3.0",
+  "name": "spl_name_service",
+  "instructions": [
+    {
+      "name": "create",
+      "docs": [
+        "Creates an empty name record.",
+        "",
+        "The parent name must be approved by its owner."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 0
+      },
+      "accounts": [
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "System program"
+          ]
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "Account which pays for the name record"
+          ]
+        },
+        {
+          "name": "nameAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Name record to create"
+          ]
+        },
+        {
+          "name": "nameOwner",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Owner of the name record"
+          ]
+        },
+        {
+          "name": "nameClass",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Class of the name record. Has to sign, unless it is the default address"
+          ]
+        },
+        {
+          "name": "parentName",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Parent name record, or the default address if there is none"
+          ]
+        },
+        {
+          "name": "parentNameOwner",
+          "isMut": false,
+          "isSigner": true,
+          "isOptional": true,
+          "docs": [
+            "Owner of the parent name record. Required if there is a parent"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "hashedName",
+          "docs": [
+            "SHA-256 hash of the prefix \"SPL Name Service\" followed by the name"
+          ],
+          "type": "bytes"
+        },
+        {
+          "name": "lamports",
+          "docs": [
+            "Lamports to fund the name record with"
+          ],
+          "type": "u64"
+        },
+        {
+          "name": "space",
+          "docs": [
+            "Bytes of data to allocate in addition to the header"
+          ],
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "update",
+      "docs": [
+        "Writes to the data of a name record."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 1
+      },
+      "accounts": [
+        {
+          "name": "nameAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Name record to update"
+          ]
+        },
+        {
+          "name": "nameUpdateSigner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Class of the name record. If it has no class, its owner, or the owner of its parent"
+          ]
+        },
+        {
+          "name": "parentName",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": true,
+          "docs": [
+            "Parent name record. Required if its owner is the signer"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "offset",
+          "docs": [
+            "Position to write to, after the header"
+          ],
+          "type": "u32"
+        },
+        {
+          "name": "data",
+          "docs": [
+            "Bytes to write"
+          ],
+          "type": "bytes"
+        }
+      ]
+    },
+    {
+      "name": "transfer",
+      "docs": [
+        "Gives a name record to a new owner."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 2
+      },
+      "accounts": [
+        {
+          "name": "nameAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Name record to transfer"
+          ]
+        },
+        {
+          "name": "nameOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the name record, or of its parent"
+          ]
+        },
+        {
+          "name": "nameClass",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": true,
+          "docs": [
+            "Class of the name record. Has to sign, unless it is the default address. Required if the name record has a class, or if the parent name is provided"
+          ]
+        },
+        {
+          "name": "parentName",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": true,
+          "docs": [
+            "Parent name record. Required if its owner is the signer"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "newOwner",
+          "docs": [
+            "Owner to transfer the name record to"
+          ],
+          "type": "publicKey"
+        }
+      ]
+    },
+    {
+      "name": "delete",
+      "docs": [
+        "Deletes a name record and refunds its lamports."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 3
+      },
+      "accounts": [
+        {
+          "name": "nameAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Name record to delete"
+          ]
+        },
+        {
+          "name": "nameOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the name record"
+          ]
+        },
+        {
+          "name": "refundTarget",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Account which receives the lamports"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "realloc",
+      "docs": [
+        "Changes the size of the data of a name record."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 4
+      },
+      "accounts": [
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "System program"
+          ]
+        },
+        {
+          "name": "payer",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "Account which pays for more space, or receives the refund for less"
+          ]
+        },
+        {
+          "name": "nameAccount",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Name record to resize"
+          ]
+        },
+        {
+          "name": "nameOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the name record"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "space",
+          "docs": [
+            "New size of the data, without the header"
+          ],
+          "type": "u32"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "nameRecord",
+      "docs": [
+        "A name, with data of a format which depends on its class."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "parentName",
+            "docs": [
+              "Parent name record, or the default address if there is none"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "owner",
+            "docs": [
+              "Owner of the name record"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "class",
+            "docs": [
+              "Class of the data, or the default address if it is not specified"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "data",
+            "docs": [
+              "All the bytes after the header"
+            ],
+            "type": "bytes"
+          }
+        ]
+      }
+    }
+  ],
+  "types": [],
+  "errors": [
+    {
+      "code": 0,
+      "name": "OutOfSpace",
+      "msg": "Out of space"
+    }
+  ],
+  "metadata": {
+    "origin": "shank",
+    "address": "namesLPneVptA9Z5rqUDD9tMTWEJwofgaYwp8cawRkX"
+  }
+}

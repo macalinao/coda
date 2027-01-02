@@ -1,5 +1,24 @@
 [
   {
+    "name": "directed-stake: one instruction",
+    "path": "clients/directed-stake/dist/index.js",
+    "import": "{ getSetStakeTargetInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "500 B"
+  },
+  {
+    "name": "directed-stake: entire client",
+    "path": "clients/directed-stake/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "2.5 KB"
+  },
+  {
     "name": "goki: one instruction",
     "path": "clients/goki/dist/index.js",
     "import": "{ getApproveInstruction }",
@@ -38,6 +57,63 @@
     "limit": "17.5 KB"
   },
   {
+    "name": "jupiter-dca: one instruction",
+    "path": "clients/jupiter-dca/dist/index.js",
+    "import": "{ getCloseDcaInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "750 B"
+  },
+  {
+    "name": "jupiter-dca: entire client",
+    "path": "clients/jupiter-dca/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "6.5 KB"
+  },
+  {
+    "name": "jupiter-limit-order: one instruction",
+    "path": "clients/jupiter-limit-order/dist/index.js",
+    "import": "{ getCancelOrderInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "650 B"
+  },
+  {
+    "name": "jupiter-limit-order: entire client",
+    "path": "clients/jupiter-limit-order/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "5.5 KB"
+  },
+  {
+    "name": "jupiter-swap: one instruction",
+    "path": "clients/jupiter-swap/dist/index.js",
+    "import": "{ getSharedAccountsRouteInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "3.4 KB"
+  },
+  {
+    "name": "jupiter-swap: entire client",
+    "path": "clients/jupiter-swap/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "11.5 KB"
+  },
+  {
     "name": "kamino-lending: one instruction",
     "path": "clients/kamino-lending/dist/index.js",
     "import": "{ getBorrowObligationLiquidityInstruction }",
@@ -55,6 +131,25 @@
       "@solana/program-client-core"
     ],
     "limit": "31 KB"
+  },
+  {
+    "name": "marinade: one instruction",
+    "path": "clients/marinade/dist/index.js",
+    "import": "{ getDepositInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "700 B"
+  },
+  {
+    "name": "marinade: entire client",
+    "path": "clients/marinade/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "14 KB"
   },
   {
     "name": "meteora-damm-v2: one instruction",
@@ -133,6 +228,25 @@
     "limit": "4 KB"
   },
   {
+    "name": "mythic-metadata: one instruction",
+    "path": "clients/mythic-metadata/dist/index.js",
+    "import": "{ getUpdateMetadataItemInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "550 B"
+  },
+  {
+    "name": "mythic-metadata: entire client",
+    "path": "clients/mythic-metadata/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "4.5 KB"
+  },
+  {
     "name": "orca-whirlpools: one instruction",
     "path": "clients/orca-whirlpools/dist/index.js",
     "import": "{ getSwapInstruction }",
@@ -171,6 +285,82 @@
     "limit": "18 KB"
   },
   {
+    "name": "raydium-cp-swap: one instruction",
+    "path": "clients/raydium-cp-swap/dist/index.js",
+    "import": "{ getSwapBaseInputInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "700 B"
+  },
+  {
+    "name": "raydium-cp-swap: entire client",
+    "path": "clients/raydium-cp-swap/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "9.5 KB"
+  },
+  {
+    "name": "raydium-launchpad: one instruction",
+    "path": "clients/raydium-launchpad/dist/index.js",
+    "import": "{ getBuyExactInInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "800 B"
+  },
+  {
+    "name": "raydium-launchpad: entire client",
+    "path": "clients/raydium-launchpad/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "13.5 KB"
+  },
+  {
+    "name": "raydium-liquidity-locking: one instruction",
+    "path": "clients/raydium-liquidity-locking/dist/index.js",
+    "import": "{ getCollectCpFeesInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "1.0 KB"
+  },
+  {
+    "name": "raydium-liquidity-locking: entire client",
+    "path": "clients/raydium-liquidity-locking/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "4.5 KB"
+  },
+  {
+    "name": "save-lending: one instruction",
+    "path": "clients/save-lending/dist/index.js",
+    "import": "{ getRedeemReserveCollateralInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "600 B"
+  },
+  {
+    "name": "save-lending: entire client",
+    "path": "clients/save-lending/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "9.5 KB"
+  },
+  {
     "name": "spl-governance: one instruction",
     "path": "clients/spl-governance/dist/index.js",
     "import": "{ getCastVoteInstruction }",
@@ -190,6 +380,25 @@
     "limit": "18.5 KB"
   },
   {
+    "name": "spl-name-service: one instruction",
+    "path": "clients/spl-name-service/dist/index.js",
+    "import": "{ getTransferInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "450 B"
+  },
+  {
+    "name": "spl-name-service: entire client",
+    "path": "clients/spl-name-service/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "3 KB"
+  },
+  {
     "name": "spl-stake-pool: one instruction",
     "path": "clients/spl-stake-pool/dist/index.js",
     "import": "{ getDepositStakeInstruction }",
@@ -207,6 +416,101 @@
       "@solana/program-client-core"
     ],
     "limit": "10.5 KB"
+  },
+  {
+    "name": "squads-mesh: one instruction",
+    "path": "clients/squads-mesh/dist/index.js",
+    "import": "{ getApproveTransactionInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "500 B"
+  },
+  {
+    "name": "squads-mesh: entire client",
+    "path": "clients/squads-mesh/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "6 KB"
+  },
+  {
+    "name": "squads-v3: one instruction",
+    "path": "clients/squads-v3/dist/index.js",
+    "import": "{ getApproveTransactionInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "450 B"
+  },
+  {
+    "name": "squads-v3: entire client",
+    "path": "clients/squads-v3/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "5.5 KB"
+  },
+  {
+    "name": "squads-v4: one instruction",
+    "path": "clients/squads-v4/dist/index.js",
+    "import": "{ getProposalApproveInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "500 B"
+  },
+  {
+    "name": "squads-v4: entire client",
+    "path": "clients/squads-v4/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "12 KB"
+  },
+  {
+    "name": "streamflow: one instruction",
+    "path": "clients/streamflow/dist/index.js",
+    "import": "{ getWithdrawInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "750 B"
+  },
+  {
+    "name": "streamflow: entire client",
+    "path": "clients/streamflow/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "6 KB"
+  },
+  {
+    "name": "svmgov: one instruction",
+    "path": "clients/svmgov/dist/index.js",
+    "import": "{ getCastVoteInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "650 B"
+  },
+  {
+    "name": "svmgov: entire client",
+    "path": "clients/svmgov/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "8 KB"
   },
   {
     "name": "token-metadata: one instruction",
@@ -245,6 +549,25 @@
       "@solana/program-client-core"
     ],
     "limit": "9.5 KB"
+  },
+  {
+    "name": "validator-dao: one instruction",
+    "path": "clients/validator-dao/dist/index.js",
+    "import": "{ getStakeInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "750 B"
+  },
+  {
+    "name": "validator-dao: entire client",
+    "path": "clients/validator-dao/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "1.5 KB"
   },
   {
     "name": "voter-stake-registry: one instruction",

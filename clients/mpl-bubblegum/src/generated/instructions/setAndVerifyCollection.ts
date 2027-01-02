@@ -286,8 +286,9 @@ export type SetAndVerifyCollectionAsyncInput<
     InstructionAccountInput,
   TAccountMerkleTree extends InstructionAccountInput = InstructionAccountInput,
   TAccountPayer extends InstructionSignerInput = InstructionSignerInput,
-  TAccountTreeDelegate extends InstructionAccountInput =
-    InstructionAccountInput,
+  TAccountTreeDelegate extends
+    | InstructionAccountInput
+    | InstructionSignerInput = InstructionAccountInput | InstructionSignerInput,
   TAccountCollectionAuthority extends InstructionSignerInput =
     InstructionSignerInput,
   TAccountCollectionAuthorityRecordPda extends InstructionAccountInput =
@@ -392,7 +393,7 @@ export async function getSetAndVerifyCollectionInstructionAsync<
   TAccountLeafDelegate extends InstructionAccountInput,
   TAccountMerkleTree extends InstructionAccountInput,
   TAccountPayer extends InstructionSignerInput,
-  TAccountTreeDelegate extends InstructionAccountInput,
+  TAccountTreeDelegate extends InstructionAccountInput | InstructionSignerInput,
   TAccountCollectionAuthority extends InstructionSignerInput,
   TAccountCollectionAuthorityRecordPda extends InstructionAccountInput,
   TAccountCollectionMint extends InstructionAccountInput,
@@ -454,7 +455,11 @@ export async function getSetAndVerifyCollectionInstructionAsync<
     >,
     ResolvedInstructionAccountMeta<
       TAccountTreeDelegate,
-      InstructionAccountInputAddress<TAccountTreeDelegate>
+      InstructionAccountInputAddress<TAccountTreeDelegate>,
+      ReadonlySignerAccount<
+        InstructionAccountInputAddress<TAccountTreeDelegate>
+      > &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountTreeDelegate>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountCollectionAuthority,
@@ -534,7 +539,7 @@ export async function getSetAndVerifyCollectionInstructionAsync<
     payer: { value: input.payer ?? null, isSigner: true, isWritable: false },
     treeDelegate: {
       value: input.treeDelegate ?? null,
-      isSigner: false,
+      isSigner: "either",
       isWritable: false,
     },
     collectionAuthority: {
@@ -702,7 +707,11 @@ export async function getSetAndVerifyCollectionInstructionAsync<
     >,
     ResolvedInstructionAccountMeta<
       TAccountTreeDelegate,
-      InstructionAccountInputAddress<TAccountTreeDelegate>
+      InstructionAccountInputAddress<TAccountTreeDelegate>,
+      ReadonlySignerAccount<
+        InstructionAccountInputAddress<TAccountTreeDelegate>
+      > &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountTreeDelegate>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountCollectionAuthority,
@@ -755,8 +764,9 @@ export type SetAndVerifyCollectionInput<
     InstructionAccountInput,
   TAccountMerkleTree extends InstructionAccountInput = InstructionAccountInput,
   TAccountPayer extends InstructionSignerInput = InstructionSignerInput,
-  TAccountTreeDelegate extends InstructionAccountInput =
-    InstructionAccountInput,
+  TAccountTreeDelegate extends
+    | InstructionAccountInput
+    | InstructionSignerInput = InstructionAccountInput | InstructionSignerInput,
   TAccountCollectionAuthority extends InstructionSignerInput =
     InstructionSignerInput,
   TAccountCollectionAuthorityRecordPda extends InstructionAccountInput =
@@ -861,7 +871,7 @@ export function getSetAndVerifyCollectionInstruction<
   TAccountLeafDelegate extends InstructionAccountInput,
   TAccountMerkleTree extends InstructionAccountInput,
   TAccountPayer extends InstructionSignerInput,
-  TAccountTreeDelegate extends InstructionAccountInput,
+  TAccountTreeDelegate extends InstructionAccountInput | InstructionSignerInput,
   TAccountCollectionAuthority extends InstructionSignerInput,
   TAccountCollectionAuthorityRecordPda extends InstructionAccountInput,
   TAccountCollectionMint extends InstructionAccountInput,
@@ -922,7 +932,11 @@ export function getSetAndVerifyCollectionInstruction<
   >,
   ResolvedInstructionAccountMeta<
     TAccountTreeDelegate,
-    InstructionAccountInputAddress<TAccountTreeDelegate>
+    InstructionAccountInputAddress<TAccountTreeDelegate>,
+    ReadonlySignerAccount<
+      InstructionAccountInputAddress<TAccountTreeDelegate>
+    > &
+      AccountSignerMeta<InstructionAccountInputAddress<TAccountTreeDelegate>>
   >,
   ResolvedInstructionAccountMeta<
     TAccountCollectionAuthority,
@@ -1001,7 +1015,7 @@ export function getSetAndVerifyCollectionInstruction<
     payer: { value: input.payer ?? null, isSigner: true, isWritable: false },
     treeDelegate: {
       value: input.treeDelegate ?? null,
-      isSigner: false,
+      isSigner: "either",
       isWritable: false,
     },
     collectionAuthority: {
@@ -1135,7 +1149,11 @@ export function getSetAndVerifyCollectionInstruction<
     >,
     ResolvedInstructionAccountMeta<
       TAccountTreeDelegate,
-      InstructionAccountInputAddress<TAccountTreeDelegate>
+      InstructionAccountInputAddress<TAccountTreeDelegate>,
+      ReadonlySignerAccount<
+        InstructionAccountInputAddress<TAccountTreeDelegate>
+      > &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountTreeDelegate>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountCollectionAuthority,

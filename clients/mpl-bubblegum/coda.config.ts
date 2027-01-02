@@ -410,6 +410,26 @@ export default defineConfig({
     // instruction-level docs but almost no docs for accounts, arguments, or
     // the shared types, so we inject them here.
     // -----------------------------------------------------------------------
+    // The program checks these signatures in its code, so the IDL lacks them:
+    // either the owner or the delegate of the leaf has to sign, and the tree
+    // delegate has to unless it is the update authority of the collection.
+    updateInstructionsVisitor({
+      burn: {
+        accounts: {
+          leafOwner: { isSigner: "either" },
+          leafDelegate: { isSigner: "either" },
+        },
+      },
+      transfer: {
+        accounts: {
+          leafOwner: { isSigner: "either" },
+          leafDelegate: { isSigner: "either" },
+        },
+      },
+      setAndVerifyCollection: {
+        accounts: { treeDelegate: { isSigner: "either" } },
+      },
+    }),
     updateInstructionsVisitor({
       burn: {
         docs: [
