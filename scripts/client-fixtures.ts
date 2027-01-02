@@ -61,7 +61,10 @@ interface ParsedInstruction {
 }
 
 interface AccountOptions {
-  /** Set if the program shrinks the contents, but not the account. */
+  /**
+   * Set if the program shrinks the contents, but not the account, or keeps data
+   * after the contents which is not in its IDL.
+   */
   readonly hasStaleBytes?: boolean;
 }
 

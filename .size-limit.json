@@ -266,6 +266,25 @@
     "limit": "12 KB"
   },
   {
+    "name": "svmgov: one instruction",
+    "path": "clients/svmgov/dist/index.js",
+    "import": "{ getCastVoteInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "650 B"
+  },
+  {
+    "name": "svmgov: entire client",
+    "path": "clients/svmgov/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "8 KB"
+  },
+  {
     "name": "token-metadata: one instruction",
     "path": "clients/token-metadata/dist/index.js",
     "import": "{ getCreateInstruction }",
