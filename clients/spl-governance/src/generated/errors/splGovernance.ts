@@ -25,7 +25,7 @@ export const SPL_GOVERNANCE_ERROR__INVALID_REALM = 0x1f6; // 502
 export const SPL_GOVERNANCE_ERROR__INVALID_GOVERNING_TOKEN_MINT = 0x1f7; // 503
 /** GoverningTokenOwnerMustSign: Governing Token Owner must sign transaction */
 export const SPL_GOVERNANCE_ERROR__GOVERNING_TOKEN_OWNER_MUST_SIGN = 0x1f8; // 504
-/** GoverningTokenOwnerOrDelegateMustSign: Governing Token Owner or Delegate  must sign transaction */
+/** GoverningTokenOwnerOrDelegateMustSign: Governing Token Owner or Delegate must sign transaction */
 export const SPL_GOVERNANCE_ERROR__GOVERNING_TOKEN_OWNER_OR_DELEGATE_MUST_SIGN = 0x1f9; // 505
 /** AllVotesMustBeRelinquishedToWithdrawGoverningTokens: All votes must be relinquished to withdraw governing tokens */
 export const SPL_GOVERNANCE_ERROR__ALL_VOTES_MUST_BE_RELINQUISHED_TO_WITHDRAW_GOVERNING_TOKENS = 0x1fa; // 506
@@ -257,14 +257,58 @@ export const SPL_GOVERNANCE_ERROR__AT_LEAST_SINGLE_CHOICE_IS_REQUIRED = 0x26a; /
 export const SPL_GOVERNANCE_ERROR__TOTAL_VOTE_WEIGHT_MUST_BE100_PERCENT = 0x26b; // 619
 /** InvalidMultiChoiceProposalParameters: Invalid multi choice proposal parameters */
 export const SPL_GOVERNANCE_ERROR__INVALID_MULTI_CHOICE_PROPOSAL_PARAMETERS = 0x26c; // 620
-/** InvalidGovernanceForRequiredSignatory: Invalid Governance for RequiredSignatory */
-export const SPL_GOVERNANCE_ERROR__INVALID_GOVERNANCE_FOR_REQUIRED_SIGNATORY = 0x26d; // 621
-/** SignatoryRecordAlreadyExists: Signatory Record has already been created */
-export const SPL_GOVERNANCE_ERROR__SIGNATORY_RECORD_ALREADY_EXISTS = 0x26e; // 622
 /** InstructionDeprecated: Instruction has been removed */
-export const SPL_GOVERNANCE_ERROR__INSTRUCTION_DEPRECATED = 0x26f; // 623
-/** MissingRequiredSignatories: Proposal is missing required signatories */
-export const SPL_GOVERNANCE_ERROR__MISSING_REQUIRED_SIGNATORIES = 0x270; // 624
+export const SPL_GOVERNANCE_ERROR__INSTRUCTION_DEPRECATED = 0x26d; // 621
+/** MathematicalOverflow: Mathematical Overflow */
+export const SPL_GOVERNANCE_ERROR__MATHEMATICAL_OVERFLOW = 0x26e; // 622
+/** InvalidLookupTableAccountOwner: Invalid lookup table account owner */
+export const SPL_GOVERNANCE_ERROR__INVALID_LOOKUP_TABLE_ACCOUNT_OWNER = 0x26f; // 623
+/** InvalidLookupTableAccountKey: Invalid lookup table account key */
+export const SPL_GOVERNANCE_ERROR__INVALID_LOOKUP_TABLE_ACCOUNT_KEY = 0x270; // 624
+/** InvalidNumberOfAccountsInMessage: Invalid number of accounts in message */
+export const SPL_GOVERNANCE_ERROR__INVALID_NUMBER_OF_ACCOUNTS_IN_MESSAGE = 0x271; // 625
+/** InvalidAccountFoundInMessage: Invalid account found in message */
+export const SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_FOUND_IN_MESSAGE = 0x272; // 626
+/** InvalidAccountSigner: Invalid account signer found in message */
+export const SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_SIGNER = 0x273; // 627
+/** InvalidAccountWritable: Invalid writable account found in message */
+export const SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_WRITABLE = 0x274; // 628
+/** InvalidAccountFound: Invalid account found */
+export const SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_FOUND = 0x275; // 629
+/** MissingAddressInLookuptable: Account in lookuptable is missing */
+export const SPL_GOVERNANCE_ERROR__MISSING_ADDRESS_IN_LOOKUPTABLE = 0x276; // 630
+/** ProtectedAccount: Account is protected, it cannot be passed into a CPI as writable */
+export const SPL_GOVERNANCE_ERROR__PROTECTED_ACCOUNT = 0x277; // 631
+/** InvalidTransactionMessage: TransactionMessage is malformed */
+export const SPL_GOVERNANCE_ERROR__INVALID_TRANSACTION_MESSAGE = 0x278; // 632
+/** TransactionBufferAlreadyExists: Transaction buffer already exists */
+export const SPL_GOVERNANCE_ERROR__TRANSACTION_BUFFER_ALREADY_EXISTS = 0x279; // 633
+/** VersionedTransactionAlreadyExists: Versioned Transaction already exists */
+export const SPL_GOVERNANCE_ERROR__VERSIONED_TRANSACTION_ALREADY_EXISTS = 0x27a; // 634
+/** TransactionBufferUnauthorizedExtension: Transaction buffer unauthorized extension */
+export const SPL_GOVERNANCE_ERROR__TRANSACTION_BUFFER_UNAUTHORIZED_EXTENSION = 0x27b; // 635
+/** VersionedTransactionAlreadyRemoved: Versioned Transaction already removed */
+export const SPL_GOVERNANCE_ERROR__VERSIONED_TRANSACTION_ALREADY_REMOVED = 0x27c; // 636
+/** FinalBufferSizeExceeded: Final buffer exceeded 10128 bytes */
+export const SPL_GOVERNANCE_ERROR__FINAL_BUFFER_SIZE_EXCEEDED = 0x27d; // 637
+/** FinalBufferHashMismatch: Final message buffer hash doesnt match the expected hash */
+export const SPL_GOVERNANCE_ERROR__FINAL_BUFFER_HASH_MISMATCH = 0x27e; // 638
+/** FinalBufferSizeMismatch: Final buffer size mismatch */
+export const SPL_GOVERNANCE_ERROR__FINAL_BUFFER_SIZE_MISMATCH = 0x27f; // 639
+/** InvalidNumberOfAccounts: Invalid number of accounts in the address look up table account */
+export const SPL_GOVERNANCE_ERROR__INVALID_NUMBER_OF_ACCOUNTS = 0x280; // 640
+/** TransactionBufferDoesNotExist: Transaction buffer does not exist */
+export const SPL_GOVERNANCE_ERROR__TRANSACTION_BUFFER_DOES_NOT_EXIST = 0x281; // 641
+/** InvalidAccountType: Invalid account type */
+export const SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_TYPE = 0x282; // 642
+/** TransactionCreatorMustSign: Transaction creator must sign */
+export const SPL_GOVERNANCE_ERROR__TRANSACTION_CREATOR_MUST_SIGN = 0x283; // 643
+/** LookupTableAccountHasBeenAltered: Lookup Table Account has been extended after vote has started */
+export const SPL_GOVERNANCE_ERROR__LOOKUP_TABLE_ACCOUNT_HAS_BEEN_ALTERED = 0x284; // 644
+/** MaintenanceMode: Program is in maintenance mode and cannot create proposals */
+export const SPL_GOVERNANCE_ERROR__MAINTENANCE_MODE = 0x285; // 645
+/** InvalidTokenProgramId: Invalid SPL Token program id */
+export const SPL_GOVERNANCE_ERROR__INVALID_TOKEN_PROGRAM_ID = 0x286; // 646
 
 export type SplGovernanceError =
   | typeof SPL_GOVERNANCE_ERROR__ALL_PROPOSALS_MUST_BE_FINALISED_TO_WITHDRAW_GOVERNING_TOKENS
@@ -282,6 +326,9 @@ export type SplGovernanceError =
   | typeof SPL_GOVERNANCE_ERROR__CANNOT_WITHDRAW_MEMBERSHIP_TOKENS
   | typeof SPL_GOVERNANCE_ERROR__CHOICE_WEIGHT_MUST_BE100_PERCENT
   | typeof SPL_GOVERNANCE_ERROR__DENY_VOTE_IS_NOT_ALLOWED
+  | typeof SPL_GOVERNANCE_ERROR__FINAL_BUFFER_HASH_MISMATCH
+  | typeof SPL_GOVERNANCE_ERROR__FINAL_BUFFER_SIZE_EXCEEDED
+  | typeof SPL_GOVERNANCE_ERROR__FINAL_BUFFER_SIZE_MISMATCH
   | typeof SPL_GOVERNANCE_ERROR__GOVERNANCE_CONFIG_CHANGE_NOT_ALLOWED
   | typeof SPL_GOVERNANCE_ERROR__GOVERNANCE_PDA_MUST_SIGN
   | typeof SPL_GOVERNANCE_ERROR__GOVERNING_TOKEN_DEPOSITS_NOT_ALLOWED
@@ -289,11 +336,15 @@ export type SplGovernanceError =
   | typeof SPL_GOVERNANCE_ERROR__GOVERNING_TOKEN_OWNER_MUST_SIGN
   | typeof SPL_GOVERNANCE_ERROR__GOVERNING_TOKEN_OWNER_OR_DELEGATE_MUST_SIGN
   | typeof SPL_GOVERNANCE_ERROR__INSTRUCTION_DEPRECATED
+  | typeof SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_FOUND
+  | typeof SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_FOUND_IN_MESSAGE
+  | typeof SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_SIGNER
+  | typeof SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_TYPE
+  | typeof SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_WRITABLE
   | typeof SPL_GOVERNANCE_ERROR__INVALID_AUTHORITY_FOR_REALM
   | typeof SPL_GOVERNANCE_ERROR__INVALID_DEPOSIT_EXEMPT_PROPOSAL_COUNT
   | typeof SPL_GOVERNANCE_ERROR__INVALID_DEPOSIT_PAYER_FOR_PROPOSAL_DEPOSIT
   | typeof SPL_GOVERNANCE_ERROR__INVALID_GOVERNANCE_FOR_PROPOSAL
-  | typeof SPL_GOVERNANCE_ERROR__INVALID_GOVERNANCE_FOR_REQUIRED_SIGNATORY
   | typeof SPL_GOVERNANCE_ERROR__INVALID_GOVERNING_MINT_FOR_PROPOSAL
   | typeof SPL_GOVERNANCE_ERROR__INVALID_GOVERNING_MINT_FOR_TOKEN_OWNER_RECORD
   | typeof SPL_GOVERNANCE_ERROR__INVALID_GOVERNING_TOKEN_HOLDING_ACCOUNT
@@ -301,12 +352,16 @@ export type SplGovernanceError =
   | typeof SPL_GOVERNANCE_ERROR__INVALID_GOVERNING_TOKEN_OWNER_FOR_VOTE_RECORD
   | typeof SPL_GOVERNANCE_ERROR__INVALID_GOVERNING_TOKEN_SOURCE
   | typeof SPL_GOVERNANCE_ERROR__INVALID_INSTRUCTION
+  | typeof SPL_GOVERNANCE_ERROR__INVALID_LOOKUP_TABLE_ACCOUNT_KEY
+  | typeof SPL_GOVERNANCE_ERROR__INVALID_LOOKUP_TABLE_ACCOUNT_OWNER
   | typeof SPL_GOVERNANCE_ERROR__INVALID_MAX_VOTER_WEIGHT_ABSOLUTE_VALUE
   | typeof SPL_GOVERNANCE_ERROR__INVALID_MAX_VOTER_WEIGHT_RECORD_FOR_GOVERNING_TOKEN_MINT
   | typeof SPL_GOVERNANCE_ERROR__INVALID_MAX_VOTER_WEIGHT_RECORD_FOR_REALM
   | typeof SPL_GOVERNANCE_ERROR__INVALID_MAX_VOTER_WEIGHT_SUPPLY_FRACTION
   | typeof SPL_GOVERNANCE_ERROR__INVALID_MINT_AUTHORITY
   | typeof SPL_GOVERNANCE_ERROR__INVALID_MULTI_CHOICE_PROPOSAL_PARAMETERS
+  | typeof SPL_GOVERNANCE_ERROR__INVALID_NUMBER_OF_ACCOUNTS
+  | typeof SPL_GOVERNANCE_ERROR__INVALID_NUMBER_OF_ACCOUNTS_IN_MESSAGE
   | typeof SPL_GOVERNANCE_ERROR__INVALID_NUMBER_OF_VOTE_CHOICES
   | typeof SPL_GOVERNANCE_ERROR__INVALID_PROGRAM_DATA_ACCOUNT_ADDRESS
   | typeof SPL_GOVERNANCE_ERROR__INVALID_PROGRAM_DATA_ACCOUNT_DATA
@@ -335,7 +390,9 @@ export type SplGovernanceError =
   | typeof SPL_GOVERNANCE_ERROR__INVALID_STATE_TO_COMPLETE_PROPOSAL
   | typeof SPL_GOVERNANCE_ERROR__INVALID_TOKEN_OWNER
   | typeof SPL_GOVERNANCE_ERROR__INVALID_TOKEN_OWNER_RECORD_ACCOUNT_ADDRESS
+  | typeof SPL_GOVERNANCE_ERROR__INVALID_TOKEN_PROGRAM_ID
   | typeof SPL_GOVERNANCE_ERROR__INVALID_TRANSACTION_INDEX
+  | typeof SPL_GOVERNANCE_ERROR__INVALID_TRANSACTION_MESSAGE
   | typeof SPL_GOVERNANCE_ERROR__INVALID_UPGRADE_AUTHORITY
   | typeof SPL_GOVERNANCE_ERROR__INVALID_VOTE_CHOICE_WEIGHT_PERCENTAGE
   | typeof SPL_GOVERNANCE_ERROR__INVALID_VOTER_WEIGHT_RECORD_FOR_GOVERNING_TOKEN_MINT
@@ -343,10 +400,13 @@ export type SplGovernanceError =
   | typeof SPL_GOVERNANCE_ERROR__INVALID_VOTER_WEIGHT_RECORD_FOR_TOKEN_OWNER
   | typeof SPL_GOVERNANCE_ERROR__INVALID_VOTE_THRESHOLD_PERCENTAGE
   | typeof SPL_GOVERNANCE_ERROR__LEGACY1
+  | typeof SPL_GOVERNANCE_ERROR__LOOKUP_TABLE_ACCOUNT_HAS_BEEN_ALTERED
+  | typeof SPL_GOVERNANCE_ERROR__MAINTENANCE_MODE
+  | typeof SPL_GOVERNANCE_ERROR__MATHEMATICAL_OVERFLOW
   | typeof SPL_GOVERNANCE_ERROR__MAX_VOTER_WEIGHT_RECORD_EXPIRED
   | typeof SPL_GOVERNANCE_ERROR__MINT_AUTHORITY_MUST_SIGN
   | typeof SPL_GOVERNANCE_ERROR__MINT_HAS_NO_AUTHORITY
-  | typeof SPL_GOVERNANCE_ERROR__MISSING_REQUIRED_SIGNATORIES
+  | typeof SPL_GOVERNANCE_ERROR__MISSING_ADDRESS_IN_LOOKUPTABLE
   | typeof SPL_GOVERNANCE_ERROR__NOT_ENOUGH_TOKENS_TO_CREATE_GOVERNANCE
   | typeof SPL_GOVERNANCE_ERROR__NOT_ENOUGH_TOKENS_TO_CREATE_PROPOSAL
   | typeof SPL_GOVERNANCE_ERROR__NOT_SUPPORTED_VOTE_TYPE
@@ -354,6 +414,7 @@ export type SplGovernanceError =
   | typeof SPL_GOVERNANCE_ERROR__PROPOSAL_ALREADY_EXISTS
   | typeof SPL_GOVERNANCE_ERROR__PROPOSAL_IS_NOT_EXECUTABLE
   | typeof SPL_GOVERNANCE_ERROR__PROPOSAL_VOTING_TIME_EXPIRED
+  | typeof SPL_GOVERNANCE_ERROR__PROTECTED_ACCOUNT
   | typeof SPL_GOVERNANCE_ERROR__RANKED_VOTE_IS_NOT_SUPPORTED
   | typeof SPL_GOVERNANCE_ERROR__REALM_ALREADY_EXISTS
   | typeof SPL_GOVERNANCE_ERROR__REALM_AUTHORITY_MUST_SIGN
@@ -363,7 +424,6 @@ export type SplGovernanceError =
   | typeof SPL_GOVERNANCE_ERROR__RESERVED_BUFFER_MUST_BE_EMPTY
   | typeof SPL_GOVERNANCE_ERROR__SIGNATORY_ALREADY_SIGNED_OFF
   | typeof SPL_GOVERNANCE_ERROR__SIGNATORY_MUST_SIGN
-  | typeof SPL_GOVERNANCE_ERROR__SIGNATORY_RECORD_ALREADY_EXISTS
   | typeof SPL_GOVERNANCE_ERROR__SINGLE_CHOICE_ONLY_IS_ALLOWED
   | typeof SPL_GOVERNANCE_ERROR__SPL_TOKEN_ACCOUNT_DOES_NOT_EXIST
   | typeof SPL_GOVERNANCE_ERROR__SPL_TOKEN_ACCOUNT_NOT_INITIALIZED
@@ -380,8 +440,14 @@ export type SplGovernanceError =
   | typeof SPL_GOVERNANCE_ERROR__TRANSACTION_ALREADY_EXECUTED
   | typeof SPL_GOVERNANCE_ERROR__TRANSACTION_ALREADY_EXISTS
   | typeof SPL_GOVERNANCE_ERROR__TRANSACTION_ALREADY_FLAGGED_WITH_ERROR
+  | typeof SPL_GOVERNANCE_ERROR__TRANSACTION_BUFFER_ALREADY_EXISTS
+  | typeof SPL_GOVERNANCE_ERROR__TRANSACTION_BUFFER_DOES_NOT_EXIST
+  | typeof SPL_GOVERNANCE_ERROR__TRANSACTION_BUFFER_UNAUTHORIZED_EXTENSION
+  | typeof SPL_GOVERNANCE_ERROR__TRANSACTION_CREATOR_MUST_SIGN
   | typeof SPL_GOVERNANCE_ERROR__TRANSACTION_HOLD_UP_TIME_BELOW_REQUIRED_MIN
   | typeof SPL_GOVERNANCE_ERROR__UPGRADE_AUTHORITY_MUST_SIGN
+  | typeof SPL_GOVERNANCE_ERROR__VERSIONED_TRANSACTION_ALREADY_EXISTS
+  | typeof SPL_GOVERNANCE_ERROR__VERSIONED_TRANSACTION_ALREADY_REMOVED
   | typeof SPL_GOVERNANCE_ERROR__VOTE_ALREADY_EXISTS
   | typeof SPL_GOVERNANCE_ERROR__VOTE_ALREADY_RELINQUISHED
   | typeof SPL_GOVERNANCE_ERROR__VOTE_NOT_ALLOWED_IN_COOL_OFF_TIME
@@ -411,18 +477,25 @@ if (process.env["NODE_ENV"] !== "production") {
     [SPL_GOVERNANCE_ERROR__CANNOT_WITHDRAW_MEMBERSHIP_TOKENS]: `Cannot withdraw membership tokens`,
     [SPL_GOVERNANCE_ERROR__CHOICE_WEIGHT_MUST_BE100_PERCENT]: `Choice weight must be 100%`,
     [SPL_GOVERNANCE_ERROR__DENY_VOTE_IS_NOT_ALLOWED]: `Deny vote is not allowed`,
+    [SPL_GOVERNANCE_ERROR__FINAL_BUFFER_HASH_MISMATCH]: `Final message buffer hash doesnt match the expected hash`,
+    [SPL_GOVERNANCE_ERROR__FINAL_BUFFER_SIZE_EXCEEDED]: `Final buffer exceeded 10128 bytes`,
+    [SPL_GOVERNANCE_ERROR__FINAL_BUFFER_SIZE_MISMATCH]: `Final buffer size mismatch`,
     [SPL_GOVERNANCE_ERROR__GOVERNANCE_CONFIG_CHANGE_NOT_ALLOWED]: `GovernanceConfig change not allowed`,
     [SPL_GOVERNANCE_ERROR__GOVERNANCE_PDA_MUST_SIGN]: `Governance PDA must sign`,
     [SPL_GOVERNANCE_ERROR__GOVERNING_TOKEN_DEPOSITS_NOT_ALLOWED]: `Governing token deposits not allowed`,
     [SPL_GOVERNANCE_ERROR__GOVERNING_TOKEN_MINT_NOT_ALLOWED_TO_VOTE]: `GoverningTokenMint not allowed to vote`,
     [SPL_GOVERNANCE_ERROR__GOVERNING_TOKEN_OWNER_MUST_SIGN]: `Governing Token Owner must sign transaction`,
-    [SPL_GOVERNANCE_ERROR__GOVERNING_TOKEN_OWNER_OR_DELEGATE_MUST_SIGN]: `Governing Token Owner or Delegate  must sign transaction`,
+    [SPL_GOVERNANCE_ERROR__GOVERNING_TOKEN_OWNER_OR_DELEGATE_MUST_SIGN]: `Governing Token Owner or Delegate must sign transaction`,
     [SPL_GOVERNANCE_ERROR__INSTRUCTION_DEPRECATED]: `Instruction has been removed`,
+    [SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_FOUND]: `Invalid account found`,
+    [SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_FOUND_IN_MESSAGE]: `Invalid account found in message`,
+    [SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_SIGNER]: `Invalid account signer found in message`,
+    [SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_TYPE]: `Invalid account type`,
+    [SPL_GOVERNANCE_ERROR__INVALID_ACCOUNT_WRITABLE]: `Invalid writable account found in message`,
     [SPL_GOVERNANCE_ERROR__INVALID_AUTHORITY_FOR_REALM]: `Invalid Authority for Realm`,
     [SPL_GOVERNANCE_ERROR__INVALID_DEPOSIT_EXEMPT_PROPOSAL_COUNT]: `Invalid deposit_exempt_proposal_count`,
     [SPL_GOVERNANCE_ERROR__INVALID_DEPOSIT_PAYER_FOR_PROPOSAL_DEPOSIT]: `Invalid deposit Payer for ProposalDeposit`,
     [SPL_GOVERNANCE_ERROR__INVALID_GOVERNANCE_FOR_PROPOSAL]: `Proposal does not belong to the given Governance`,
-    [SPL_GOVERNANCE_ERROR__INVALID_GOVERNANCE_FOR_REQUIRED_SIGNATORY]: `Invalid Governance for RequiredSignatory`,
     [SPL_GOVERNANCE_ERROR__INVALID_GOVERNING_MINT_FOR_PROPOSAL]: `Proposal does not belong to given Governing Mint`,
     [SPL_GOVERNANCE_ERROR__INVALID_GOVERNING_MINT_FOR_TOKEN_OWNER_RECORD]: `Invalid GoverningMint for TokenOwnerRecord`,
     [SPL_GOVERNANCE_ERROR__INVALID_GOVERNING_TOKEN_HOLDING_ACCOUNT]: `Invalid governing token holding account`,
@@ -430,12 +503,16 @@ if (process.env["NODE_ENV"] !== "production") {
     [SPL_GOVERNANCE_ERROR__INVALID_GOVERNING_TOKEN_OWNER_FOR_VOTE_RECORD]: `Invalid GoverningTokenOwner for VoteRecord`,
     [SPL_GOVERNANCE_ERROR__INVALID_GOVERNING_TOKEN_SOURCE]: `Invalid GoverningToken source`,
     [SPL_GOVERNANCE_ERROR__INVALID_INSTRUCTION]: `Invalid instruction passed to program`,
+    [SPL_GOVERNANCE_ERROR__INVALID_LOOKUP_TABLE_ACCOUNT_KEY]: `Invalid lookup table account key`,
+    [SPL_GOVERNANCE_ERROR__INVALID_LOOKUP_TABLE_ACCOUNT_OWNER]: `Invalid lookup table account owner`,
     [SPL_GOVERNANCE_ERROR__INVALID_MAX_VOTER_WEIGHT_ABSOLUTE_VALUE]: `Invalid max voter weight absolute value`,
     [SPL_GOVERNANCE_ERROR__INVALID_MAX_VOTER_WEIGHT_RECORD_FOR_GOVERNING_TOKEN_MINT]: `Invalid MaxVoterWeightRecord for GoverningTokenMint`,
     [SPL_GOVERNANCE_ERROR__INVALID_MAX_VOTER_WEIGHT_RECORD_FOR_REALM]: `Invalid MaxVoterWeightRecord for Realm`,
     [SPL_GOVERNANCE_ERROR__INVALID_MAX_VOTER_WEIGHT_SUPPLY_FRACTION]: `Invalid max voter weight supply fraction`,
     [SPL_GOVERNANCE_ERROR__INVALID_MINT_AUTHORITY]: `Invalid mint authority`,
     [SPL_GOVERNANCE_ERROR__INVALID_MULTI_CHOICE_PROPOSAL_PARAMETERS]: `Invalid multi choice proposal parameters`,
+    [SPL_GOVERNANCE_ERROR__INVALID_NUMBER_OF_ACCOUNTS]: `Invalid number of accounts in the address look up table account`,
+    [SPL_GOVERNANCE_ERROR__INVALID_NUMBER_OF_ACCOUNTS_IN_MESSAGE]: `Invalid number of accounts in message`,
     [SPL_GOVERNANCE_ERROR__INVALID_NUMBER_OF_VOTE_CHOICES]: `Invalid number of vote choices`,
     [SPL_GOVERNANCE_ERROR__INVALID_PROGRAM_DATA_ACCOUNT_ADDRESS]: `Invalid ProgramData account address`,
     [SPL_GOVERNANCE_ERROR__INVALID_PROGRAM_DATA_ACCOUNT_DATA]: `Invalid ProgramData account Data`,
@@ -464,7 +541,9 @@ if (process.env["NODE_ENV"] !== "production") {
     [SPL_GOVERNANCE_ERROR__INVALID_STATE_TO_COMPLETE_PROPOSAL]: `Invalid state for proposal state transition to Completed`,
     [SPL_GOVERNANCE_ERROR__INVALID_TOKEN_OWNER]: `Invalid token owner`,
     [SPL_GOVERNANCE_ERROR__INVALID_TOKEN_OWNER_RECORD_ACCOUNT_ADDRESS]: `Invalid Token Owner Record account address`,
+    [SPL_GOVERNANCE_ERROR__INVALID_TOKEN_PROGRAM_ID]: `Invalid SPL Token program id`,
     [SPL_GOVERNANCE_ERROR__INVALID_TRANSACTION_INDEX]: `Invalid Transaction index`,
+    [SPL_GOVERNANCE_ERROR__INVALID_TRANSACTION_MESSAGE]: `TransactionMessage is malformed`,
     [SPL_GOVERNANCE_ERROR__INVALID_UPGRADE_AUTHORITY]: `Provided upgrade authority doesn't match current program upgrade authority`,
     [SPL_GOVERNANCE_ERROR__INVALID_VOTE_CHOICE_WEIGHT_PERCENTAGE]: `Invalid vote choice weight percentage`,
     [SPL_GOVERNANCE_ERROR__INVALID_VOTER_WEIGHT_RECORD_FOR_GOVERNING_TOKEN_MINT]: `Invalid VoterWeightRecord for GoverningTokenMint`,
@@ -472,10 +551,13 @@ if (process.env["NODE_ENV"] !== "production") {
     [SPL_GOVERNANCE_ERROR__INVALID_VOTER_WEIGHT_RECORD_FOR_TOKEN_OWNER]: `Invalid VoterWeightRecord for TokenOwner`,
     [SPL_GOVERNANCE_ERROR__INVALID_VOTE_THRESHOLD_PERCENTAGE]: `Invalid Governance config: Vote threshold percentage out of range`,
     [SPL_GOVERNANCE_ERROR__LEGACY1]: `Legacy1`,
+    [SPL_GOVERNANCE_ERROR__LOOKUP_TABLE_ACCOUNT_HAS_BEEN_ALTERED]: `Lookup Table Account has been extended after vote has started`,
+    [SPL_GOVERNANCE_ERROR__MAINTENANCE_MODE]: `Program is in maintenance mode and cannot create proposals`,
+    [SPL_GOVERNANCE_ERROR__MATHEMATICAL_OVERFLOW]: `Mathematical Overflow`,
     [SPL_GOVERNANCE_ERROR__MAX_VOTER_WEIGHT_RECORD_EXPIRED]: `MaxVoterWeightRecord expired`,
     [SPL_GOVERNANCE_ERROR__MINT_AUTHORITY_MUST_SIGN]: `Current mint authority must sign transaction`,
     [SPL_GOVERNANCE_ERROR__MINT_HAS_NO_AUTHORITY]: `Mint has no authority`,
-    [SPL_GOVERNANCE_ERROR__MISSING_REQUIRED_SIGNATORIES]: `Proposal is missing required signatories`,
+    [SPL_GOVERNANCE_ERROR__MISSING_ADDRESS_IN_LOOKUPTABLE]: `Account in lookuptable is missing`,
     [SPL_GOVERNANCE_ERROR__NOT_ENOUGH_TOKENS_TO_CREATE_GOVERNANCE]: `Owner doesn't have enough governing tokens to create Governance`,
     [SPL_GOVERNANCE_ERROR__NOT_ENOUGH_TOKENS_TO_CREATE_PROPOSAL]: `Owner doesn't have enough governing tokens to create Proposal`,
     [SPL_GOVERNANCE_ERROR__NOT_SUPPORTED_VOTE_TYPE]: `Not supported VoteType`,
@@ -483,6 +565,7 @@ if (process.env["NODE_ENV"] !== "production") {
     [SPL_GOVERNANCE_ERROR__PROPOSAL_ALREADY_EXISTS]: `Proposal for the given Governance, Governing Token Mint and index already exists`,
     [SPL_GOVERNANCE_ERROR__PROPOSAL_IS_NOT_EXECUTABLE]: `Proposal is not not executable`,
     [SPL_GOVERNANCE_ERROR__PROPOSAL_VOTING_TIME_EXPIRED]: `Proposal voting time expired`,
+    [SPL_GOVERNANCE_ERROR__PROTECTED_ACCOUNT]: `Account is protected, it cannot be passed into a CPI as writable`,
     [SPL_GOVERNANCE_ERROR__RANKED_VOTE_IS_NOT_SUPPORTED]: `Ranked vote is not supported`,
     [SPL_GOVERNANCE_ERROR__REALM_ALREADY_EXISTS]: `Realm with the given name and governing mints already exists`,
     [SPL_GOVERNANCE_ERROR__REALM_AUTHORITY_MUST_SIGN]: `Realm authority must sign`,
@@ -492,7 +575,6 @@ if (process.env["NODE_ENV"] !== "production") {
     [SPL_GOVERNANCE_ERROR__RESERVED_BUFFER_MUST_BE_EMPTY]: `Reserved buffer must be empty`,
     [SPL_GOVERNANCE_ERROR__SIGNATORY_ALREADY_SIGNED_OFF]: `Signatory already signed off`,
     [SPL_GOVERNANCE_ERROR__SIGNATORY_MUST_SIGN]: `Signatory must sign`,
-    [SPL_GOVERNANCE_ERROR__SIGNATORY_RECORD_ALREADY_EXISTS]: `Signatory Record has already been created`,
     [SPL_GOVERNANCE_ERROR__SINGLE_CHOICE_ONLY_IS_ALLOWED]: `Single choice only is allowed`,
     [SPL_GOVERNANCE_ERROR__SPL_TOKEN_ACCOUNT_DOES_NOT_EXIST]: `Token Account doesn't exist`,
     [SPL_GOVERNANCE_ERROR__SPL_TOKEN_ACCOUNT_NOT_INITIALIZED]: `Token Account is not initialized`,
@@ -509,8 +591,14 @@ if (process.env["NODE_ENV"] !== "production") {
     [SPL_GOVERNANCE_ERROR__TRANSACTION_ALREADY_EXECUTED]: `Transaction already executed`,
     [SPL_GOVERNANCE_ERROR__TRANSACTION_ALREADY_EXISTS]: `Transaction at the given index for the Proposal already exists`,
     [SPL_GOVERNANCE_ERROR__TRANSACTION_ALREADY_FLAGGED_WITH_ERROR]: `Transaction already flagged with error`,
+    [SPL_GOVERNANCE_ERROR__TRANSACTION_BUFFER_ALREADY_EXISTS]: `Transaction buffer already exists`,
+    [SPL_GOVERNANCE_ERROR__TRANSACTION_BUFFER_DOES_NOT_EXIST]: `Transaction buffer does not exist`,
+    [SPL_GOVERNANCE_ERROR__TRANSACTION_BUFFER_UNAUTHORIZED_EXTENSION]: `Transaction buffer unauthorized extension`,
+    [SPL_GOVERNANCE_ERROR__TRANSACTION_CREATOR_MUST_SIGN]: `Transaction creator must sign`,
     [SPL_GOVERNANCE_ERROR__TRANSACTION_HOLD_UP_TIME_BELOW_REQUIRED_MIN]: `Transaction hold up time is below the min specified by Governance`,
     [SPL_GOVERNANCE_ERROR__UPGRADE_AUTHORITY_MUST_SIGN]: `Current program upgrade authority must sign transaction`,
+    [SPL_GOVERNANCE_ERROR__VERSIONED_TRANSACTION_ALREADY_EXISTS]: `Versioned Transaction already exists`,
+    [SPL_GOVERNANCE_ERROR__VERSIONED_TRANSACTION_ALREADY_REMOVED]: `Versioned Transaction already removed`,
     [SPL_GOVERNANCE_ERROR__VOTE_ALREADY_EXISTS]: `Token Owner already voted on the Proposal`,
     [SPL_GOVERNANCE_ERROR__VOTE_ALREADY_RELINQUISHED]: `Vote already relinquished`,
     [SPL_GOVERNANCE_ERROR__VOTE_NOT_ALLOWED_IN_COOL_OFF_TIME]: `Vote not allowed in cool off time`,

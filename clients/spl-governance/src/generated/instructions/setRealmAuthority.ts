@@ -55,7 +55,8 @@ export type SetRealmAuthorityInstruction<
   TProgram extends string = typeof SPL_GOVERNANCE_PROGRAM_ADDRESS,
   TAccountRealmAccount extends string | AccountMeta<string> = string,
   TAccountRealmAuthority extends string | AccountMeta<string> = string,
-  TAccountNewRealmAuthority extends string | AccountMeta<string> = string,
+  TAccountNewRealmAuthority extends string | AccountMeta<string> | undefined =
+    undefined,
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
 > = Instruction<TProgram> &
   InstructionWithData<ReadonlyUint8Array> &
@@ -68,9 +69,13 @@ export type SetRealmAuthorityInstruction<
         ? ReadonlySignerAccount<TAccountRealmAuthority> &
             AccountSignerMeta<TAccountRealmAuthority>
         : TAccountRealmAuthority,
-      TAccountNewRealmAuthority extends string
-        ? ReadonlyAccount<TAccountNewRealmAuthority>
-        : TAccountNewRealmAuthority,
+      ...(TAccountNewRealmAuthority extends undefined
+        ? []
+        : [
+            TAccountNewRealmAuthority extends string
+              ? ReadonlyAccount<TAccountNewRealmAuthority>
+              : TAccountNewRealmAuthority,
+          ]),
       ...TRemainingAccounts,
     ]
   >;
@@ -167,7 +172,7 @@ export function getSetRealmAuthorityInstruction<
       : programAddressInput.address;
 
   // Account meta helper.
-  const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
+  const getAccountMeta = getAccountMetaFactory(programAddress, "omitted");
 
   // Original accounts.
   const originalAccounts = {
@@ -200,7 +205,7 @@ export function getSetRealmAuthorityInstruction<
       getAccountMeta("realmAccount", accounts.realmAccount),
       getAccountMeta("realmAuthority", accounts.realmAuthority),
       getAccountMeta("newRealmAuthority", accounts.newRealmAuthority),
-    ],
+    ].filter(<T>(x: T | undefined): x is T => x !== undefined),
     data: getSetRealmAuthorityInstructionDataEncoder().encode(
       args as SetRealmAuthorityInstructionDataArgs,
     ),
@@ -244,12 +249,12 @@ export function parseSetRealmAuthorityInstruction<
     InstructionWithAccounts<TAccountMetas> &
     InstructionWithData<ReadonlyUint8Array>,
 ): ParsedSetRealmAuthorityInstruction<TProgram, TAccountMetas> {
-  if (instruction.accounts.length < 3) {
+  if (instruction.accounts.length < 2) {
     throw new SolanaError(
       SOLANA_ERROR__PROGRAM_CLIENTS__INSUFFICIENT_ACCOUNT_METAS,
       {
         actualAccountMetas: instruction.accounts.length,
-        expectedAccountMetas: 3,
+        expectedAccountMetas: 2,
       },
     );
   }
@@ -259,11 +264,11 @@ export function parseSetRealmAuthorityInstruction<
     accountIndex += 1;
     return accountMeta;
   };
+  let optionalAccountsRemaining = instruction.accounts.length - 2;
   const getNextOptionalAccount = () => {
-    const accountMeta = getNextAccount();
-    return accountMeta.address === SPL_GOVERNANCE_PROGRAM_ADDRESS
-      ? undefined
-      : accountMeta;
+    if (optionalAccountsRemaining === 0) return undefined;
+    optionalAccountsRemaining -= 1;
+    return getNextAccount();
   };
   return {
     programAddress: instruction.programAddress,

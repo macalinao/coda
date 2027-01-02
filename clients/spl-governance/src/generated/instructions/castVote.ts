@@ -28,6 +28,7 @@ import {
   type ReadonlySignerAccount,
   type ReadonlyUint8Array,
   type WritableAccount,
+  type WritableSignerAccount,
 } from "@solana/kit";
 import {
   getAccountMetaFactory,
@@ -66,8 +67,12 @@ export type CastVoteInstruction<
   TAccountSystemProgram extends string | AccountMeta<string> =
     "11111111111111111111111111111111",
   TAccountRealmConfigAccount extends string | AccountMeta<string> = string,
-  TAccountVoterWeightRecord extends string | AccountMeta<string> = string,
-  TAccountMaxVoterWeightRecord extends string | AccountMeta<string> = string,
+  TAccountVoterWeightRecord extends string | AccountMeta<string> | undefined =
+    undefined,
+  TAccountMaxVoterWeightRecord extends
+    | string
+    | AccountMeta<string>
+    | undefined = undefined,
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
 > = Instruction<TProgram> &
   InstructionWithData<ReadonlyUint8Array> &
@@ -99,7 +104,7 @@ export type CastVoteInstruction<
         ? ReadonlyAccount<TAccountGoverningTokenMint>
         : TAccountGoverningTokenMint,
       TAccountPayer extends string
-        ? ReadonlySignerAccount<TAccountPayer> &
+        ? WritableSignerAccount<TAccountPayer> &
             AccountSignerMeta<TAccountPayer>
         : TAccountPayer,
       TAccountSystemProgram extends string
@@ -108,12 +113,20 @@ export type CastVoteInstruction<
       TAccountRealmConfigAccount extends string
         ? ReadonlyAccount<TAccountRealmConfigAccount>
         : TAccountRealmConfigAccount,
-      TAccountVoterWeightRecord extends string
-        ? ReadonlyAccount<TAccountVoterWeightRecord>
-        : TAccountVoterWeightRecord,
-      TAccountMaxVoterWeightRecord extends string
-        ? ReadonlyAccount<TAccountMaxVoterWeightRecord>
-        : TAccountMaxVoterWeightRecord,
+      ...(TAccountVoterWeightRecord extends undefined
+        ? []
+        : [
+            TAccountVoterWeightRecord extends string
+              ? ReadonlyAccount<TAccountVoterWeightRecord>
+              : TAccountVoterWeightRecord,
+          ]),
+      ...(TAccountMaxVoterWeightRecord extends undefined
+        ? []
+        : [
+            TAccountMaxVoterWeightRecord extends string
+              ? ReadonlyAccount<TAccountMaxVoterWeightRecord>
+              : TAccountMaxVoterWeightRecord,
+          ]),
       ...TRemainingAccounts,
     ]
   >;
@@ -307,7 +320,7 @@ export function getCastVoteInstruction<
       : programAddressInput.address;
 
   // Account meta helper.
-  const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
+  const getAccountMeta = getAccountMetaFactory(programAddress, "omitted");
 
   // Original accounts.
   const originalAccounts = {
@@ -351,7 +364,7 @@ export function getCastVoteInstruction<
       isSigner: false,
       isWritable: false,
     },
-    payer: { value: input.payer ?? null, isSigner: true, isWritable: false },
+    payer: { value: input.payer ?? null, isSigner: true, isWritable: true },
     systemProgram: {
       value: input.systemProgram ?? null,
       isSigner: false,
@@ -405,7 +418,7 @@ export function getCastVoteInstruction<
       getAccountMeta("realmConfigAccount", accounts.realmConfigAccount),
       getAccountMeta("voterWeightRecord", accounts.voterWeightRecord),
       getAccountMeta("maxVoterWeightRecord", accounts.maxVoterWeightRecord),
-    ],
+    ].filter(<T>(x: T | undefined): x is T => x !== undefined),
     data: getCastVoteInstructionDataEncoder().encode(
       args as CastVoteInstructionDataArgs,
     ),
@@ -512,12 +525,12 @@ export function parseCastVoteInstruction<
     InstructionWithAccounts<TAccountMetas> &
     InstructionWithData<ReadonlyUint8Array>,
 ): ParsedCastVoteInstruction<TProgram, TAccountMetas> {
-  if (instruction.accounts.length < 13) {
+  if (instruction.accounts.length < 11) {
     throw new SolanaError(
       SOLANA_ERROR__PROGRAM_CLIENTS__INSUFFICIENT_ACCOUNT_METAS,
       {
         actualAccountMetas: instruction.accounts.length,
-        expectedAccountMetas: 13,
+        expectedAccountMetas: 11,
       },
     );
   }
@@ -527,11 +540,11 @@ export function parseCastVoteInstruction<
     accountIndex += 1;
     return accountMeta;
   };
+  let optionalAccountsRemaining = instruction.accounts.length - 11;
   const getNextOptionalAccount = () => {
-    const accountMeta = getNextAccount();
-    return accountMeta.address === SPL_GOVERNANCE_PROGRAM_ADDRESS
-      ? undefined
-      : accountMeta;
+    if (optionalAccountsRemaining === 0) return undefined;
+    optionalAccountsRemaining -= 1;
+    return getNextAccount();
   };
   return {
     programAddress: instruction.programAddress,

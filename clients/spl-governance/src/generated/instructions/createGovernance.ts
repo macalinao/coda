@@ -28,6 +28,7 @@ import {
   type ReadonlySignerAccount,
   type ReadonlyUint8Array,
   type WritableAccount,
+  type WritableSignerAccount,
 } from "@solana/kit";
 import {
   getAccountMetaFactory,
@@ -63,7 +64,8 @@ export type CreateGovernanceInstruction<
     "11111111111111111111111111111111",
   TAccountGovernanceAuthority extends string | AccountMeta<string> = string,
   TAccountRealmConfigAccount extends string | AccountMeta<string> = string,
-  TAccountVoterWeightRecord extends string | AccountMeta<string> = string,
+  TAccountVoterWeightRecord extends string | AccountMeta<string> | undefined =
+    undefined,
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
 > = Instruction<TProgram> &
   InstructionWithData<ReadonlyUint8Array> &
@@ -82,7 +84,7 @@ export type CreateGovernanceInstruction<
         ? ReadonlyAccount<TAccountGoverningTokenOwnerRecord>
         : TAccountGoverningTokenOwnerRecord,
       TAccountPayer extends string
-        ? ReadonlySignerAccount<TAccountPayer> &
+        ? WritableSignerAccount<TAccountPayer> &
             AccountSignerMeta<TAccountPayer>
         : TAccountPayer,
       TAccountSystemProgram extends string
@@ -95,9 +97,13 @@ export type CreateGovernanceInstruction<
       TAccountRealmConfigAccount extends string
         ? ReadonlyAccount<TAccountRealmConfigAccount>
         : TAccountRealmConfigAccount,
-      TAccountVoterWeightRecord extends string
-        ? ReadonlyAccount<TAccountVoterWeightRecord>
-        : TAccountVoterWeightRecord,
+      ...(TAccountVoterWeightRecord extends undefined
+        ? []
+        : [
+            TAccountVoterWeightRecord extends string
+              ? ReadonlyAccount<TAccountVoterWeightRecord>
+              : TAccountVoterWeightRecord,
+          ]),
       ...TRemainingAccounts,
     ]
   >;
@@ -255,7 +261,7 @@ export function getCreateGovernanceInstruction<
       : programAddressInput.address;
 
   // Account meta helper.
-  const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
+  const getAccountMeta = getAccountMetaFactory(programAddress, "omitted");
 
   // Original accounts.
   const originalAccounts = {
@@ -279,7 +285,7 @@ export function getCreateGovernanceInstruction<
       isSigner: false,
       isWritable: false,
     },
-    payer: { value: input.payer ?? null, isSigner: true, isWritable: false },
+    payer: { value: input.payer ?? null, isSigner: true, isWritable: true },
     systemProgram: {
       value: input.systemProgram ?? null,
       isSigner: false,
@@ -329,7 +335,7 @@ export function getCreateGovernanceInstruction<
       getAccountMeta("governanceAuthority", accounts.governanceAuthority),
       getAccountMeta("realmConfigAccount", accounts.realmConfigAccount),
       getAccountMeta("voterWeightRecord", accounts.voterWeightRecord),
-    ],
+    ].filter(<T>(x: T | undefined): x is T => x !== undefined),
     data: getCreateGovernanceInstructionDataEncoder().encode(
       args as CreateGovernanceInstructionDataArgs,
     ),
@@ -411,12 +417,12 @@ export function parseCreateGovernanceInstruction<
     InstructionWithAccounts<TAccountMetas> &
     InstructionWithData<ReadonlyUint8Array>,
 ): ParsedCreateGovernanceInstruction<TProgram, TAccountMetas> {
-  if (instruction.accounts.length < 9) {
+  if (instruction.accounts.length < 8) {
     throw new SolanaError(
       SOLANA_ERROR__PROGRAM_CLIENTS__INSUFFICIENT_ACCOUNT_METAS,
       {
         actualAccountMetas: instruction.accounts.length,
-        expectedAccountMetas: 9,
+        expectedAccountMetas: 8,
       },
     );
   }
@@ -426,11 +432,11 @@ export function parseCreateGovernanceInstruction<
     accountIndex += 1;
     return accountMeta;
   };
+  let optionalAccountsRemaining = instruction.accounts.length - 8;
   const getNextOptionalAccount = () => {
-    const accountMeta = getNextAccount();
-    return accountMeta.address === SPL_GOVERNANCE_PROGRAM_ADDRESS
-      ? undefined
-      : accountMeta;
+    if (optionalAccountsRemaining === 0) return undefined;
+    optionalAccountsRemaining -= 1;
+    return getNextAccount();
   };
   return {
     programAddress: instruction.programAddress,

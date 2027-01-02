@@ -28,6 +28,7 @@ import {
   type ReadonlySignerAccount,
   type ReadonlyUint8Array,
   type WritableAccount,
+  type WritableSignerAccount,
 } from "@solana/kit";
 import {
   getAccountMetaFactory,
@@ -55,25 +56,32 @@ export type SetRealmConfigInstruction<
   TProgram extends string = typeof SPL_GOVERNANCE_PROGRAM_ADDRESS,
   TAccountRealmAccount extends string | AccountMeta<string> = string,
   TAccountRealmAuthority extends string | AccountMeta<string> = string,
-  TAccountCouncilTokenMint extends string | AccountMeta<string> = string,
-  TAccountCouncilTokenHoldingAccount extends string | AccountMeta<string> =
-    string,
+  TAccountCouncilTokenMint extends string | AccountMeta<string> | undefined =
+    undefined,
+  TAccountCouncilTokenHoldingAccount extends
+    | string
+    | AccountMeta<string>
+    | undefined = undefined,
   TAccountSystemProgram extends string | AccountMeta<string> =
     "11111111111111111111111111111111",
   TAccountRealmConfig extends string | AccountMeta<string> = string,
   TAccountCommunityVoterWeightAddinProgramId extends
     | string
-    | AccountMeta<string> = string,
+    | AccountMeta<string>
+    | undefined = undefined,
   TAccountMaxCommunityVoterWeightAddinProgramId extends
     | string
-    | AccountMeta<string> = string,
+    | AccountMeta<string>
+    | undefined = undefined,
   TAccountCouncilVoterWeightAddinProgramId extends
     | string
-    | AccountMeta<string> = string,
+    | AccountMeta<string>
+    | undefined = undefined,
   TAccountMaxCouncilVoterWeightAddinProgramId extends
     | string
-    | AccountMeta<string> = string,
-  TAccountPayer extends string | AccountMeta<string> = string,
+    | AccountMeta<string>
+    | undefined = undefined,
+  TAccountPayer extends string | AccountMeta<string> | undefined = undefined,
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
 > = Instruction<TProgram> &
   InstructionWithData<ReadonlyUint8Array> &
@@ -86,34 +94,62 @@ export type SetRealmConfigInstruction<
         ? ReadonlySignerAccount<TAccountRealmAuthority> &
             AccountSignerMeta<TAccountRealmAuthority>
         : TAccountRealmAuthority,
-      TAccountCouncilTokenMint extends string
-        ? ReadonlyAccount<TAccountCouncilTokenMint>
-        : TAccountCouncilTokenMint,
-      TAccountCouncilTokenHoldingAccount extends string
-        ? WritableAccount<TAccountCouncilTokenHoldingAccount>
-        : TAccountCouncilTokenHoldingAccount,
+      ...(TAccountCouncilTokenMint extends undefined
+        ? []
+        : [
+            TAccountCouncilTokenMint extends string
+              ? ReadonlyAccount<TAccountCouncilTokenMint>
+              : TAccountCouncilTokenMint,
+          ]),
+      ...(TAccountCouncilTokenHoldingAccount extends undefined
+        ? []
+        : [
+            TAccountCouncilTokenHoldingAccount extends string
+              ? WritableAccount<TAccountCouncilTokenHoldingAccount>
+              : TAccountCouncilTokenHoldingAccount,
+          ]),
       TAccountSystemProgram extends string
         ? ReadonlyAccount<TAccountSystemProgram>
         : TAccountSystemProgram,
       TAccountRealmConfig extends string
         ? WritableAccount<TAccountRealmConfig>
         : TAccountRealmConfig,
-      TAccountCommunityVoterWeightAddinProgramId extends string
-        ? ReadonlyAccount<TAccountCommunityVoterWeightAddinProgramId>
-        : TAccountCommunityVoterWeightAddinProgramId,
-      TAccountMaxCommunityVoterWeightAddinProgramId extends string
-        ? ReadonlyAccount<TAccountMaxCommunityVoterWeightAddinProgramId>
-        : TAccountMaxCommunityVoterWeightAddinProgramId,
-      TAccountCouncilVoterWeightAddinProgramId extends string
-        ? ReadonlyAccount<TAccountCouncilVoterWeightAddinProgramId>
-        : TAccountCouncilVoterWeightAddinProgramId,
-      TAccountMaxCouncilVoterWeightAddinProgramId extends string
-        ? ReadonlyAccount<TAccountMaxCouncilVoterWeightAddinProgramId>
-        : TAccountMaxCouncilVoterWeightAddinProgramId,
-      TAccountPayer extends string
-        ? ReadonlySignerAccount<TAccountPayer> &
-            AccountSignerMeta<TAccountPayer>
-        : TAccountPayer,
+      ...(TAccountCommunityVoterWeightAddinProgramId extends undefined
+        ? []
+        : [
+            TAccountCommunityVoterWeightAddinProgramId extends string
+              ? ReadonlyAccount<TAccountCommunityVoterWeightAddinProgramId>
+              : TAccountCommunityVoterWeightAddinProgramId,
+          ]),
+      ...(TAccountMaxCommunityVoterWeightAddinProgramId extends undefined
+        ? []
+        : [
+            TAccountMaxCommunityVoterWeightAddinProgramId extends string
+              ? ReadonlyAccount<TAccountMaxCommunityVoterWeightAddinProgramId>
+              : TAccountMaxCommunityVoterWeightAddinProgramId,
+          ]),
+      ...(TAccountCouncilVoterWeightAddinProgramId extends undefined
+        ? []
+        : [
+            TAccountCouncilVoterWeightAddinProgramId extends string
+              ? ReadonlyAccount<TAccountCouncilVoterWeightAddinProgramId>
+              : TAccountCouncilVoterWeightAddinProgramId,
+          ]),
+      ...(TAccountMaxCouncilVoterWeightAddinProgramId extends undefined
+        ? []
+        : [
+            TAccountMaxCouncilVoterWeightAddinProgramId extends string
+              ? ReadonlyAccount<TAccountMaxCouncilVoterWeightAddinProgramId>
+              : TAccountMaxCouncilVoterWeightAddinProgramId,
+          ]),
+      ...(TAccountPayer extends undefined
+        ? []
+        : [
+            TAccountPayer extends string
+              ? WritableSignerAccount<TAccountPayer> &
+                  AccountSignerMeta<TAccountPayer>
+              : TAccountPayer,
+          ]),
       ...TRemainingAccounts,
     ]
   >;
@@ -292,7 +328,7 @@ export function getSetRealmConfigInstruction<
       : programAddressInput.address;
 
   // Account meta helper.
-  const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
+  const getAccountMeta = getAccountMetaFactory(programAddress, "omitted");
 
   // Original accounts.
   const originalAccounts = {
@@ -346,7 +382,7 @@ export function getSetRealmConfigInstruction<
       isSigner: false,
       isWritable: false,
     },
-    payer: { value: input.payer ?? null, isSigner: true, isWritable: false },
+    payer: { value: input.payer ?? null, isSigner: true, isWritable: true },
   };
   const accounts = originalAccounts as Record<
     keyof typeof originalAccounts,
@@ -390,7 +426,7 @@ export function getSetRealmConfigInstruction<
         accounts.maxCouncilVoterWeightAddinProgramId,
       ),
       getAccountMeta("payer", accounts.payer),
-    ],
+    ].filter(<T>(x: T | undefined): x is T => x !== undefined),
     data: getSetRealmConfigInstructionDataEncoder().encode(
       args as SetRealmConfigInstructionDataArgs,
     ),
@@ -486,12 +522,12 @@ export function parseSetRealmConfigInstruction<
     InstructionWithAccounts<TAccountMetas> &
     InstructionWithData<ReadonlyUint8Array>,
 ): ParsedSetRealmConfigInstruction<TProgram, TAccountMetas> {
-  if (instruction.accounts.length < 11) {
+  if (instruction.accounts.length < 4) {
     throw new SolanaError(
       SOLANA_ERROR__PROGRAM_CLIENTS__INSUFFICIENT_ACCOUNT_METAS,
       {
         actualAccountMetas: instruction.accounts.length,
-        expectedAccountMetas: 11,
+        expectedAccountMetas: 4,
       },
     );
   }
@@ -501,11 +537,11 @@ export function parseSetRealmConfigInstruction<
     accountIndex += 1;
     return accountMeta;
   };
+  let optionalAccountsRemaining = instruction.accounts.length - 4;
   const getNextOptionalAccount = () => {
-    const accountMeta = getNextAccount();
-    return accountMeta.address === SPL_GOVERNANCE_PROGRAM_ADDRESS
-      ? undefined
-      : accountMeta;
+    if (optionalAccountsRemaining === 0) return undefined;
+    optionalAccountsRemaining -= 1;
+    return getNextAccount();
   };
   return {
     programAddress: instruction.programAddress,

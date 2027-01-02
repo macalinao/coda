@@ -50,7 +50,10 @@ export type FinalizeVoteInstruction<
   TAccountTokenOwnerRecord extends string | AccountMeta<string> = string,
   TAccountGoverningTokenMint extends string | AccountMeta<string> = string,
   TAccountRealmConfig extends string | AccountMeta<string> = string,
-  TAccountMaxVoterWeightRecord extends string | AccountMeta<string> = string,
+  TAccountMaxVoterWeightRecord extends
+    | string
+    | AccountMeta<string>
+    | undefined = undefined,
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
 > = Instruction<TProgram> &
   InstructionWithData<ReadonlyUint8Array> &
@@ -74,9 +77,13 @@ export type FinalizeVoteInstruction<
       TAccountRealmConfig extends string
         ? ReadonlyAccount<TAccountRealmConfig>
         : TAccountRealmConfig,
-      TAccountMaxVoterWeightRecord extends string
-        ? ReadonlyAccount<TAccountMaxVoterWeightRecord>
-        : TAccountMaxVoterWeightRecord,
+      ...(TAccountMaxVoterWeightRecord extends undefined
+        ? []
+        : [
+            TAccountMaxVoterWeightRecord extends string
+              ? ReadonlyAccount<TAccountMaxVoterWeightRecord>
+              : TAccountMaxVoterWeightRecord,
+          ]),
       ...TRemainingAccounts,
     ]
   >;
@@ -198,7 +205,7 @@ export function getFinalizeVoteInstruction<
       : programAddressInput.address;
 
   // Account meta helper.
-  const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
+  const getAccountMeta = getAccountMetaFactory(programAddress, "omitted");
 
   // Original accounts.
   const originalAccounts = {
@@ -252,7 +259,7 @@ export function getFinalizeVoteInstruction<
       getAccountMeta("governingTokenMint", accounts.governingTokenMint),
       getAccountMeta("realmConfig", accounts.realmConfig),
       getAccountMeta("maxVoterWeightRecord", accounts.maxVoterWeightRecord),
-    ],
+    ].filter(<T>(x: T | undefined): x is T => x !== undefined),
     data: getFinalizeVoteInstructionDataEncoder().encode({}),
     programAddress,
   } as FinalizeVoteInstruction<
@@ -316,12 +323,12 @@ export function parseFinalizeVoteInstruction<
     InstructionWithAccounts<TAccountMetas> &
     InstructionWithData<ReadonlyUint8Array>,
 ): ParsedFinalizeVoteInstruction<TProgram, TAccountMetas> {
-  if (instruction.accounts.length < 7) {
+  if (instruction.accounts.length < 6) {
     throw new SolanaError(
       SOLANA_ERROR__PROGRAM_CLIENTS__INSUFFICIENT_ACCOUNT_METAS,
       {
         actualAccountMetas: instruction.accounts.length,
-        expectedAccountMetas: 7,
+        expectedAccountMetas: 6,
       },
     );
   }
@@ -331,11 +338,11 @@ export function parseFinalizeVoteInstruction<
     accountIndex += 1;
     return accountMeta;
   };
+  let optionalAccountsRemaining = instruction.accounts.length - 6;
   const getNextOptionalAccount = () => {
-    const accountMeta = getNextAccount();
-    return accountMeta.address === SPL_GOVERNANCE_PROGRAM_ADDRESS
-      ? undefined
-      : accountMeta;
+    if (optionalAccountsRemaining === 0) return undefined;
+    optionalAccountsRemaining -= 1;
+    return getNextAccount();
   };
   return {
     programAddress: instruction.programAddress,

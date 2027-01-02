@@ -71,17 +71,31 @@ export type CreateRealmInstruction<
     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
   TAccountRent extends string | AccountMeta<string> =
     "SysvarRent111111111111111111111111111111111",
-  TAccountCouncilTokenMint extends string | AccountMeta<string> = string,
-  TAccountCouncilTokenHoldingAccount extends string | AccountMeta<string> =
-    string,
+  TAccountCouncilTokenMint extends string | AccountMeta<string> | undefined =
+    undefined,
+  TAccountCouncilTokenHoldingAccount extends
+    | string
+    | AccountMeta<string>
+    | undefined = undefined,
+  TAccountCouncilTokenProgram extends string | AccountMeta<string> | undefined =
+    undefined,
   TAccountRealmConfig extends string | AccountMeta<string> = string,
-  TAccountCommunityVoterWeightAddin extends string | AccountMeta<string> =
-    string,
-  TAccountMaxCommunityVoterWeightAddin extends string | AccountMeta<string> =
-    string,
-  TAccountCouncilVoterWeightAddin extends string | AccountMeta<string> = string,
-  TAccountMaxCouncilVoterWeightAddin extends string | AccountMeta<string> =
-    string,
+  TAccountCommunityVoterWeightAddin extends
+    | string
+    | AccountMeta<string>
+    | undefined = undefined,
+  TAccountMaxCommunityVoterWeightAddin extends
+    | string
+    | AccountMeta<string>
+    | undefined = undefined,
+  TAccountCouncilVoterWeightAddin extends
+    | string
+    | AccountMeta<string>
+    | undefined = undefined,
+  TAccountMaxCouncilVoterWeightAddin extends
+    | string
+    | AccountMeta<string>
+    | undefined = undefined,
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
 > = Instruction<TProgram> &
   InstructionWithData<ReadonlyUint8Array> &
@@ -112,27 +126,58 @@ export type CreateRealmInstruction<
       TAccountRent extends string
         ? ReadonlyAccount<TAccountRent>
         : TAccountRent,
-      TAccountCouncilTokenMint extends string
-        ? ReadonlyAccount<TAccountCouncilTokenMint>
-        : TAccountCouncilTokenMint,
-      TAccountCouncilTokenHoldingAccount extends string
-        ? WritableAccount<TAccountCouncilTokenHoldingAccount>
-        : TAccountCouncilTokenHoldingAccount,
+      ...(TAccountCouncilTokenMint extends undefined
+        ? []
+        : [
+            TAccountCouncilTokenMint extends string
+              ? ReadonlyAccount<TAccountCouncilTokenMint>
+              : TAccountCouncilTokenMint,
+          ]),
+      ...(TAccountCouncilTokenHoldingAccount extends undefined
+        ? []
+        : [
+            TAccountCouncilTokenHoldingAccount extends string
+              ? WritableAccount<TAccountCouncilTokenHoldingAccount>
+              : TAccountCouncilTokenHoldingAccount,
+          ]),
+      ...(TAccountCouncilTokenProgram extends undefined
+        ? []
+        : [
+            TAccountCouncilTokenProgram extends string
+              ? ReadonlyAccount<TAccountCouncilTokenProgram>
+              : TAccountCouncilTokenProgram,
+          ]),
       TAccountRealmConfig extends string
         ? WritableAccount<TAccountRealmConfig>
         : TAccountRealmConfig,
-      TAccountCommunityVoterWeightAddin extends string
-        ? ReadonlyAccount<TAccountCommunityVoterWeightAddin>
-        : TAccountCommunityVoterWeightAddin,
-      TAccountMaxCommunityVoterWeightAddin extends string
-        ? ReadonlyAccount<TAccountMaxCommunityVoterWeightAddin>
-        : TAccountMaxCommunityVoterWeightAddin,
-      TAccountCouncilVoterWeightAddin extends string
-        ? ReadonlyAccount<TAccountCouncilVoterWeightAddin>
-        : TAccountCouncilVoterWeightAddin,
-      TAccountMaxCouncilVoterWeightAddin extends string
-        ? ReadonlyAccount<TAccountMaxCouncilVoterWeightAddin>
-        : TAccountMaxCouncilVoterWeightAddin,
+      ...(TAccountCommunityVoterWeightAddin extends undefined
+        ? []
+        : [
+            TAccountCommunityVoterWeightAddin extends string
+              ? ReadonlyAccount<TAccountCommunityVoterWeightAddin>
+              : TAccountCommunityVoterWeightAddin,
+          ]),
+      ...(TAccountMaxCommunityVoterWeightAddin extends undefined
+        ? []
+        : [
+            TAccountMaxCommunityVoterWeightAddin extends string
+              ? ReadonlyAccount<TAccountMaxCommunityVoterWeightAddin>
+              : TAccountMaxCommunityVoterWeightAddin,
+          ]),
+      ...(TAccountCouncilVoterWeightAddin extends undefined
+        ? []
+        : [
+            TAccountCouncilVoterWeightAddin extends string
+              ? ReadonlyAccount<TAccountCouncilVoterWeightAddin>
+              : TAccountCouncilVoterWeightAddin,
+          ]),
+      ...(TAccountMaxCouncilVoterWeightAddin extends undefined
+        ? []
+        : [
+            TAccountMaxCouncilVoterWeightAddin extends string
+              ? ReadonlyAccount<TAccountMaxCouncilVoterWeightAddin>
+              : TAccountMaxCouncilVoterWeightAddin,
+          ]),
       ...TRemainingAccounts,
     ]
   >;
@@ -196,6 +241,8 @@ export type CreateRealmInput<
     InstructionAccountInput,
   TAccountCouncilTokenHoldingAccount extends InstructionAccountInput =
     InstructionAccountInput,
+  TAccountCouncilTokenProgram extends InstructionAccountInput =
+    InstructionAccountInput,
   TAccountRealmConfig extends InstructionAccountInput = InstructionAccountInput,
   TAccountCommunityVoterWeightAddin extends InstructionAccountInput =
     InstructionAccountInput,
@@ -233,6 +280,8 @@ export type CreateRealmInput<
    *
    */
   councilTokenHoldingAccount?: TAccountCouncilTokenHoldingAccount;
+  /** Token program of the Council Token Mint. Defaults to tokenProgram */
+  councilTokenProgram?: TAccountCouncilTokenProgram;
   /** Realm Config account */
   realmConfig: TAccountRealmConfig;
   /** Optional Community Voter Weight Addin Program Id */
@@ -258,6 +307,7 @@ export function getCreateRealmInstruction<
   TAccountRent extends InstructionAccountInput,
   TAccountCouncilTokenMint extends InstructionAccountInput,
   TAccountCouncilTokenHoldingAccount extends InstructionAccountInput,
+  TAccountCouncilTokenProgram extends InstructionAccountInput,
   TAccountRealmConfig extends InstructionAccountInput,
   TAccountCommunityVoterWeightAddin extends InstructionAccountInput,
   TAccountMaxCommunityVoterWeightAddin extends InstructionAccountInput,
@@ -276,6 +326,7 @@ export function getCreateRealmInstruction<
     TAccountRent,
     TAccountCouncilTokenMint,
     TAccountCouncilTokenHoldingAccount,
+    TAccountCouncilTokenProgram,
     TAccountRealmConfig,
     TAccountCommunityVoterWeightAddin,
     TAccountMaxCommunityVoterWeightAddin,
@@ -331,6 +382,10 @@ export function getCreateRealmInstruction<
     InstructionAccountInputAddress<TAccountCouncilTokenHoldingAccount>
   >,
   ResolvedInstructionAccountMeta<
+    TAccountCouncilTokenProgram,
+    InstructionAccountInputAddress<TAccountCouncilTokenProgram>
+  >,
+  ResolvedInstructionAccountMeta<
     TAccountRealmConfig,
     InstructionAccountInputAddress<TAccountRealmConfig>
   >,
@@ -360,7 +415,7 @@ export function getCreateRealmInstruction<
       : programAddressInput.address;
 
   // Account meta helper.
-  const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
+  const getAccountMeta = getAccountMetaFactory(programAddress, "omitted");
 
   // Original accounts.
   const originalAccounts = {
@@ -405,6 +460,11 @@ export function getCreateRealmInstruction<
       value: input.councilTokenHoldingAccount ?? null,
       isSigner: false,
       isWritable: true,
+    },
+    councilTokenProgram: {
+      value: input.councilTokenProgram ?? null,
+      isSigner: false,
+      isWritable: false,
     },
     realmConfig: {
       value: input.realmConfig ?? null,
@@ -472,6 +532,7 @@ export function getCreateRealmInstruction<
         "councilTokenHoldingAccount",
         accounts.councilTokenHoldingAccount,
       ),
+      getAccountMeta("councilTokenProgram", accounts.councilTokenProgram),
       getAccountMeta("realmConfig", accounts.realmConfig),
       getAccountMeta(
         "communityVoterWeightAddin",
@@ -489,7 +550,7 @@ export function getCreateRealmInstruction<
         "maxCouncilVoterWeightAddin",
         accounts.maxCouncilVoterWeightAddin,
       ),
-    ],
+    ].filter(<T>(x: T | undefined): x is T => x !== undefined),
     data: getCreateRealmInstructionDataEncoder().encode(
       args as CreateRealmInstructionDataArgs,
     ),
@@ -535,6 +596,10 @@ export function getCreateRealmInstruction<
     ResolvedInstructionAccountMeta<
       TAccountCouncilTokenHoldingAccount,
       InstructionAccountInputAddress<TAccountCouncilTokenHoldingAccount>
+    >,
+    ResolvedInstructionAccountMeta<
+      TAccountCouncilTokenProgram,
+      InstructionAccountInputAddress<TAccountCouncilTokenProgram>
     >,
     ResolvedInstructionAccountMeta<
       TAccountRealmConfig,
@@ -592,16 +657,18 @@ export type ParsedCreateRealmInstruction<
      *
      */
     councilTokenHoldingAccount?: TAccountMetas[9] | undefined;
+    /** Token program of the Council Token Mint. Defaults to tokenProgram */
+    councilTokenProgram?: TAccountMetas[10] | undefined;
     /** Realm Config account */
-    realmConfig: TAccountMetas[10];
+    realmConfig: TAccountMetas[11];
     /** Optional Community Voter Weight Addin Program Id */
-    communityVoterWeightAddin?: TAccountMetas[11] | undefined;
+    communityVoterWeightAddin?: TAccountMetas[12] | undefined;
     /** Optional Max Community Voter Weight Addin Program Id */
-    maxCommunityVoterWeightAddin?: TAccountMetas[12] | undefined;
+    maxCommunityVoterWeightAddin?: TAccountMetas[13] | undefined;
     /** Optional Council Voter Weight Addin Program Id */
-    councilVoterWeightAddin?: TAccountMetas[13] | undefined;
+    councilVoterWeightAddin?: TAccountMetas[14] | undefined;
     /** Optional Max Council Voter Weight Addin Program Id */
-    maxCouncilVoterWeightAddin?: TAccountMetas[14] | undefined;
+    maxCouncilVoterWeightAddin?: TAccountMetas[15] | undefined;
   };
   data: CreateRealmInstructionData;
 };
@@ -614,12 +681,12 @@ export function parseCreateRealmInstruction<
     InstructionWithAccounts<TAccountMetas> &
     InstructionWithData<ReadonlyUint8Array>,
 ): ParsedCreateRealmInstruction<TProgram, TAccountMetas> {
-  if (instruction.accounts.length < 15) {
+  if (instruction.accounts.length < 9) {
     throw new SolanaError(
       SOLANA_ERROR__PROGRAM_CLIENTS__INSUFFICIENT_ACCOUNT_METAS,
       {
         actualAccountMetas: instruction.accounts.length,
-        expectedAccountMetas: 15,
+        expectedAccountMetas: 9,
       },
     );
   }
@@ -629,11 +696,11 @@ export function parseCreateRealmInstruction<
     accountIndex += 1;
     return accountMeta;
   };
+  let optionalAccountsRemaining = instruction.accounts.length - 9;
   const getNextOptionalAccount = () => {
-    const accountMeta = getNextAccount();
-    return accountMeta.address === SPL_GOVERNANCE_PROGRAM_ADDRESS
-      ? undefined
-      : accountMeta;
+    if (optionalAccountsRemaining === 0) return undefined;
+    optionalAccountsRemaining -= 1;
+    return getNextAccount();
   };
   return {
     programAddress: instruction.programAddress,
@@ -648,6 +715,7 @@ export function parseCreateRealmInstruction<
       rent: getNextAccount(),
       councilTokenMint: getNextOptionalAccount(),
       councilTokenHoldingAccount: getNextOptionalAccount(),
+      councilTokenProgram: getNextOptionalAccount(),
       realmConfig: getNextAccount(),
       communityVoterWeightAddin: getNextOptionalAccount(),
       maxCommunityVoterWeightAddin: getNextOptionalAccount(),

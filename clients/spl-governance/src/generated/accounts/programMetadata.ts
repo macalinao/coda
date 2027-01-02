@@ -42,6 +42,7 @@ import {
   type MaybeEncodedAccount,
   type ReadonlyUint8Array,
 } from "@solana/kit";
+import { findProgramMetadataPda } from "../pdas/index.ts";
 import {
   getGovernanceAccountTypeDecoder,
   getGovernanceAccountTypeEncoder,
@@ -182,4 +183,28 @@ export async function fetchAllMaybeProgramMetadata(
   return maybeAccounts.map((maybeAccount) =>
     decodeProgramMetadata(maybeAccount),
   );
+}
+
+export async function fetchProgramMetadataFromSeeds(
+  rpc:
+    | Parameters<typeof fetchEncodedAccount>[0]
+    | ClientWithRpc<GetAccountInfoApi>,
+
+  config: FetchAccountConfig & { programAddress?: Address | HasAddress } = {},
+): Promise<Account<ProgramMetadata>> {
+  const maybeAccount = await fetchMaybeProgramMetadataFromSeeds(rpc, config);
+  assertAccountExists(maybeAccount);
+  return maybeAccount;
+}
+
+export async function fetchMaybeProgramMetadataFromSeeds(
+  rpc:
+    | Parameters<typeof fetchEncodedAccount>[0]
+    | ClientWithRpc<GetAccountInfoApi>,
+
+  config: FetchAccountConfig & { programAddress?: Address | HasAddress } = {},
+): Promise<MaybeAccount<ProgramMetadata>> {
+  const { programAddress, ...fetchConfig } = config;
+  const [address] = await findProgramMetadataPda({ programAddress });
+  return await fetchMaybeProgramMetadata(rpc, address, fetchConfig);
 }

@@ -53,8 +53,10 @@ export type RelinquishVoteInstruction<
   TAccountTokenOwnerRecord extends string | AccountMeta<string> = string,
   TAccountProposalVoteRecord extends string | AccountMeta<string> = string,
   TAccountGoverningTokenMint extends string | AccountMeta<string> = string,
-  TAccountGovernanceAuthority extends string | AccountMeta<string> = string,
-  TAccountBeneficiaryAccount extends string | AccountMeta<string> = string,
+  TAccountGovernanceAuthority extends string | AccountMeta<string> | undefined =
+    undefined,
+  TAccountBeneficiaryAccount extends string | AccountMeta<string> | undefined =
+    undefined,
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
 > = Instruction<TProgram> &
   InstructionWithData<ReadonlyUint8Array> &
@@ -78,13 +80,21 @@ export type RelinquishVoteInstruction<
       TAccountGoverningTokenMint extends string
         ? ReadonlyAccount<TAccountGoverningTokenMint>
         : TAccountGoverningTokenMint,
-      TAccountGovernanceAuthority extends string
-        ? ReadonlySignerAccount<TAccountGovernanceAuthority> &
-            AccountSignerMeta<TAccountGovernanceAuthority>
-        : TAccountGovernanceAuthority,
-      TAccountBeneficiaryAccount extends string
-        ? WritableAccount<TAccountBeneficiaryAccount>
-        : TAccountBeneficiaryAccount,
+      ...(TAccountGovernanceAuthority extends undefined
+        ? []
+        : [
+            TAccountGovernanceAuthority extends string
+              ? ReadonlySignerAccount<TAccountGovernanceAuthority> &
+                  AccountSignerMeta<TAccountGovernanceAuthority>
+              : TAccountGovernanceAuthority,
+          ]),
+      ...(TAccountBeneficiaryAccount extends undefined
+        ? []
+        : [
+            TAccountBeneficiaryAccount extends string
+              ? WritableAccount<TAccountBeneficiaryAccount>
+              : TAccountBeneficiaryAccount,
+          ]),
       ...TRemainingAccounts,
     ]
   >;
@@ -220,7 +230,7 @@ export function getRelinquishVoteInstruction<
       : programAddressInput.address;
 
   // Account meta helper.
-  const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
+  const getAccountMeta = getAccountMetaFactory(programAddress, "omitted");
 
   // Original accounts.
   const originalAccounts = {
@@ -280,7 +290,7 @@ export function getRelinquishVoteInstruction<
       getAccountMeta("governingTokenMint", accounts.governingTokenMint),
       getAccountMeta("governanceAuthority", accounts.governanceAuthority),
       getAccountMeta("beneficiaryAccount", accounts.beneficiaryAccount),
-    ],
+    ].filter(<T>(x: T | undefined): x is T => x !== undefined),
     data: getRelinquishVoteInstructionDataEncoder().encode({}),
     programAddress,
   } as RelinquishVoteInstruction<
@@ -353,12 +363,12 @@ export function parseRelinquishVoteInstruction<
     InstructionWithAccounts<TAccountMetas> &
     InstructionWithData<ReadonlyUint8Array>,
 ): ParsedRelinquishVoteInstruction<TProgram, TAccountMetas> {
-  if (instruction.accounts.length < 8) {
+  if (instruction.accounts.length < 6) {
     throw new SolanaError(
       SOLANA_ERROR__PROGRAM_CLIENTS__INSUFFICIENT_ACCOUNT_METAS,
       {
         actualAccountMetas: instruction.accounts.length,
-        expectedAccountMetas: 8,
+        expectedAccountMetas: 6,
       },
     );
   }
@@ -368,11 +378,11 @@ export function parseRelinquishVoteInstruction<
     accountIndex += 1;
     return accountMeta;
   };
+  let optionalAccountsRemaining = instruction.accounts.length - 6;
   const getNextOptionalAccount = () => {
-    const accountMeta = getNextAccount();
-    return accountMeta.address === SPL_GOVERNANCE_PROGRAM_ADDRESS
-      ? undefined
-      : accountMeta;
+    if (optionalAccountsRemaining === 0) return undefined;
+    optionalAccountsRemaining -= 1;
+    return getNextAccount();
   };
   return {
     programAddress: instruction.programAddress,
