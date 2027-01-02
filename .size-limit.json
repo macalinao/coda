@@ -361,6 +361,25 @@
     "limit": "10.5 KB"
   },
   {
+    "name": "squads-v3: one instruction",
+    "path": "clients/squads-v3/dist/index.js",
+    "import": "{ getApproveTransactionInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "450 B"
+  },
+  {
+    "name": "squads-v3: entire client",
+    "path": "clients/squads-v3/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "5.5 KB"
+  },
+  {
     "name": "squads-v4: one instruction",
     "path": "clients/squads-v4/dist/index.js",
     "import": "{ getProposalApproveInstruction }",
