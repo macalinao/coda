@@ -247,6 +247,25 @@
     "limit": "18 KB"
   },
   {
+    "name": "raydium-cp-swap: one instruction",
+    "path": "clients/raydium-cp-swap/dist/index.js",
+    "import": "{ getSwapBaseInputInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "700 B"
+  },
+  {
+    "name": "raydium-cp-swap: entire client",
+    "path": "clients/raydium-cp-swap/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "9.5 KB"
+  },
+  {
     "name": "raydium-launchpad: one instruction",
     "path": "clients/raydium-launchpad/dist/index.js",
     "import": "{ getBuyExactInInstruction }",

@@ -260,6 +260,23 @@
         "@solana/program-client-core": "^8.5.0",
       },
     },
+    "clients/raydium-cp-swap": {
+      "name": "@solana-programs/raydium-cp-swap",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@macalinao/coda": "workspace:^",
+        "@macalinao/tsconfig": "catalog:",
+        "@solana/kit": "catalog:",
+        "@solana/program-client-core": "catalog:",
+        "@types/bun": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+      },
+      "peerDependencies": {
+        "@solana/kit": "^8.5.0",
+        "@solana/program-client-core": "^8.5.0",
+      },
+    },
     "clients/raydium-launchpad": {
       "name": "@solana-programs/raydium-launchpad",
       "version": "0.0.0",
@@ -1072,6 +1089,8 @@
     "@solana-programs/orca-whirlpools": ["@solana-programs/orca-whirlpools@workspace:clients/orca-whirlpools"],
 
     "@solana-programs/quarry": ["@solana-programs/quarry@workspace:clients/quarry"],
+
+    "@solana-programs/raydium-cp-swap": ["@solana-programs/raydium-cp-swap@workspace:clients/raydium-cp-swap"],
 
     "@solana-programs/raydium-launchpad": ["@solana-programs/raydium-launchpad@workspace:clients/raydium-launchpad"],
 
