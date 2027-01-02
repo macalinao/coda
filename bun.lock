@@ -145,6 +145,23 @@
         "@solana/program-client-core": "^8.5.0",
       },
     },
+    "clients/marinade": {
+      "name": "@solana-programs/marinade",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@macalinao/coda": "workspace:^",
+        "@macalinao/tsconfig": "catalog:",
+        "@solana/kit": "catalog:",
+        "@solana/program-client-core": "catalog:",
+        "@types/bun": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+      },
+      "peerDependencies": {
+        "@solana/kit": "^8.5.0",
+        "@solana/program-client-core": "^8.5.0",
+      },
+    },
     "clients/meteora-damm-v2": {
       "name": "@solana-programs/meteora-damm-v2",
       "version": "0.5.2",
@@ -1041,6 +1058,8 @@
     "@solana-programs/jupiter-swap": ["@solana-programs/jupiter-swap@workspace:clients/jupiter-swap"],
 
     "@solana-programs/kamino-lending": ["@solana-programs/kamino-lending@workspace:clients/kamino-lending"],
+
+    "@solana-programs/marinade": ["@solana-programs/marinade@workspace:clients/marinade"],
 
     "@solana-programs/meteora-damm-v2": ["@solana-programs/meteora-damm-v2@workspace:clients/meteora-damm-v2"],
 

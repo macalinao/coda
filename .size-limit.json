@@ -114,6 +114,25 @@
     "limit": "31 KB"
   },
   {
+    "name": "marinade: one instruction",
+    "path": "clients/marinade/dist/index.js",
+    "import": "{ getDepositInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "700 B"
+  },
+  {
+    "name": "marinade: entire client",
+    "path": "clients/marinade/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "14 KB"
+  },
+  {
     "name": "meteora-damm-v2: one instruction",
     "path": "clients/meteora-damm-v2/dist/index.js",
     "import": "{ getSwapInstruction }",
