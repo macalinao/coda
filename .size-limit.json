@@ -57,6 +57,25 @@
     "limit": "17.5 KB"
   },
   {
+    "name": "jupiter-limit-order: one instruction",
+    "path": "clients/jupiter-limit-order/dist/index.js",
+    "import": "{ getCancelOrderInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "650 B"
+  },
+  {
+    "name": "jupiter-limit-order: entire client",
+    "path": "clients/jupiter-limit-order/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "5.5 KB"
+  },
+  {
     "name": "jupiter-swap: one instruction",
     "path": "clients/jupiter-swap/dist/index.js",
     "import": "{ getSharedAccountsRouteInstruction }",
