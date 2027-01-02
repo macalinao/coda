@@ -57,6 +57,25 @@
     "limit": "17.5 KB"
   },
   {
+    "name": "jupiter-swap: one instruction",
+    "path": "clients/jupiter-swap/dist/index.js",
+    "import": "{ getSharedAccountsRouteInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "3.4 KB"
+  },
+  {
+    "name": "jupiter-swap: entire client",
+    "path": "clients/jupiter-swap/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "11.5 KB"
+  },
+  {
     "name": "kamino-lending: one instruction",
     "path": "clients/kamino-lending/dist/index.js",
     "import": "{ getBorrowObligationLiquidityInstruction }",

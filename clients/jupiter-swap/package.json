@@ -1,0 +1,61 @@
+{
+  "name": "@solana-programs/jupiter-swap",
+  "version": "0.0.0",
+  "description": "TypeScript client for the Jupiter Aggregator v6 swap program",
+  "type": "module",
+  "sideEffects": false,
+  "author": "Ian Macalinao <me@ianm.com>",
+  "homepage": "https://coda.ianm.com",
+  "license": "Apache-2.0",
+  "keywords": [
+    "coda",
+    "solana",
+    "jupiter",
+    "swap",
+    "aggregator",
+    "dex",
+    "client",
+    "esm",
+    "typescript",
+    "ian-macalinao"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist/",
+    "src/"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/macalinao/coda.git",
+    "directory": "clients/jupiter-swap"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "clean": "rm -fr dist/ node_modules/ tsconfig.tsbuildinfo",
+    "test": "bun test",
+    "codegen": "rm -fr src/generated/ && coda generate"
+  },
+  "peerDependencies": {
+    "@solana/kit": "^8.5.0",
+    "@solana/program-client-core": "^8.5.0"
+  },
+  "devDependencies": {
+    "@macalinao/coda": "workspace:^",
+    "@macalinao/tsconfig": "catalog:",
+    "@solana/kit": "catalog:",
+    "@solana/program-client-core": "catalog:",
+    "@types/bun": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  }
+}

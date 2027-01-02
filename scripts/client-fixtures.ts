@@ -73,6 +73,8 @@ interface RebuildOptions {
   readonly derived?: readonly string[];
   /** Number of accounts after those which the client knows about. */
   readonly remainingAccounts?: number;
+  /** Number of bytes after the arguments which the IDL knows about. */
+  readonly trailingBytes?: number;
 }
 
 const ROLES = [
@@ -165,7 +167,7 @@ export function checkFixtures<TFixtures extends Fixtures>(
       name,
       parse,
       build,
-      { derived = [], remainingAccounts = 0 } = {},
+      { derived = [], remainingAccounts = 0, trailingBytes = 0 } = {},
     ) => {
       const { inner = false } = instructionFixture(name);
       const instruction = observed(name);
@@ -204,7 +206,10 @@ export function checkFixtures<TFixtures extends Fixtures>(
         remainingAccounts,
       );
       expect(new Uint8Array(built.data ?? [])).toEqual(
-        new Uint8Array(instruction.data),
+        new Uint8Array(instruction.data).slice(
+          0,
+          instruction.data.length - trailingBytes,
+        ),
       );
       accounts.forEach((account, index) => {
         const role = instruction.accounts[index].role;
