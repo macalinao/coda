@@ -19,6 +19,25 @@
     "limit": "6 KB"
   },
   {
+    "name": "governance-program-library: one instruction",
+    "path": "clients/governance-program-library/dist/index.js",
+    "import": "{ getNftVoterCastNftVoteInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "600 B"
+  },
+  {
+    "name": "governance-program-library: entire client",
+    "path": "clients/governance-program-library/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "17.5 KB"
+  },
+  {
     "name": "kamino-lending: one instruction",
     "path": "clients/kamino-lending/dist/index.js",
     "import": "{ getBorrowObligationLiquidityInstruction }",
@@ -168,7 +187,7 @@
       "@solana/kit",
       "@solana/program-client-core"
     ],
-    "limit": "16.5 KB"
+    "limit": "18.5 KB"
   },
   {
     "name": "spl-stake-pool: one instruction",
