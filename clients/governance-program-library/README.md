@@ -156,6 +156,7 @@ The accounts and arguments of all the instructions were compared with the Rust s
 - PDA seeds.
 - `NftVoteRecord` of nft-voter, `AssetVoteRecord` of core-voter, and the two voter weight records of token-voter, which are not in the IDLs.
 - Errors of nft-voter, realm-voter, quadratic, and gateway.
+- The `payer` of `tokenHaverConfigureMints` is writable. The program transfers lamports from it, but its source and IDL do not mark it as such.
 
 ### Not included
 

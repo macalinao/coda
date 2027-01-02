@@ -48,7 +48,9 @@ The `coda.config.ts` file defines custom PDAs for the SPL Governance program, in
 
 It also leaves out the optional accounts which you do not provide, because the program reads its accounts by position.
 
-`createProgramGovernance`, `createMintGovernance`, and `createTokenGovernance` fail with `InstructionDeprecated` in version 3.1.7 of the program. Use `createGovernance` instead.
+The parse functions (such as `parseCastVoteInstruction`) cannot know which optional accounts were left out. They name the ones that are present in order, so the names are wrong if an optional account in between is missing. For example, a `castVote` with only a max voter weight record has it as `voterWeightRecord`. The same can happen to the required accounts that come after optional ones in `createRealm` and `setRealmConfig`. Use the instruction data or the realm config to tell the accounts apart.
+
+`createProgramGovernance`, `createMintGovernance`, and `createTokenGovernance` fail with `InstructionDeprecated` in version 3.1.7 of the program. Use `createGovernance` instead, and transfer the authority of the program, mint, or token account to the governance separately. `createGovernance` does not do that.
 
 ### Versioned transactions
 

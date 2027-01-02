@@ -12,7 +12,9 @@ Fixes:
   send the program ID in their place, as Anchor programs expect, but this
   program reads its accounts by position. Creating a realm or changing its
   config failed without a council, and so did creating a proposal with a deposit
-  in a realm without a voter-weight plugin.
+  in a realm without a voter-weight plugin. The parse functions now accept such
+  instructions, but name the optional accounts in order, as they cannot know
+  which ones are missing. See the README.
 - `payer` is writable in all the instructions, and `proposalDepositAccount` is
   writable in `createProposal`. A payer other than the fee payer failed.
 - The error codes 621 to 624 have the names and messages of the current program.

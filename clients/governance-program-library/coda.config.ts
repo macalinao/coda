@@ -586,6 +586,14 @@ const setDefaultsVisitor = setInstructionAccountDefaultValuesVisitor([
   { account: "instructions", defaultValue: SYSVAR_INSTRUCTIONS_VALUE_NODE },
 ]);
 
+// The program transfers the rent of a larger registrar from this account, but
+// does not declare it as `mut`, so the IDL has it as read-only.
+const fixWritableAccountsVisitor = updateInstructionsVisitor({
+  [prefixed("tokenHaver", "configureMints")]: {
+    accounts: { payer: { isWritable: true } },
+  },
+});
+
 export default defineConfig({
   outputDir: "./src/generated",
   docs: {
@@ -596,6 +604,7 @@ export default defineConfig({
     removeConstantsVisitor,
     fillIdlGapsVisitor,
     prefixNamesVisitor,
+    fixWritableAccountsVisitor,
     addPdasVisitor(PDAS),
     linkAccountPdasVisitor,
     setDefaultsVisitor,

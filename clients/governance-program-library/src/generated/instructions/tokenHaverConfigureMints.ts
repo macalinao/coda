@@ -35,6 +35,7 @@ import {
   type ReadonlySignerAccount,
   type ReadonlyUint8Array,
   type WritableAccount,
+  type WritableSignerAccount,
 } from "@solana/kit";
 import {
   getAccountMetaFactory,
@@ -75,7 +76,7 @@ export type TokenHaverConfigureMintsInstruction<
         ? ReadonlyAccount<TAccountRealm>
         : TAccountRealm,
       TAccountPayer extends string
-        ? ReadonlySignerAccount<TAccountPayer> &
+        ? WritableSignerAccount<TAccountPayer> &
             AccountSignerMeta<TAccountPayer>
         : TAccountPayer,
       TAccountRealmAuthority extends string
@@ -210,7 +211,7 @@ export function getTokenHaverConfigureMintsInstruction<
       isWritable: true,
     },
     realm: { value: input.realm ?? null, isSigner: false, isWritable: false },
-    payer: { value: input.payer ?? null, isSigner: true, isWritable: false },
+    payer: { value: input.payer ?? null, isSigner: true, isWritable: true },
     realmAuthority: {
       value: input.realmAuthority ?? null,
       isSigner: true,

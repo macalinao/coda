@@ -10,6 +10,7 @@ import type {
   ProgramDerivedAddress,
 } from "@solana/kit";
 import {
+  AccountRole,
   address,
   createNoopSigner,
   getBase16Encoder,
@@ -345,6 +346,21 @@ describe("instructions", () => {
           .decode(ix.data),
       }),
     );
+  });
+});
+
+describe("accounts the IDLs get wrong", () => {
+  it("lets the payer of the token-haver mints pay", () => {
+    const registrar = address(fixtures.accounts.tokenHaverRegistrar.address);
+    const payer = createNoopSigner(registrar);
+    const { accounts } = gpl.getTokenHaverConfigureMintsInstruction({
+      registrar,
+      realm: registrar,
+      payer,
+      realmAuthority: payer,
+      mints: [],
+    });
+    expect(accounts[2].role).toBe(AccountRole.WRITABLE_SIGNER);
   });
 });
 

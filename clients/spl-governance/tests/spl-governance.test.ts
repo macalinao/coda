@@ -332,6 +332,7 @@ describe("optional accounts", () => {
       address: b,
       role: AccountRole.WRITABLE,
     });
+    expect(instruction.accounts[6].role).toBe(AccountRole.WRITABLE_SIGNER);
   });
 
   it("removes the governance delegate", () => {
