@@ -209,6 +209,25 @@
     "limit": "4 KB"
   },
   {
+    "name": "mythic-metadata: one instruction",
+    "path": "clients/mythic-metadata/dist/index.js",
+    "import": "{ getUpdateMetadataItemInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "550 B"
+  },
+  {
+    "name": "mythic-metadata: entire client",
+    "path": "clients/mythic-metadata/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "4.5 KB"
+  },
+  {
     "name": "orca-whirlpools: one instruction",
     "path": "clients/orca-whirlpools/dist/index.js",
     "import": "{ getSwapInstruction }",

@@ -227,6 +227,23 @@
         "@solana/program-client-core": "^8.5.0",
       },
     },
+    "clients/mythic-metadata": {
+      "name": "@solana-programs/mythic-metadata",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@macalinao/coda": "workspace:^",
+        "@macalinao/tsconfig": "catalog:",
+        "@solana/kit": "catalog:",
+        "@solana/program-client-core": "catalog:",
+        "@types/bun": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+      },
+      "peerDependencies": {
+        "@solana/kit": "^8.5.0",
+        "@solana/program-client-core": "^8.5.0",
+      },
+    },
     "clients/orca-whirlpools": {
       "name": "@solana-programs/orca-whirlpools",
       "version": "0.8.2",
@@ -1102,6 +1119,8 @@
     "@solana-programs/mpl-core": ["@solana-programs/mpl-core@workspace:clients/mpl-core"],
 
     "@solana-programs/mpl-token-auth-rules": ["@solana-programs/mpl-token-auth-rules@workspace:clients/mpl-token-auth-rules"],
+
+    "@solana-programs/mythic-metadata": ["@solana-programs/mythic-metadata@workspace:clients/mythic-metadata"],
 
     "@solana-programs/orca-whirlpools": ["@solana-programs/orca-whirlpools@workspace:clients/orca-whirlpools"],
 
