@@ -52,6 +52,22 @@ The parse functions (such as `parseCastVoteInstruction`) cannot know which optio
 
 `createProgramGovernance`, `createMintGovernance`, and `createTokenGovernance` fail with `InstructionDeprecated` in version 3.1.7 of the program. Use `createGovernance` instead, and transfer the authority of the program, mint, or token account to the governance separately. `createGovernance` does not do that.
 
+### SPL Token 2022
+
+To deposit or withdraw SPL Token 2022 tokens, pass `tokenProgram` and `governingTokenMint`. If the mint has a transfer hook, add its extra accounts after the mint. The client cannot find them, because the hook decides which ones it needs:
+
+```typescript
+const deposit = getDepositGoverningTokensInstruction({
+  // ...
+  tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
+  governingTokenMint,
+});
+const withHook = {
+  ...deposit,
+  accounts: [...deposit.accounts, ...extraAccountMetas],
+};
+```
+
 ### Versioned transactions
 
 `transactionMessage` and the content of a transaction buffer are the bytes of a `ProposalTransactionMessage`. Use `getProposalTransactionMessageEncoder()` to create them. `finalBufferHash` is the SHA-256 hash of the whole message, and the creator of a buffer is the account which paid for it.

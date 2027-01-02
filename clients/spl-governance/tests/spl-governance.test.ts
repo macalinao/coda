@@ -23,6 +23,10 @@ import {
 import * as gov from "../src/index.js";
 import fixtures from "./fixtures.json" with { type: "json" };
 
+const TOKEN_2022_PROGRAM = address(
+  "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+);
+
 type AccountName = keyof typeof fixtures.accounts;
 type InstructionName = keyof typeof fixtures.instructions;
 
@@ -248,6 +252,61 @@ describe("instructions", () => {
           .getDepositGoverningTokensInstructionDataDecoder()
           .decode(ix.data),
       }),
+    );
+  });
+
+  // The source of the program marks the mint as writable, but the program does
+  // not write to it, and the transactions of Realms pass it as read-only.
+  const withReadonlyMint = (instruction: Instruction): Instruction => {
+    const accounts = instruction.accounts ?? [];
+    const mint = accounts.at(-1)?.address as Address;
+    return {
+      ...instruction,
+      accounts: [
+        ...accounts.slice(0, -1),
+        { address: mint, role: AccountRole.READONLY },
+      ],
+    };
+  };
+
+  it("deposits governing tokens of SPL Token 2022", () => {
+    const ix = observed("depositGoverningTokensToken2022");
+    ix.expectMatch(
+      withReadonlyMint(
+        gov.getDepositGoverningTokensInstruction({
+          realmAccount: ix.at(0),
+          governingTokenHoldingAccount: ix.at(1),
+          governingTokenSourceAccount: ix.at(2),
+          governingTokenOwnerAccount: ix.signer(3),
+          governingTokenSourceAccountAuthority: ix.signer(4),
+          tokenOwnerRecord: ix.at(5),
+          payer: ix.signer(6),
+          tokenProgram: TOKEN_2022_PROGRAM,
+          realmConfigAccount: ix.at(9),
+          governingTokenMint: ix.at(10),
+          ...gov
+            .getDepositGoverningTokensInstructionDataDecoder()
+            .decode(ix.data),
+        }),
+      ),
+    );
+  });
+
+  it("withdraws governing tokens of SPL Token 2022", () => {
+    const ix = observed("withdrawGoverningTokensToken2022");
+    ix.expectMatch(
+      withReadonlyMint(
+        gov.getWithdrawGoverningTokensInstruction({
+          realmAccount: ix.at(0),
+          governingTokenHoldingAccount: ix.at(1),
+          governingTokenDestinationAccount: ix.at(2),
+          governingTokenOwnerAccount: ix.signer(3),
+          tokenOwnerRecord: ix.at(4),
+          tokenProgram: TOKEN_2022_PROGRAM,
+          realmConfigAccount: ix.at(6),
+          governingTokenMint: ix.at(7),
+        }),
+      ),
     );
   });
 });
