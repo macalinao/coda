@@ -57,6 +57,25 @@
     "limit": "17.5 KB"
   },
   {
+    "name": "jupiter-dca: one instruction",
+    "path": "clients/jupiter-dca/dist/index.js",
+    "import": "{ getCloseDcaInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "750 B"
+  },
+  {
+    "name": "jupiter-dca: entire client",
+    "path": "clients/jupiter-dca/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "6.5 KB"
+  },
+  {
     "name": "jupiter-limit-order: one instruction",
     "path": "clients/jupiter-limit-order/dist/index.js",
     "import": "{ getCancelOrderInstruction }",

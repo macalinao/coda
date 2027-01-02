@@ -95,6 +95,23 @@
         "@solana/program-client-core": "^8.5.0",
       },
     },
+    "clients/jupiter-dca": {
+      "name": "@solana-programs/jupiter-dca",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@macalinao/coda": "workspace:^",
+        "@macalinao/tsconfig": "catalog:",
+        "@solana/kit": "catalog:",
+        "@solana/program-client-core": "catalog:",
+        "@types/bun": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+      },
+      "peerDependencies": {
+        "@solana/kit": "^8.5.0",
+        "@solana/program-client-core": "^8.5.0",
+      },
+    },
     "clients/jupiter-limit-order": {
       "name": "@solana-programs/jupiter-limit-order",
       "version": "0.0.0",
@@ -1137,6 +1154,8 @@
     "@solana-programs/goki": ["@solana-programs/goki@workspace:clients/goki"],
 
     "@solana-programs/governance-program-library": ["@solana-programs/governance-program-library@workspace:clients/governance-program-library"],
+
+    "@solana-programs/jupiter-dca": ["@solana-programs/jupiter-dca@workspace:clients/jupiter-dca"],
 
     "@solana-programs/jupiter-limit-order": ["@solana-programs/jupiter-limit-order@workspace:clients/jupiter-limit-order"],
 
