@@ -34,6 +34,7 @@ import {
   type ReadonlySignerAccount,
   type ReadonlyUint8Array,
   type WritableAccount,
+  type WritableSignerAccount,
 } from "@solana/kit";
 import {
   getAccountMetaFactory,
@@ -92,7 +93,7 @@ export type InsertTransactionInstruction<
         ? WritableAccount<TAccountProposalTransactionAccount>
         : TAccountProposalTransactionAccount,
       TAccountPayer extends string
-        ? ReadonlySignerAccount<TAccountPayer> &
+        ? WritableSignerAccount<TAccountPayer> &
             AccountSignerMeta<TAccountPayer>
         : TAccountPayer,
       TAccountSystemProgram extends string
@@ -257,7 +258,7 @@ export function getInsertTransactionInstruction<
       : programAddressInput.address;
 
   // Account meta helper.
-  const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
+  const getAccountMeta = getAccountMetaFactory(programAddress, "omitted");
 
   // Original accounts.
   const originalAccounts = {
@@ -286,7 +287,7 @@ export function getInsertTransactionInstruction<
       isSigner: false,
       isWritable: true,
     },
-    payer: { value: input.payer ?? null, isSigner: true, isWritable: false },
+    payer: { value: input.payer ?? null, isSigner: true, isWritable: true },
     systemProgram: {
       value: input.systemProgram ?? null,
       isSigner: false,

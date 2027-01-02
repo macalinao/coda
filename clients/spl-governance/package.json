@@ -43,6 +43,7 @@
   "scripts": {
     "build": "tsdown",
     "clean": "rm -fr dist/ node_modules/ tsconfig.tsbuildinfo",
+    "test": "bun test",
     "codegen": "coda generate"
   },
   "peerDependencies": {
@@ -54,7 +55,8 @@
     "@macalinao/tsconfig": "catalog:",
     "@solana/kit": "catalog:",
     "@solana/program-client-core": "catalog:",
-    "typescript": "catalog:",
-    "tsdown": "catalog:"
+    "@types/bun": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
   }
 }

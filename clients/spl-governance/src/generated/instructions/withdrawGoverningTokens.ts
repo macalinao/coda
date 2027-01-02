@@ -59,6 +59,8 @@ export type WithdrawGoverningTokensInstruction<
   TAccountTokenProgram extends string | AccountMeta<string> =
     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
   TAccountRealmConfigAccount extends string | AccountMeta<string> = string,
+  TAccountGoverningTokenMint extends string | AccountMeta<string> | undefined =
+    undefined,
   TRemainingAccounts extends readonly AccountMeta<string>[] = [],
 > = Instruction<TProgram> &
   InstructionWithData<ReadonlyUint8Array> &
@@ -86,6 +88,13 @@ export type WithdrawGoverningTokensInstruction<
       TAccountRealmConfigAccount extends string
         ? ReadonlyAccount<TAccountRealmConfigAccount>
         : TAccountRealmConfigAccount,
+      ...(TAccountGoverningTokenMint extends undefined
+        ? []
+        : [
+            TAccountGoverningTokenMint extends string
+              ? WritableAccount<TAccountGoverningTokenMint>
+              : TAccountGoverningTokenMint,
+          ]),
       ...TRemainingAccounts,
     ]
   >;
@@ -133,6 +142,8 @@ export type WithdrawGoverningTokensInput<
     InstructionAccountInput,
   TAccountRealmConfigAccount extends InstructionAccountInput =
     InstructionAccountInput,
+  TAccountGoverningTokenMint extends InstructionAccountInput =
+    InstructionAccountInput,
 > = {
   realmAccount: TAccountRealmAccount;
   /** seeds=['governance', realm, governing_token_mint] */
@@ -145,6 +156,8 @@ export type WithdrawGoverningTokensInput<
   tokenProgram?: TAccountTokenProgram;
   /** seeds=['realm-config', realm] */
   realmConfigAccount: TAccountRealmConfigAccount;
+  /** Governing Token Mint. Required for SPL Token 2022 mints, in which case it is followed by the extra accounts of the mint's transfer hook, if any */
+  governingTokenMint?: TAccountGoverningTokenMint;
 };
 
 export function getWithdrawGoverningTokensInstruction<
@@ -155,6 +168,7 @@ export function getWithdrawGoverningTokensInstruction<
   TAccountTokenOwnerRecord extends InstructionAccountInput,
   TAccountTokenProgram extends InstructionAccountInput,
   TAccountRealmConfigAccount extends InstructionAccountInput,
+  TAccountGoverningTokenMint extends InstructionAccountInput,
   TProgramAddress extends Address = typeof SPL_GOVERNANCE_PROGRAM_ADDRESS,
 >(
   input: WithdrawGoverningTokensInput<
@@ -164,7 +178,8 @@ export function getWithdrawGoverningTokensInstruction<
     TAccountGoverningTokenOwnerAccount,
     TAccountTokenOwnerRecord,
     TAccountTokenProgram,
-    TAccountRealmConfigAccount
+    TAccountRealmConfigAccount,
+    TAccountGoverningTokenMint
   >,
   config?: {
     programAddress?:
@@ -201,6 +216,10 @@ export function getWithdrawGoverningTokensInstruction<
   ResolvedInstructionAccountMeta<
     TAccountRealmConfigAccount,
     InstructionAccountInputAddress<TAccountRealmConfigAccount>
+  >,
+  ResolvedInstructionAccountMeta<
+    TAccountGoverningTokenMint,
+    InstructionAccountInputAddress<TAccountGoverningTokenMint>
   >
 > {
   // Program address.
@@ -212,7 +231,7 @@ export function getWithdrawGoverningTokensInstruction<
       : programAddressInput.address;
 
   // Account meta helper.
-  const getAccountMeta = getAccountMetaFactory(programAddress, "programId");
+  const getAccountMeta = getAccountMetaFactory(programAddress, "omitted");
 
   // Original accounts.
   const originalAccounts = {
@@ -251,6 +270,11 @@ export function getWithdrawGoverningTokensInstruction<
       isSigner: false,
       isWritable: false,
     },
+    governingTokenMint: {
+      value: input.governingTokenMint ?? null,
+      isSigner: false,
+      isWritable: true,
+    },
   };
   const accounts = originalAccounts as Record<
     keyof typeof originalAccounts,
@@ -281,7 +305,8 @@ export function getWithdrawGoverningTokensInstruction<
       getAccountMeta("tokenOwnerRecord", accounts.tokenOwnerRecord),
       getAccountMeta("tokenProgram", accounts.tokenProgram),
       getAccountMeta("realmConfigAccount", accounts.realmConfigAccount),
-    ],
+      getAccountMeta("governingTokenMint", accounts.governingTokenMint),
+    ].filter(<T>(x: T | undefined): x is T => x !== undefined),
     data: getWithdrawGoverningTokensInstructionDataEncoder().encode({}),
     programAddress,
   } as WithdrawGoverningTokensInstruction<
@@ -313,6 +338,10 @@ export function getWithdrawGoverningTokensInstruction<
     ResolvedInstructionAccountMeta<
       TAccountRealmConfigAccount,
       InstructionAccountInputAddress<TAccountRealmConfigAccount>
+    >,
+    ResolvedInstructionAccountMeta<
+      TAccountGoverningTokenMint,
+      InstructionAccountInputAddress<TAccountGoverningTokenMint>
     >
   >);
 }
@@ -334,6 +363,8 @@ export type ParsedWithdrawGoverningTokensInstruction<
     tokenProgram: TAccountMetas[5];
     /** seeds=['realm-config', realm] */
     realmConfigAccount: TAccountMetas[6];
+    /** Governing Token Mint. Required for SPL Token 2022 mints, in which case it is followed by the extra accounts of the mint's transfer hook, if any */
+    governingTokenMint?: TAccountMetas[7] | undefined;
   };
   data: WithdrawGoverningTokensInstructionData;
 };
@@ -361,6 +392,12 @@ export function parseWithdrawGoverningTokensInstruction<
     accountIndex += 1;
     return accountMeta;
   };
+  let optionalAccountsRemaining = instruction.accounts.length - 7;
+  const getNextOptionalAccount = () => {
+    if (optionalAccountsRemaining === 0) return undefined;
+    optionalAccountsRemaining -= 1;
+    return getNextAccount();
+  };
   return {
     programAddress: instruction.programAddress,
     accounts: {
@@ -371,6 +408,7 @@ export function parseWithdrawGoverningTokensInstruction<
       tokenOwnerRecord: getNextAccount(),
       tokenProgram: getNextAccount(),
       realmConfigAccount: getNextAccount(),
+      governingTokenMint: getNextOptionalAccount(),
     },
     data: getWithdrawGoverningTokensInstructionDataDecoder().decode(
       instruction.data,

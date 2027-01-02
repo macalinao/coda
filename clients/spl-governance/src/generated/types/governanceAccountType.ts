@@ -41,6 +41,8 @@ const GovernanceAccountTypeLookup = {
   22: "SignatoryRecordV2",
   23: "ProposalDeposit",
   24: "RequiredSignatory",
+  25: "ProposalVersionedTransaction",
+  26: "ProposalTransactionBuffer",
   Uninitialized: 0,
   RealmV1: 1,
   TokenOwnerRecordV1: 2,
@@ -66,6 +68,8 @@ const GovernanceAccountTypeLookup = {
   SignatoryRecordV2: 22,
   ProposalDeposit: 23,
   RequiredSignatory: 24,
+  ProposalVersionedTransaction: 25,
+  ProposalTransactionBuffer: 26,
 } as const;
 
 export const GovernanceAccountType: Omit<

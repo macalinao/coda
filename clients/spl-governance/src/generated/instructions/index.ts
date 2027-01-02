@@ -6,10 +6,10 @@
  * @see https://github.com/codama-idl/codama
  */
 
-export * from "./addRequiredSignatory.ts";
 export * from "./addSignatory.ts";
 export * from "./cancelProposal.ts";
 export * from "./castVote.ts";
+export * from "./closeTransactionBuffer.ts";
 export * from "./completeProposal.ts";
 export * from "./createGovernance.ts";
 export * from "./createMintGovernance.ts";
@@ -19,16 +19,21 @@ export * from "./createProposal.ts";
 export * from "./createRealm.ts";
 export * from "./createTokenGovernance.ts";
 export * from "./createTokenOwnerRecord.ts";
+export * from "./createTransactionBuffer.ts";
 export * from "./depositGoverningTokens.ts";
 export * from "./executeTransaction.ts";
+export * from "./executeVersionedTransaction.ts";
+export * from "./extendTransactionBuffer.ts";
 export * from "./finalizeVote.ts";
 export * from "./flagTransactionError.ts";
 export * from "./insertTransaction.ts";
+export * from "./insertVersionedTransaction.ts";
+export * from "./insertVersionedTransactionFromBuffer.ts";
 export * from "./legacy1.ts";
 export * from "./refundProposalDeposit.ts";
 export * from "./relinquishVote.ts";
-export * from "./removeRequiredSignatory.ts";
 export * from "./removeTransaction.ts";
+export * from "./removeVersionedTransaction.ts";
 export * from "./revokeGoverningTokens.ts";
 export * from "./setGovernanceConfig.ts";
 export * from "./setGovernanceDelegate.ts";
