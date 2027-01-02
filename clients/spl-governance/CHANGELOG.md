@@ -1,5 +1,76 @@
 # @solana-programs/spl-governance
 
+## 0.7.0
+
+### Minor Changes
+
+- 7aa9de1: **Breaking:** regenerated with `@codama/renderers-js` 2.8. The peer dependency
+  on `@solana/kit` and `@solana/program-client-core` is now `^8.5.0`.
+  
+  No exports were added, removed or renamed, but the signatures changed:
+  
+  - **Instruction builders accept more account inputs.** Non-signer accounts take
+    any `InstructionAccountInput`: an `Address`, a `ProgramDerivedAddress`, any
+    object with an `address` property (`HasAddress`, e.g. web3.js `PublicKey`),
+    or an account meta like `{ address, role: AccountRole.READONLY }` to override
+    the IDL role. Signer accounts take a `TransactionSigner` or an
+    `AccountSignerMeta`.
+  - **Builder and `*Input` type parameters now capture the input value, not the
+    address string.** Code that passes explicit type arguments, such as
+    `ClaimRewardsInput<"1111...">`, must pass the input type instead, such as
+    `ClaimRewardsInput<Address<"1111...">>`.
+  - **Signers passed for non-signer accounts are no longer attached as
+    signers.** They contribute only their address. Passing a non-signer value
+    for a signer account now throws.
+  - **Public keys in loose types are `Address | HasAddress`.** This applies to
+    `*Args`, `*Seeds`, instruction data args and defined types. Code that reads
+    these fields and expects a plain `Address`, such as `seeds.owner`, needs
+    updating. `*Args` types that used to be aliases (`type FooArgs = Foo`) are
+    now separate types. Strict types and decoders still yield `Address`.
+  - **`programAddress` overrides accept `Address | HasAddress`.** This covers
+    instruction builders, `find*Pda`, `fetch*FromSeeds`, the `<program>Program()`
+    plugin (which now takes `{ programAddress }` and forwards it to every
+    instruction and PDA), and `is<Program>Error`, which takes a trailing
+    `{ programAddress }`.
+  - **Account fetchers accept a Kit client as well as an RPC, and
+    `Address | HasAddress` addresses.** For example,
+    `fetchMetadata(client, publicKey)` works.
+- 1c90ed4: **Breaking:** update the client to version 3.1.7 of the program, which is the one
+  deployed at `GovER5Lthms3bLBqWub97yVrMmEogzX7xNjdXpPPCVZw`, and fix the accounts
+  of its instructions.
+  
+  Fixes:
+  
+  - Optional accounts which are not provided are now left out. The client used to
+    send the program ID in their place, as Anchor programs expect, but this
+    program reads its accounts by position. Creating a realm or changing its
+    config failed without a council, and so did creating a proposal with a deposit
+    in a realm without a voter-weight plugin. The parse functions now accept such
+    instructions, but name the optional accounts in order, as they cannot know
+    which ones are missing. See the README.
+  - `payer` is writable in all the instructions, and `proposalDepositAccount` is
+    writable in `createProposal`. A payer other than the fee payer failed.
+  - The error codes 621 to 624 have the names and messages of the current program.
+  
+  Changes in the program:
+  
+  - Add `createTransactionBuffer`, `extendTransactionBuffer`,
+    `closeTransactionBuffer`, `insertVersionedTransaction`,
+    `insertVersionedTransactionFromBuffer`, `executeVersionedTransaction`, and
+    `removeVersionedTransaction`, with their accounts and PDAs.
+  - Add the optional accounts for SPL Token 2022: `governingTokenMint` in
+    `depositGoverningTokens` and `withdrawGoverningTokens`, and
+    `councilTokenProgram` in `createRealm`.
+  - Add `findProgramMetadataPda`.
+  - **Breaking:** remove `addRequiredSignatory` and `removeRequiredSignatory`. The
+    program uses their discriminators for the transaction buffers now.
+
+### Patch Changes
+
+- e22d4ac: Check `depositGoverningTokens` and `withdrawGoverningTokens` against mainnet
+  transactions of an SPL Token 2022 mint, which pass the mint as the last account.
+  Document how to pass the extra accounts of its transfer hook.
+
 ## 0.6.2
 
 ### Patch Changes

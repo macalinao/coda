@@ -1,6 +1,6 @@
 {
   "name": "@solana-programs/spl-name-service",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "TypeScript client for the SPL Name Service program",
   "type": "module",
   "sideEffects": false,

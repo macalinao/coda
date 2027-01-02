@@ -1,5 +1,47 @@
 # @macalinao/create-coda
 
+## 0.7.0
+
+### Minor Changes
+
+- 7aa9de1: **Breaking:** `coda generate` now renders with `@codama/renderers-js` 2.8
+  (from 2.4). Clients generated from now on need `@solana/kit` and
+  `@solana/program-client-core` `^8.5.0`, and their API changes the same way the
+  `@solana-programs/*` clients' API does. Instruction builders take
+  `InstructionAccountInput` / `InstructionSignerInput` values. Builder type
+  parameters capture input values instead of address strings. Public keys in
+  `*Args` / `*Seeds` types are `Address | HasAddress`. Fetchers accept Kit
+  clients. Program plugins take a `{ programAddress }` override. If your code
+  depends on the generated API, update it after you regenerate.
+  
+  The ESM renderer declares the `programAddress` override of generated
+  instruction builders as `... | undefined`. Without this, the program plugin
+  that `@codama/renderers-js` 2.7+ emits fails to type-check under
+  `exactOptionalPropertyTypes` (TS2379), because it forwards
+  `instructionConfig?.programAddress ?? config.programAddress`. The new
+  `allowUndefinedProgramAddress` export applies the same fix to code from other
+  renderers.
+  
+  The `create-coda` template now declares `@solana/kit` /
+  `@solana/program-client-core` `^8.5.0` peers and depends on
+  `@macalinao/coda` `^0.8.0`.
+
+### Patch Changes
+
+- 119a09f: Update dependencies to their latest versions that are at least 7 days old.
+  
+  - **Codama**: `codama` `^1.11.1`, `@codama/nodes-from-anchor` `^1.5.7`,
+    `@codama/renderers-core` `^1.4.2`, `@codama/renderers-js` `^2.9.1`, and
+    `@codama/renderers-rust` `^3.2.1`. Enums whose variants have custom
+    discriminators now encode those values instead of numbering the variants from
+    zero. The clients in this repository are generated without any change.
+  - **Solana**: `@solana-program/token` `^0.19.0`, `@solana-program/token-2022`
+    `^0.21.0`, and `@solana/sysvars` `^8.7.0`.
+  - **CLI**: `glob` `^15.0.15`, `commander` `^15.1.0`, and `ws` `^8.23.4`, which
+    fixes four denial-of-service vulnerabilities.
+  - **`create-coda`**: new projects use TypeScript `^7.1.2`, oxlint `1.100.0`, and
+    oxlint-tsgolint `7.1.2000`.
+
 ## 0.6.2
 
 ### Patch Changes
