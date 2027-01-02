@@ -135,6 +135,7 @@
         "@macalinao/tsconfig": "catalog:",
         "@solana/kit": "catalog:",
         "@solana/program-client-core": "catalog:",
+        "@types/bun": "catalog:",
         "tsdown": "catalog:",
         "typescript": "catalog:",
       },

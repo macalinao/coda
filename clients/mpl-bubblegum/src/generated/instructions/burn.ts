@@ -26,6 +26,7 @@ import {
   SolanaError,
   transformEncoder,
   type AccountMeta,
+  type AccountSignerMeta,
   type Address,
   type FixedSizeCodec,
   type FixedSizeDecoder,
@@ -34,6 +35,7 @@ import {
   type InstructionWithAccounts,
   type InstructionWithData,
   type ReadonlyAccount,
+  type ReadonlySignerAccount,
   type ReadonlyUint8Array,
   type WritableAccount,
 } from "@solana/kit";
@@ -42,6 +44,7 @@ import {
   getAddressFromResolvedInstructionAccount,
   type InstructionAccountInput,
   type InstructionAccountInputAddress,
+  type InstructionSignerInput,
   type ResolvedInstructionAccount,
   type ResolvedInstructionAccountMeta,
 } from "@solana/program-client-core";
@@ -195,9 +198,12 @@ export function getBurnInstructionDataCodec(): FixedSizeCodec<
 export type BurnAsyncInput<
   TAccountTreeAuthority extends InstructionAccountInput =
     InstructionAccountInput,
-  TAccountLeafOwner extends InstructionAccountInput = InstructionAccountInput,
-  TAccountLeafDelegate extends InstructionAccountInput =
-    InstructionAccountInput,
+  TAccountLeafOwner extends InstructionAccountInput | InstructionSignerInput =
+    | InstructionAccountInput
+    | InstructionSignerInput,
+  TAccountLeafDelegate extends
+    | InstructionAccountInput
+    | InstructionSignerInput = InstructionAccountInput | InstructionSignerInput,
   TAccountMerkleTree extends InstructionAccountInput = InstructionAccountInput,
   TAccountLogWrapper extends InstructionAccountInput = InstructionAccountInput,
   TAccountCompressionProgram extends InstructionAccountInput =
@@ -251,8 +257,8 @@ export type BurnAsyncInput<
  */
 export async function getBurnInstructionAsync<
   TAccountTreeAuthority extends InstructionAccountInput,
-  TAccountLeafOwner extends InstructionAccountInput,
-  TAccountLeafDelegate extends InstructionAccountInput,
+  TAccountLeafOwner extends InstructionAccountInput | InstructionSignerInput,
+  TAccountLeafDelegate extends InstructionAccountInput | InstructionSignerInput,
   TAccountMerkleTree extends InstructionAccountInput,
   TAccountLogWrapper extends InstructionAccountInput,
   TAccountCompressionProgram extends InstructionAccountInput,
@@ -283,11 +289,17 @@ export async function getBurnInstructionAsync<
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafOwner,
-      InstructionAccountInputAddress<TAccountLeafOwner>
+      InstructionAccountInputAddress<TAccountLeafOwner>,
+      ReadonlySignerAccount<InstructionAccountInputAddress<TAccountLeafOwner>> &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafOwner>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafDelegate,
-      InstructionAccountInputAddress<TAccountLeafDelegate>
+      InstructionAccountInputAddress<TAccountLeafDelegate>,
+      ReadonlySignerAccount<
+        InstructionAccountInputAddress<TAccountLeafDelegate>
+      > &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafDelegate>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountMerkleTree,
@@ -327,12 +339,12 @@ export async function getBurnInstructionAsync<
     },
     leafOwner: {
       value: input.leafOwner ?? null,
-      isSigner: false,
+      isSigner: "either",
       isWritable: false,
     },
     leafDelegate: {
       value: input.leafDelegate ?? null,
-      isSigner: false,
+      isSigner: "either",
       isWritable: false,
     },
     merkleTree: {
@@ -411,11 +423,17 @@ export async function getBurnInstructionAsync<
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafOwner,
-      InstructionAccountInputAddress<TAccountLeafOwner>
+      InstructionAccountInputAddress<TAccountLeafOwner>,
+      ReadonlySignerAccount<InstructionAccountInputAddress<TAccountLeafOwner>> &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafOwner>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafDelegate,
-      InstructionAccountInputAddress<TAccountLeafDelegate>
+      InstructionAccountInputAddress<TAccountLeafDelegate>,
+      ReadonlySignerAccount<
+        InstructionAccountInputAddress<TAccountLeafDelegate>
+      > &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafDelegate>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountMerkleTree,
@@ -439,9 +457,12 @@ export async function getBurnInstructionAsync<
 export type BurnInput<
   TAccountTreeAuthority extends InstructionAccountInput =
     InstructionAccountInput,
-  TAccountLeafOwner extends InstructionAccountInput = InstructionAccountInput,
-  TAccountLeafDelegate extends InstructionAccountInput =
-    InstructionAccountInput,
+  TAccountLeafOwner extends InstructionAccountInput | InstructionSignerInput =
+    | InstructionAccountInput
+    | InstructionSignerInput,
+  TAccountLeafDelegate extends
+    | InstructionAccountInput
+    | InstructionSignerInput = InstructionAccountInput | InstructionSignerInput,
   TAccountMerkleTree extends InstructionAccountInput = InstructionAccountInput,
   TAccountLogWrapper extends InstructionAccountInput = InstructionAccountInput,
   TAccountCompressionProgram extends InstructionAccountInput =
@@ -495,8 +516,8 @@ export type BurnInput<
  */
 export function getBurnInstruction<
   TAccountTreeAuthority extends InstructionAccountInput,
-  TAccountLeafOwner extends InstructionAccountInput,
-  TAccountLeafDelegate extends InstructionAccountInput,
+  TAccountLeafOwner extends InstructionAccountInput | InstructionSignerInput,
+  TAccountLeafDelegate extends InstructionAccountInput | InstructionSignerInput,
   TAccountMerkleTree extends InstructionAccountInput,
   TAccountLogWrapper extends InstructionAccountInput,
   TAccountCompressionProgram extends InstructionAccountInput,
@@ -526,11 +547,17 @@ export function getBurnInstruction<
   >,
   ResolvedInstructionAccountMeta<
     TAccountLeafOwner,
-    InstructionAccountInputAddress<TAccountLeafOwner>
+    InstructionAccountInputAddress<TAccountLeafOwner>,
+    ReadonlySignerAccount<InstructionAccountInputAddress<TAccountLeafOwner>> &
+      AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafOwner>>
   >,
   ResolvedInstructionAccountMeta<
     TAccountLeafDelegate,
-    InstructionAccountInputAddress<TAccountLeafDelegate>
+    InstructionAccountInputAddress<TAccountLeafDelegate>,
+    ReadonlySignerAccount<
+      InstructionAccountInputAddress<TAccountLeafDelegate>
+    > &
+      AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafDelegate>>
   >,
   ResolvedInstructionAccountMeta<
     TAccountMerkleTree,
@@ -569,12 +596,12 @@ export function getBurnInstruction<
     },
     leafOwner: {
       value: input.leafOwner ?? null,
-      isSigner: false,
+      isSigner: "either",
       isWritable: false,
     },
     leafDelegate: {
       value: input.leafDelegate ?? null,
-      isSigner: false,
+      isSigner: "either",
       isWritable: false,
     },
     merkleTree: {
@@ -642,11 +669,17 @@ export function getBurnInstruction<
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafOwner,
-      InstructionAccountInputAddress<TAccountLeafOwner>
+      InstructionAccountInputAddress<TAccountLeafOwner>,
+      ReadonlySignerAccount<InstructionAccountInputAddress<TAccountLeafOwner>> &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafOwner>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountLeafDelegate,
-      InstructionAccountInputAddress<TAccountLeafDelegate>
+      InstructionAccountInputAddress<TAccountLeafDelegate>,
+      ReadonlySignerAccount<
+        InstructionAccountInputAddress<TAccountLeafDelegate>
+      > &
+        AccountSignerMeta<InstructionAccountInputAddress<TAccountLeafDelegate>>
     >,
     ResolvedInstructionAccountMeta<
       TAccountMerkleTree,
