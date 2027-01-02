@@ -412,6 +412,23 @@
         "@solana/program-client-core": "^8.5.0",
       },
     },
+    "clients/squads-mesh": {
+      "name": "@solana-programs/squads-mesh",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@macalinao/coda": "workspace:^",
+        "@macalinao/tsconfig": "catalog:",
+        "@solana/kit": "catalog:",
+        "@solana/program-client-core": "catalog:",
+        "@types/bun": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+      },
+      "peerDependencies": {
+        "@solana/kit": "^8.5.0",
+        "@solana/program-client-core": "^8.5.0",
+      },
+    },
     "clients/squads-v3": {
       "name": "@solana-programs/squads-v3",
       "version": "0.0.0",
@@ -1209,6 +1226,8 @@
     "@solana-programs/spl-name-service": ["@solana-programs/spl-name-service@workspace:clients/spl-name-service"],
 
     "@solana-programs/spl-stake-pool": ["@solana-programs/spl-stake-pool@workspace:clients/spl-stake-pool"],
+
+    "@solana-programs/squads-mesh": ["@solana-programs/squads-mesh@workspace:clients/squads-mesh"],
 
     "@solana-programs/squads-v3": ["@solana-programs/squads-v3@workspace:clients/squads-v3"],
 

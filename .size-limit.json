@@ -418,6 +418,25 @@
     "limit": "10.5 KB"
   },
   {
+    "name": "squads-mesh: one instruction",
+    "path": "clients/squads-mesh/dist/index.js",
+    "import": "{ getApproveTransactionInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "500 B"
+  },
+  {
+    "name": "squads-mesh: entire client",
+    "path": "clients/squads-mesh/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "6 KB"
+  },
+  {
     "name": "squads-v3: one instruction",
     "path": "clients/squads-v3/dist/index.js",
     "import": "{ getApproveTransactionInstruction }",
