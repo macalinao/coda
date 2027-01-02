@@ -45,6 +45,23 @@
         "typescript": "^7.1.2",
       },
     },
+    "clients/directed-stake": {
+      "name": "@solana-programs/directed-stake",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@macalinao/coda": "workspace:^",
+        "@macalinao/tsconfig": "catalog:",
+        "@solana/kit": "catalog:",
+        "@solana/program-client-core": "catalog:",
+        "@types/bun": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+      },
+      "peerDependencies": {
+        "@solana/kit": "^8.5.0",
+        "@solana/program-client-core": "^8.5.0",
+      },
+    },
     "clients/goki": {
       "name": "@solana-programs/goki",
       "version": "0.4.2",
@@ -909,6 +926,8 @@
     "@solana-program/token-2022": ["@solana-program/token-2022@0.21.0", "", { "dependencies": { "@solana-program/record": "^0.6.0", "@solana-program/system": "^0.16.0", "@solana-program/zk-elgamal-proof": "^0.5.0" }, "peerDependencies": { "@solana/kit": "^8.5.0", "@solana/sysvars": "^8.0.0", "@solana/zk-sdk": "^0.5.4" }, "optionalPeers": ["@solana/zk-sdk"] }, "sha512-vLStEwoZ+5EAJLxMYjud8+l46kcnuMKO7Jposj5y2OJHx7sgJP4tugxgxcJDpUnvQA/as/zfCdQW1892txYJxg=="],
 
     "@solana-program/zk-elgamal-proof": ["@solana-program/zk-elgamal-proof@0.5.0", "", { "dependencies": { "@solana-program/system": "^0.16.0" }, "peerDependencies": { "@solana/kit": "^8.5.0" } }, "sha512-2shlu/0a/WFjERyFyhZevXG7WXRUz0kmy5DPEse3TOjH0s4fTU+Uk9kE5ijPhF85Fh662m4xT1ZZm+KBGq5y1g=="],
+
+    "@solana-programs/directed-stake": ["@solana-programs/directed-stake@workspace:clients/directed-stake"],
 
     "@solana-programs/goki": ["@solana-programs/goki@workspace:clients/goki"],
 

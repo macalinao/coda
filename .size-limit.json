@@ -1,5 +1,24 @@
 [
   {
+    "name": "directed-stake: one instruction",
+    "path": "clients/directed-stake/dist/index.js",
+    "import": "{ getSetStakeTargetInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "500 B"
+  },
+  {
+    "name": "directed-stake: entire client",
+    "path": "clients/directed-stake/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "2.5 KB"
+  },
+  {
     "name": "goki: one instruction",
     "path": "clients/goki/dist/index.js",
     "import": "{ getApproveInstruction }",
