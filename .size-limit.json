@@ -323,6 +323,25 @@
     "limit": "4.5 KB"
   },
   {
+    "name": "save-lending: one instruction",
+    "path": "clients/save-lending/dist/index.js",
+    "import": "{ getRedeemReserveCollateralInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "600 B"
+  },
+  {
+    "name": "save-lending: entire client",
+    "path": "clients/save-lending/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "9.5 KB"
+  },
+  {
     "name": "spl-governance: one instruction",
     "path": "clients/spl-governance/dist/index.js",
     "import": "{ getCastVoteInstruction }",

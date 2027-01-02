@@ -1,0 +1,3202 @@
+{
+  "version": "2.0.2",
+  "name": "save_lending",
+  "instructions": [
+    {
+      "name": "initLendingMarket",
+      "docs": [
+        "Creates a lending market."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 0
+      },
+      "accounts": [
+        {
+          "name": "lendingMarket",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Rent sysvar"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        },
+        {
+          "name": "oracleProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Pyth program"
+          ]
+        },
+        {
+          "name": "switchboardOracleProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Switchboard program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "owner",
+          "docs": [
+            "Owner of the lending market"
+          ],
+          "type": "publicKey"
+        },
+        {
+          "name": "quoteCurrency",
+          "docs": [
+            "Currency of the prices, such as \"USD\" padded with zeros, or a mint"
+          ],
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "setLendingMarketOwnerAndConfig",
+      "docs": [
+        "Sets the owner and the config of a lending market."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 1
+      },
+      "accounts": [
+        {
+          "name": "lendingMarket",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the lending market"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "newOwner",
+          "type": "publicKey"
+        },
+        {
+          "name": "rateLimiterConfig",
+          "type": {
+            "defined": "RateLimiterConfig"
+          }
+        },
+        {
+          "name": "whitelistedLiquidator",
+          "docs": [
+            "The only account which can liquidate, if any"
+          ],
+          "type": {
+            "option": "publicKey"
+          }
+        },
+        {
+          "name": "riskAuthority",
+          "type": "publicKey"
+        }
+      ]
+    },
+    {
+      "name": "initReserve",
+      "docs": [
+        "Creates a reserve of a lending market."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 2
+      },
+      "accounts": [
+        {
+          "name": "sourceLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the liquidity comes from"
+          ]
+        },
+        {
+          "name": "destinationCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the collateral"
+          ]
+        },
+        {
+          "name": "reserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "reserveLiquidityMint",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Mint of the liquidity"
+          ]
+        },
+        {
+          "name": "reserveLiquiditySupply",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account with the liquidity of the reserve"
+          ]
+        },
+        {
+          "name": "reserveLiquidityFeeReceiver",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the fees of the reserve"
+          ]
+        },
+        {
+          "name": "reserveCollateralMint",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Collateral mint of the reserve"
+          ]
+        },
+        {
+          "name": "reserveCollateralSupply",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account with the deposited collateral of the reserve"
+          ]
+        },
+        {
+          "name": "pythProduct",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Pyth product account"
+          ]
+        },
+        {
+          "name": "pythPrice",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Pyth price account"
+          ]
+        },
+        {
+          "name": "switchboardFeed",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Switchboard feed account"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketAuthority",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Signer PDA of the lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the lending market"
+          ]
+        },
+        {
+          "name": "userTransferAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority over the source token account"
+          ]
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Rent sysvar"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        },
+        {
+          "name": "extraOracle",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": true,
+          "docs": [
+            "Extra oracle of the reserve. Required if its config has one"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "liquidityAmount",
+          "docs": [
+            "Amount of liquidity to deposit"
+          ],
+          "type": "u64"
+        },
+        {
+          "name": "config",
+          "type": {
+            "defined": "ReserveConfig"
+          }
+        }
+      ]
+    },
+    {
+      "name": "refreshReserve",
+      "docs": [
+        "Accrues the interest of a reserve, and updates its price."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 3
+      },
+      "accounts": [
+        {
+          "name": "reserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "reserveLiquidityPythOracle",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Pyth oracle of the reserve"
+          ]
+        },
+        {
+          "name": "reserveLiquiditySwitchboardOracle",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Switchboard oracle of the reserve"
+          ]
+        },
+        {
+          "name": "extraOracle",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": true,
+          "docs": [
+            "Extra oracle of the reserve. Required if its config has one"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "depositReserveLiquidity",
+      "docs": [
+        "Deposits liquidity in a reserve in exchange for collateral tokens."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 4
+      },
+      "accounts": [
+        {
+          "name": "sourceLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the liquidity comes from"
+          ]
+        },
+        {
+          "name": "destinationCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the collateral"
+          ]
+        },
+        {
+          "name": "reserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "reserveLiquiditySupply",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account with the liquidity of the reserve"
+          ]
+        },
+        {
+          "name": "reserveCollateralMint",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Collateral mint of the reserve"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketAuthority",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Signer PDA of the lending market"
+          ]
+        },
+        {
+          "name": "userTransferAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority over the source token account"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "liquidityAmount",
+          "docs": [
+            "Amount of liquidity to deposit"
+          ],
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "redeemReserveCollateral",
+      "docs": [
+        "Redeems collateral tokens of a reserve for liquidity."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 5
+      },
+      "accounts": [
+        {
+          "name": "sourceCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the collateral comes from"
+          ]
+        },
+        {
+          "name": "destinationLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the liquidity"
+          ]
+        },
+        {
+          "name": "reserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "reserveCollateralMint",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Collateral mint of the reserve"
+          ]
+        },
+        {
+          "name": "reserveLiquiditySupply",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account with the liquidity of the reserve"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketAuthority",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Signer PDA of the lending market"
+          ]
+        },
+        {
+          "name": "userTransferAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority over the source token account"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "collateralAmount",
+          "docs": [
+            "Amount of collateral tokens to redeem"
+          ],
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initObligation",
+      "docs": [
+        "Creates an obligation."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 6
+      },
+      "accounts": [
+        {
+          "name": "obligation",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Obligation"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "obligationOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the obligation"
+          ]
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Rent sysvar"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "refreshObligation",
+      "docs": [
+        "Updates the value of an obligation. The reserves of its deposits and then of its borrows follow as writable remaining accounts, in the order of the obligation."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 7
+      },
+      "accounts": [
+        {
+          "name": "obligation",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Obligation"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "depositObligationCollateral",
+      "docs": [
+        "Deposits collateral tokens in an obligation."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 8
+      },
+      "accounts": [
+        {
+          "name": "sourceCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the collateral comes from"
+          ]
+        },
+        {
+          "name": "destinationCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the collateral"
+          ]
+        },
+        {
+          "name": "depositReserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve of the collateral"
+          ]
+        },
+        {
+          "name": "obligation",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Obligation"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "obligationOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the obligation"
+          ]
+        },
+        {
+          "name": "userTransferAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority over the source token account"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "collateralAmount",
+          "docs": [
+            "Amount of collateral tokens to deposit"
+          ],
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "withdrawObligationCollateral",
+      "docs": [
+        "Withdraws collateral tokens from an obligation. Its deposit reserves follow as writable remaining accounts."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 9
+      },
+      "accounts": [
+        {
+          "name": "sourceCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the collateral comes from"
+          ]
+        },
+        {
+          "name": "destinationCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the collateral"
+          ]
+        },
+        {
+          "name": "withdrawReserve",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Reserve to withdraw from, refreshed"
+          ]
+        },
+        {
+          "name": "obligation",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Obligation"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketAuthority",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Signer PDA of the lending market"
+          ]
+        },
+        {
+          "name": "obligationOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the obligation"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "collateralAmount",
+          "docs": [
+            "Amount of collateral tokens to withdraw. The maximum of 64 bits stands for as much as possible"
+          ],
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "borrowObligationLiquidity",
+      "docs": [
+        "Borrows liquidity. The deposit reserves of the obligation follow as writable remaining accounts, and then, optionally, the token account which receives the host fee."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 10
+      },
+      "accounts": [
+        {
+          "name": "sourceLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the liquidity comes from"
+          ]
+        },
+        {
+          "name": "destinationLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the liquidity"
+          ]
+        },
+        {
+          "name": "borrowReserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve to borrow from, refreshed"
+          ]
+        },
+        {
+          "name": "borrowReserveLiquidityFeeReceiver",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the fees of the reserve"
+          ]
+        },
+        {
+          "name": "obligation",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Obligation"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketAuthority",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Signer PDA of the lending market"
+          ]
+        },
+        {
+          "name": "obligationOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the obligation"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "liquidityAmount",
+          "docs": [
+            "Amount of liquidity to borrow. The maximum of 64 bits stands for as much as possible"
+          ],
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "repayObligationLiquidity",
+      "docs": [
+        "Repays borrowed liquidity."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 11
+      },
+      "accounts": [
+        {
+          "name": "sourceLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the liquidity comes from"
+          ]
+        },
+        {
+          "name": "destinationLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the liquidity"
+          ]
+        },
+        {
+          "name": "repayReserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve to repay, refreshed"
+          ]
+        },
+        {
+          "name": "obligation",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Obligation"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "userTransferAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority over the source token account"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "liquidityAmount",
+          "docs": [
+            "Amount of liquidity to repay. The maximum of 64 bits stands for as much as possible"
+          ],
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "depositReserveLiquidityAndObligationCollateral",
+      "docs": [
+        "Deposits liquidity in a reserve, and the resulting collateral tokens in an obligation."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 14
+      },
+      "accounts": [
+        {
+          "name": "sourceLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the liquidity comes from"
+          ]
+        },
+        {
+          "name": "userCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account of the owner for the collateral, which it only passes through"
+          ]
+        },
+        {
+          "name": "reserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "reserveLiquiditySupply",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account with the liquidity of the reserve"
+          ]
+        },
+        {
+          "name": "reserveCollateralMint",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Collateral mint of the reserve"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketAuthority",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Signer PDA of the lending market"
+          ]
+        },
+        {
+          "name": "destinationDepositCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account with the deposited collateral of the reserve"
+          ]
+        },
+        {
+          "name": "obligation",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Obligation"
+          ]
+        },
+        {
+          "name": "obligationOwner",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "Owner of the obligation"
+          ]
+        },
+        {
+          "name": "reserveLiquidityPythOracle",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Pyth oracle of the reserve"
+          ]
+        },
+        {
+          "name": "reserveLiquiditySwitchboardOracle",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Switchboard oracle of the reserve"
+          ]
+        },
+        {
+          "name": "userTransferAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority over the source token account"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "liquidityAmount",
+          "docs": [
+            "Amount of liquidity to deposit"
+          ],
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "withdrawObligationCollateralAndRedeemReserveCollateral",
+      "docs": [
+        "Withdraws collateral from an obligation, and redeems it for liquidity. The deposit reserves of the obligation follow as writable remaining accounts."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 15
+      },
+      "accounts": [
+        {
+          "name": "sourceCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the collateral comes from"
+          ]
+        },
+        {
+          "name": "destinationCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the collateral"
+          ]
+        },
+        {
+          "name": "withdrawReserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve to withdraw from, refreshed"
+          ]
+        },
+        {
+          "name": "obligation",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Obligation"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketAuthority",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Signer PDA of the lending market"
+          ]
+        },
+        {
+          "name": "destinationLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the liquidity"
+          ]
+        },
+        {
+          "name": "reserveCollateralMint",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Collateral mint of the reserve"
+          ]
+        },
+        {
+          "name": "reserveLiquiditySupply",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account with the liquidity of the reserve"
+          ]
+        },
+        {
+          "name": "obligationOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the obligation"
+          ]
+        },
+        {
+          "name": "userTransferAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority over the source token account"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "collateralAmount",
+          "docs": [
+            "Amount of collateral tokens to withdraw. The maximum of 64 bits stands for as much as possible"
+          ],
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "updateReserveConfig",
+      "docs": [
+        "Updates the config, the rate limiter, and the oracles of a reserve."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 16
+      },
+      "accounts": [
+        {
+          "name": "reserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketAuthority",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Signer PDA of the lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the lending market"
+          ]
+        },
+        {
+          "name": "pythProduct",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Pyth product account"
+          ]
+        },
+        {
+          "name": "pythPrice",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Pyth price account"
+          ]
+        },
+        {
+          "name": "switchboardFeed",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Switchboard feed account"
+          ]
+        },
+        {
+          "name": "extraOracle",
+          "isMut": false,
+          "isSigner": false,
+          "isOptional": true,
+          "docs": [
+            "Extra oracle of the reserve. Required if its config has one"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "config",
+          "type": {
+            "defined": "ReserveConfig"
+          }
+        },
+        {
+          "name": "rateLimiterConfig",
+          "type": {
+            "defined": "RateLimiterConfig"
+          }
+        }
+      ]
+    },
+    {
+      "name": "liquidateObligationAndRedeemReserveCollateral",
+      "docs": [
+        "Repays the liquidity of an unhealthy obligation, and redeems its collateral at a discount."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 17
+      },
+      "accounts": [
+        {
+          "name": "sourceLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the liquidity comes from"
+          ]
+        },
+        {
+          "name": "destinationCollateral",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the collateral"
+          ]
+        },
+        {
+          "name": "destinationLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the liquidity"
+          ]
+        },
+        {
+          "name": "repayReserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve to repay, refreshed"
+          ]
+        },
+        {
+          "name": "repayReserveLiquiditySupply",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account with the liquidity of the repaid reserve"
+          ]
+        },
+        {
+          "name": "withdrawReserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve to withdraw from, refreshed"
+          ]
+        },
+        {
+          "name": "withdrawReserveCollateralMint",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Collateral mint of the withdrawn reserve"
+          ]
+        },
+        {
+          "name": "withdrawReserveCollateralSupply",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account with the deposited collateral of the withdrawn reserve"
+          ]
+        },
+        {
+          "name": "withdrawReserveLiquiditySupply",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account with the liquidity of the withdrawn reserve"
+          ]
+        },
+        {
+          "name": "withdrawReserveLiquidityFeeReceiver",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the fees of the withdrawn reserve"
+          ]
+        },
+        {
+          "name": "obligation",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Obligation"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketAuthority",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Signer PDA of the lending market"
+          ]
+        },
+        {
+          "name": "userTransferAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority over the source token account"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "liquidityAmount",
+          "docs": [
+            "Amount of liquidity to repay. The maximum of 64 bits stands for as much as possible"
+          ],
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "redeemFees",
+      "docs": [
+        "Sends the accumulated protocol fees of a reserve to its fee receiver."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 18
+      },
+      "accounts": [
+        {
+          "name": "reserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "reserveLiquidityFeeReceiver",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the fees of the reserve"
+          ]
+        },
+        {
+          "name": "reserveSupplyLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account with the liquidity of the reserve"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketAuthority",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Signer PDA of the lending market"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "flashBorrowReserveLiquidity",
+      "docs": [
+        "Borrows liquidity which has to be repaid in the same transaction."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 19
+      },
+      "accounts": [
+        {
+          "name": "sourceLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the liquidity comes from"
+          ]
+        },
+        {
+          "name": "destinationLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the liquidity"
+          ]
+        },
+        {
+          "name": "reserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketAuthority",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Signer PDA of the lending market"
+          ]
+        },
+        {
+          "name": "instructions",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Instructions sysvar"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "liquidityAmount",
+          "docs": [
+            "Amount of liquidity to borrow"
+          ],
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "flashRepayReserveLiquidity",
+      "docs": [
+        "Repays a flash loan."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 20
+      },
+      "accounts": [
+        {
+          "name": "sourceLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the liquidity comes from"
+          ]
+        },
+        {
+          "name": "destinationLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the liquidity"
+          ]
+        },
+        {
+          "name": "reserveLiquidityFeeReceiver",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the fees of the reserve"
+          ]
+        },
+        {
+          "name": "hostFeeReceiver",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the host fee"
+          ]
+        },
+        {
+          "name": "reserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "userTransferAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority over the source token account"
+          ]
+        },
+        {
+          "name": "instructions",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Instructions sysvar"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "liquidityAmount",
+          "docs": [
+            "Amount of liquidity to repay"
+          ],
+          "type": "u64"
+        },
+        {
+          "name": "borrowInstructionIndex",
+          "docs": [
+            "Index of the borrow instruction in the transaction"
+          ],
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "forgiveDebt",
+      "docs": [
+        "Forgives debt of an obligation without collateral."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 21
+      },
+      "accounts": [
+        {
+          "name": "obligation",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Obligation"
+          ]
+        },
+        {
+          "name": "reserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketOwner",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Owner of the lending market"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "liquidityAmount",
+          "docs": [
+            "Amount of debt to forgive"
+          ],
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "updateMarketMetadata",
+      "docs": [
+        "Sets the metadata of a lending market."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 22
+      },
+      "accounts": [
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketOwner",
+          "isMut": true,
+          "isSigner": true,
+          "docs": [
+            "Owner of the lending market"
+          ]
+        },
+        {
+          "name": "lendingMarketMetadata",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Metadata of the lending market"
+          ]
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "System program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "metadata",
+          "type": {
+            "defined": "LendingMarketMetadata"
+          }
+        }
+      ]
+    },
+    {
+      "name": "setObligationCloseabilityStatus",
+      "docs": [
+        "Marks whether an obligation can be liquidated even though it is healthy."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 23
+      },
+      "accounts": [
+        {
+          "name": "obligation",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Obligation"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "reserve",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "riskAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Risk authority or owner of the lending market"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "closeable",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "donateToReserve",
+      "docs": [
+        "Gives liquidity to a reserve."
+      ],
+      "discriminant": {
+        "type": "u8",
+        "value": 24
+      },
+      "accounts": [
+        {
+          "name": "sourceLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which the liquidity comes from"
+          ]
+        },
+        {
+          "name": "destinationLiquidity",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Token account which receives the liquidity"
+          ]
+        },
+        {
+          "name": "reserve",
+          "isMut": true,
+          "isSigner": false,
+          "docs": [
+            "Reserve"
+          ]
+        },
+        {
+          "name": "lendingMarket",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "Lending market"
+          ]
+        },
+        {
+          "name": "userTransferAuthority",
+          "isMut": false,
+          "isSigner": true,
+          "docs": [
+            "Authority over the source token account"
+          ]
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false,
+          "docs": [
+            "SPL Token program"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "liquidityAmount",
+          "docs": [
+            "Amount of liquidity to give"
+          ],
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Reserve",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "lastUpdate",
+            "type": {
+              "defined": "LastUpdate"
+            }
+          },
+          {
+            "name": "lendingMarket",
+            "type": "publicKey"
+          },
+          {
+            "name": "liquidityMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "liquidityMintDecimals",
+            "type": "u8"
+          },
+          {
+            "name": "liquiditySupply",
+            "docs": [
+              "Token account with the liquidity"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "liquidityPythOracle",
+            "type": "publicKey"
+          },
+          {
+            "name": "liquiditySwitchboardOracle",
+            "type": "publicKey"
+          },
+          {
+            "name": "liquidityAvailableAmount",
+            "docs": [
+              "Liquidity that is not borrowed"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "liquidityBorrowedAmountWads",
+            "docs": [
+              "Borrowed liquidity, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "liquidityCumulativeBorrowRateWads",
+            "docs": [
+              "Cumulative borrow rate, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "liquidityMarketPrice",
+            "docs": [
+              "Price in the quote currency, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "collateralMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "collateralMintTotalSupply",
+            "type": "u64"
+          },
+          {
+            "name": "collateralSupply",
+            "docs": [
+              "Token account with the deposited collateral"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "configOptimalUtilizationRate",
+            "docs": [
+              "Utilization rate in percent at which the optimal borrow rate applies"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configLoanToValueRatio",
+            "docs": [
+              "Percentage of the value of a deposit that can be borrowed"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configLiquidationBonus",
+            "docs": [
+              "Bonus of a liquidator in percent"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configLiquidationThreshold",
+            "docs": [
+              "Percentage of the value of a deposit from which a loan can be liquidated"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configMinBorrowRate",
+            "docs": [
+              "Borrow rate in percent without utilization"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configOptimalBorrowRate",
+            "docs": [
+              "Borrow rate in percent at the optimal utilization"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configMaxBorrowRate",
+            "docs": [
+              "Borrow rate in percent at the max utilization"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configBorrowFeeWad",
+            "docs": [
+              "Fraction of a borrow to take as a fee, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "configFlashLoanFeeWad",
+            "docs": [
+              "Fraction of a flash loan to take as a fee, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "configHostFeePercentage",
+            "docs": [
+              "Percentage of the fees which the host receives"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configDepositLimit",
+            "docs": [
+              "Maximum liquidity that can be deposited"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "configBorrowLimit",
+            "docs": [
+              "Maximum liquidity that can be borrowed"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "configFeeReceiver",
+            "docs": [
+              "Token account which receives the fees"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "configProtocolLiquidationFee",
+            "docs": [
+              "Fraction of a liquidation which the protocol takes, in tenths of a percent"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configProtocolTakeRate",
+            "docs": [
+              "Percentage of the interest which the protocol takes"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "liquidityAccumulatedProtocolFeesWads",
+            "docs": [
+              "Protocol fees that were not collected yet, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "rateLimiter",
+            "type": {
+              "defined": "RateLimiter"
+            }
+          },
+          {
+            "name": "configAddedBorrowWeightBps",
+            "docs": [
+              "Weight added to borrows of this asset, in basis points"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "liquiditySmoothedMarketPrice",
+            "docs": [
+              "Smoothed price in the quote currency, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "configReserveType",
+            "type": {
+              "defined": "ReserveType"
+            }
+          },
+          {
+            "name": "configMaxUtilizationRate",
+            "docs": [
+              "Utilization rate in percent at which the max borrow rate applies"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configSuperMaxBorrowRate",
+            "docs": [
+              "Borrow rate in percent at full utilization"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "configMaxLiquidationBonus",
+            "docs": [
+              "Maximum bonus of a liquidator in percent"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configMaxLiquidationThreshold",
+            "docs": [
+              "Percentage of the value of a deposit at which the liquidation bonus reaches its maximum"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "configScaledPriceOffsetBps",
+            "docs": [
+              "Offset of the price, in basis points"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "configExtraOracle",
+            "docs": [
+              "Additional oracle that limits the price, or the default address if there is none"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "hasLiquidityExtraMarketPrice",
+            "type": "bool"
+          },
+          {
+            "name": "liquidityExtraMarketPrice",
+            "docs": [
+              "Price of the additional oracle, if there is one, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "attributedBorrowValue",
+            "docs": [
+              "Borrows in USD against deposits of this asset, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "configAttributedBorrowLimitOpen",
+            "docs": [
+              "Maximum borrows in USD against deposits of this asset to open a position"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "configAttributedBorrowLimitClose",
+            "docs": [
+              "Borrows in USD against deposits of this asset from which positions can be closed"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                49
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Obligation",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "lastUpdate",
+            "type": {
+              "defined": "LastUpdate"
+            }
+          },
+          {
+            "name": "lendingMarket",
+            "type": "publicKey"
+          },
+          {
+            "name": "owner",
+            "type": "publicKey"
+          },
+          {
+            "name": "depositedValue",
+            "docs": [
+              "Value of the deposits, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "borrowedValue",
+            "docs": [
+              "Weighted value of the borrows, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "allowedBorrowValue",
+            "docs": [
+              "Maximum weighted value of the borrows, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "unhealthyBorrowValue",
+            "docs": [
+              "Weighted value of the borrows from which the obligation can be liquidated, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "borrowedValueUpperBound",
+            "docs": [
+              "Weighted value of the borrows at the higher of the spot and smoothed prices, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "borrowingIsolatedAsset",
+            "type": "bool"
+          },
+          {
+            "name": "superUnhealthyBorrowValue",
+            "docs": [
+              "Weighted value of the borrows at which the liquidation bonus reaches its maximum, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "unweightedBorrowedValue",
+            "docs": [
+              "Value of the borrows, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "closeable",
+            "docs": [
+              "Whether the obligation can be liquidated even though it is healthy"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                14
+              ]
+            }
+          },
+          {
+            "name": "depositsLen",
+            "docs": [
+              "Number of deposits"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "borrowsLen",
+            "docs": [
+              "Number of borrows"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "positions",
+            "docs": [
+              "The deposits followed by the borrows. Decode them with `getObligationPositions`"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                1096
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "LendingMarket",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "bumpSeed",
+            "type": "u8"
+          },
+          {
+            "name": "owner",
+            "type": "publicKey"
+          },
+          {
+            "name": "quoteCurrency",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "tokenProgramId",
+            "type": "publicKey"
+          },
+          {
+            "name": "oracleProgramId",
+            "type": "publicKey"
+          },
+          {
+            "name": "switchboardOracleProgramId",
+            "type": "publicKey"
+          },
+          {
+            "name": "rateLimiter",
+            "type": {
+              "defined": "RateLimiter"
+            }
+          },
+          {
+            "name": "whitelistedLiquidator",
+            "docs": [
+              "The only account which can liquidate, or the default address if anyone can"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "riskAuthority",
+            "type": "publicKey"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                8
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarketMetadata",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bumpSeed",
+            "type": "u8"
+          },
+          {
+            "name": "marketName",
+            "docs": [
+              "UTF-8, padded with zeros"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                50
+              ]
+            }
+          },
+          {
+            "name": "marketDescription",
+            "docs": [
+              "UTF-8, padded with zeros"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                300
+              ]
+            }
+          },
+          {
+            "name": "marketImageUrl",
+            "docs": [
+              "UTF-8, padded with zeros"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                250
+              ]
+            }
+          },
+          {
+            "name": "lookupTables",
+            "type": {
+              "array": [
+                "publicKey",
+                4
+              ]
+            }
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                100
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "LastUpdate",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "slot",
+            "docs": [
+              "Slot of the last update"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "stale",
+            "docs": [
+              "Whether the account has to be refreshed first"
+            ],
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RateLimiterConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "windowDuration",
+            "docs": [
+              "In slots"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "maxOutflow",
+            "docs": [
+              "Maximum outflow in a window"
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RateLimiter",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "maxOutflow",
+            "docs": [
+              "Maximum outflow in a window"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "windowDuration",
+            "docs": [
+              "In slots"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "previousQuantity",
+            "docs": [
+              "Outflow in the previous window, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "windowStart",
+            "docs": [
+              "First slot of the current window"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "currentQuantity",
+            "docs": [
+              "Outflow in the current window, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReserveType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Regular"
+          },
+          {
+            "name": "Isolated"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReserveConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "optimalUtilizationRate",
+            "docs": [
+              "Utilization rate in percent at which the optimal borrow rate applies"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "maxUtilizationRate",
+            "docs": [
+              "Utilization rate in percent at which the max borrow rate applies"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "loanToValueRatio",
+            "docs": [
+              "Percentage of the value of a deposit that can be borrowed"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "liquidationBonus",
+            "docs": [
+              "Bonus of a liquidator in percent"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "liquidationThreshold",
+            "docs": [
+              "Percentage of the value of a deposit from which a loan can be liquidated"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "minBorrowRate",
+            "docs": [
+              "Borrow rate in percent without utilization"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "optimalBorrowRate",
+            "docs": [
+              "Borrow rate in percent at the optimal utilization"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "maxBorrowRate",
+            "docs": [
+              "Borrow rate in percent at the max utilization"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "superMaxBorrowRate",
+            "docs": [
+              "Borrow rate in percent at full utilization"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "borrowFeeWad",
+            "docs": [
+              "Fraction of a borrow to take as a fee, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "flashLoanFeeWad",
+            "docs": [
+              "Fraction of a flash loan to take as a fee, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "hostFeePercentage",
+            "docs": [
+              "Percentage of the fees which the host receives"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "depositLimit",
+            "docs": [
+              "Maximum liquidity that can be deposited"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "borrowLimit",
+            "docs": [
+              "Maximum liquidity that can be borrowed"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "feeReceiver",
+            "docs": [
+              "Token account which receives the fees"
+            ],
+            "type": "publicKey"
+          },
+          {
+            "name": "protocolLiquidationFee",
+            "docs": [
+              "Fraction of a liquidation which the protocol takes, in tenths of a percent"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "protocolTakeRate",
+            "docs": [
+              "Percentage of the interest which the protocol takes"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "addedBorrowWeightBps",
+            "docs": [
+              "Weight added to borrows of this asset, in basis points"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "reserveType",
+            "type": {
+              "defined": "ReserveType"
+            }
+          },
+          {
+            "name": "maxLiquidationBonus",
+            "docs": [
+              "Maximum bonus of a liquidator in percent"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "maxLiquidationThreshold",
+            "docs": [
+              "Percentage of the value of a deposit at which the liquidation bonus reaches its maximum"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "scaledPriceOffsetBps",
+            "docs": [
+              "Offset of the price, in basis points"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "extraOracle",
+            "docs": [
+              "Additional oracle that limits the price, if any"
+            ],
+            "type": {
+              "option": "publicKey"
+            }
+          },
+          {
+            "name": "attributedBorrowLimitOpen",
+            "docs": [
+              "Maximum borrows in USD against deposits of this asset to open a position"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "attributedBorrowLimitClose",
+            "docs": [
+              "Borrows in USD against deposits of this asset from which positions can be closed"
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ObligationCollateral",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "depositReserve",
+            "type": "publicKey"
+          },
+          {
+            "name": "depositedAmount",
+            "docs": [
+              "In collateral tokens"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "marketValue",
+            "docs": [
+              "Value, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "attributedBorrowValue",
+            "docs": [
+              "Borrows in USD against this deposit, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ObligationLiquidity",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "borrowReserve",
+            "type": "publicKey"
+          },
+          {
+            "name": "cumulativeBorrowRateWads",
+            "docs": [
+              "Cumulative borrow rate when the interest was last accrued, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "borrowedAmountWads",
+            "docs": [
+              "Borrowed liquidity with its interest, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "marketValue",
+            "docs": [
+              "Value, in wads, that is, multiplied by 10^18"
+            ],
+            "type": "u128"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "LendingMarketMetadata",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bumpSeed",
+            "type": "u8"
+          },
+          {
+            "name": "marketName",
+            "docs": [
+              "UTF-8, padded with zeros"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                50
+              ]
+            }
+          },
+          {
+            "name": "marketDescription",
+            "docs": [
+              "UTF-8, padded with zeros"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                300
+              ]
+            }
+          },
+          {
+            "name": "marketImageUrl",
+            "docs": [
+              "UTF-8, padded with zeros"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                250
+              ]
+            }
+          },
+          {
+            "name": "lookupTables",
+            "type": {
+              "array": [
+                "publicKey",
+                4
+              ]
+            }
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                100
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 0,
+      "name": "InstructionUnpackError",
+      "msg": "Failed to unpack instruction data"
+    },
+    {
+      "code": 1,
+      "name": "AlreadyInitialized",
+      "msg": "Account is already initialized"
+    },
+    {
+      "code": 2,
+      "name": "NotRentExempt",
+      "msg": "Lamport balance below rent-exempt threshold"
+    },
+    {
+      "code": 3,
+      "name": "InvalidMarketAuthority",
+      "msg": "Market authority is invalid"
+    },
+    {
+      "code": 4,
+      "name": "InvalidMarketOwner",
+      "msg": "Market owner is invalid"
+    },
+    {
+      "code": 5,
+      "name": "InvalidAccountOwner",
+      "msg": "Input account owner is not the program address"
+    },
+    {
+      "code": 6,
+      "name": "InvalidTokenOwner",
+      "msg": "Input token account is not owned by the correct token program id"
+    },
+    {
+      "code": 7,
+      "name": "InvalidTokenAccount",
+      "msg": "Input token account is not valid"
+    },
+    {
+      "code": 8,
+      "name": "InvalidTokenMint",
+      "msg": "Input token mint account is not valid"
+    },
+    {
+      "code": 9,
+      "name": "InvalidTokenProgram",
+      "msg": "Input token program account is not valid"
+    },
+    {
+      "code": 10,
+      "name": "InvalidAmount",
+      "msg": "Input amount is invalid"
+    },
+    {
+      "code": 11,
+      "name": "InvalidConfig",
+      "msg": "Input config value is invalid"
+    },
+    {
+      "code": 12,
+      "name": "InvalidSigner",
+      "msg": "Input account must be a signer"
+    },
+    {
+      "code": 13,
+      "name": "InvalidAccountInput",
+      "msg": "Invalid account input"
+    },
+    {
+      "code": 14,
+      "name": "MathOverflow",
+      "msg": "Math operation overflow"
+    },
+    {
+      "code": 15,
+      "name": "TokenInitializeMintFailed",
+      "msg": "Token initialize mint failed"
+    },
+    {
+      "code": 16,
+      "name": "TokenInitializeAccountFailed",
+      "msg": "Token initialize account failed"
+    },
+    {
+      "code": 17,
+      "name": "TokenTransferFailed",
+      "msg": "Token transfer failed"
+    },
+    {
+      "code": 18,
+      "name": "TokenMintToFailed",
+      "msg": "Token mint to failed"
+    },
+    {
+      "code": 19,
+      "name": "TokenBurnFailed",
+      "msg": "Token burn failed"
+    },
+    {
+      "code": 20,
+      "name": "InsufficientLiquidity",
+      "msg": "Insufficient liquidity available"
+    },
+    {
+      "code": 21,
+      "name": "ReserveCollateralDisabled",
+      "msg": "Input reserve has collateral disabled"
+    },
+    {
+      "code": 22,
+      "name": "ReserveStale",
+      "msg": "Reserve state needs to be refreshed"
+    },
+    {
+      "code": 23,
+      "name": "WithdrawTooSmall",
+      "msg": "Withdraw amount too small"
+    },
+    {
+      "code": 24,
+      "name": "WithdrawTooLarge",
+      "msg": "Withdraw amount too large"
+    },
+    {
+      "code": 25,
+      "name": "BorrowTooSmall",
+      "msg": "Borrow amount too small to receive liquidity after fees"
+    },
+    {
+      "code": 26,
+      "name": "BorrowTooLarge",
+      "msg": "Borrow amount too large for deposited collateral"
+    },
+    {
+      "code": 27,
+      "name": "RepayTooSmall",
+      "msg": "Repay amount too small to transfer liquidity"
+    },
+    {
+      "code": 28,
+      "name": "LiquidationTooSmall",
+      "msg": "Liquidation amount too small to receive collateral"
+    },
+    {
+      "code": 29,
+      "name": "ObligationHealthy",
+      "msg": "Cannot liquidate healthy obligations"
+    },
+    {
+      "code": 30,
+      "name": "ObligationStale",
+      "msg": "Obligation state needs to be refreshed"
+    },
+    {
+      "code": 31,
+      "name": "ObligationReserveLimit",
+      "msg": "Obligation reserve limit exceeded"
+    },
+    {
+      "code": 32,
+      "name": "InvalidObligationOwner",
+      "msg": "Obligation owner is invalid"
+    },
+    {
+      "code": 33,
+      "name": "ObligationDepositsEmpty",
+      "msg": "Obligation deposits are empty"
+    },
+    {
+      "code": 34,
+      "name": "ObligationBorrowsEmpty",
+      "msg": "Obligation borrows are empty"
+    },
+    {
+      "code": 35,
+      "name": "ObligationDepositsZero",
+      "msg": "Obligation deposits have zero value"
+    },
+    {
+      "code": 36,
+      "name": "ObligationBorrowsZero",
+      "msg": "Obligation borrows have zero value"
+    },
+    {
+      "code": 37,
+      "name": "InvalidObligationCollateral",
+      "msg": "Invalid obligation collateral"
+    },
+    {
+      "code": 38,
+      "name": "InvalidObligationLiquidity",
+      "msg": "Invalid obligation liquidity"
+    },
+    {
+      "code": 39,
+      "name": "ObligationCollateralEmpty",
+      "msg": "Obligation collateral is empty"
+    },
+    {
+      "code": 40,
+      "name": "ObligationLiquidityEmpty",
+      "msg": "Obligation liquidity is empty"
+    },
+    {
+      "code": 41,
+      "name": "NegativeInterestRate",
+      "msg": "Interest rate is negative"
+    },
+    {
+      "code": 42,
+      "name": "InvalidOracleConfig",
+      "msg": "Input oracle config is invalid"
+    },
+    {
+      "code": 43,
+      "name": "InvalidFlashLoanReceiverProgram",
+      "msg": "Input flash loan receiver program account is not valid"
+    },
+    {
+      "code": 44,
+      "name": "NotEnoughLiquidityAfterFlashLoan",
+      "msg": "Not enough liquidity after flash loan"
+    },
+    {
+      "code": 45,
+      "name": "NullOracleConfig",
+      "msg": "Null oracle config"
+    },
+    {
+      "code": 46,
+      "name": "InsufficientProtocolFeesToRedeem",
+      "msg": "Insufficent protocol fees to claim or no liquidity availible"
+    },
+    {
+      "code": 47,
+      "name": "FlashBorrowCpi",
+      "msg": "No cpi flash borrows allowed"
+    },
+    {
+      "code": 48,
+      "name": "NoFlashRepayFound",
+      "msg": "No corresponding repay found for flash borrow"
+    },
+    {
+      "code": 49,
+      "name": "InvalidFlashRepay",
+      "msg": "Invalid repay found"
+    },
+    {
+      "code": 50,
+      "name": "FlashRepayCpi",
+      "msg": "No cpi flash repays allowed"
+    },
+    {
+      "code": 51,
+      "name": "MultipleFlashBorrows",
+      "msg": "Multiple flash borrows not allowed in the same transaction"
+    },
+    {
+      "code": 52,
+      "name": "FlashLoansDisabled",
+      "msg": "Flash loans are disabled for this reserve"
+    },
+    {
+      "code": 53,
+      "name": "DeprecatedInstruction",
+      "msg": "Instruction is deprecated"
+    },
+    {
+      "code": 54,
+      "name": "OutflowRateLimitExceeded",
+      "msg": "Outflow Rate Limit Exceeded"
+    },
+    {
+      "code": 55,
+      "name": "NotWhitelistedLiquidator",
+      "msg": "Not a whitelisted liquidator"
+    },
+    {
+      "code": 56,
+      "name": "IsolatedTierAssetViolation",
+      "msg": "Isolated Tier Asset Violation"
+    },
+    {
+      "code": 57,
+      "name": "BorrowAttributionLimitExceeded",
+      "msg": "Borrow Attribution Limit Exceeded"
+    },
+    {
+      "code": 58,
+      "name": "BorrowAttributionLimitNotExceeded",
+      "msg": "Borrow Attribution Limit Not Exceeded"
+    },
+    {
+      "code": 59,
+      "name": "DepositsAndBorrowsDisabled",
+      "msg": "Deposits and borrows are disabled"
+    }
+  ],
+  "metadata": {
+    "origin": "shank",
+    "address": "So1endDq2YkqhipRh3WViPa8hdiSpxWy6z3Z6tMCpAo"
+  }
+}

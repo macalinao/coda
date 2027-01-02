@@ -328,6 +328,23 @@
         "@solana/program-client-core": "^8.5.0",
       },
     },
+    "clients/save-lending": {
+      "name": "@solana-programs/save-lending",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@macalinao/coda": "workspace:^",
+        "@macalinao/tsconfig": "catalog:",
+        "@solana/kit": "catalog:",
+        "@solana/program-client-core": "catalog:",
+        "@types/bun": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+      },
+      "peerDependencies": {
+        "@solana/kit": "^8.5.0",
+        "@solana/program-client-core": "^8.5.0",
+      },
+    },
     "clients/spl-governance": {
       "name": "@solana-programs/spl-governance",
       "version": "0.6.2",
@@ -1148,6 +1165,8 @@
     "@solana-programs/raydium-launchpad": ["@solana-programs/raydium-launchpad@workspace:clients/raydium-launchpad"],
 
     "@solana-programs/raydium-liquidity-locking": ["@solana-programs/raydium-liquidity-locking@workspace:clients/raydium-liquidity-locking"],
+
+    "@solana-programs/save-lending": ["@solana-programs/save-lending@workspace:clients/save-lending"],
 
     "@solana-programs/spl-governance": ["@solana-programs/spl-governance@workspace:clients/spl-governance"],
 
