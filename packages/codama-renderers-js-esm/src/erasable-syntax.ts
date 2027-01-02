@@ -210,25 +210,23 @@ function useTypeofForMemberTypes(code: string, enumNames: Set<string>): string {
   if (enumNames.size === 0) {
     return code;
   }
-  return (
-    code
-      // `| { instructionType: X.Y } & ParsedY<TProgram>`
-      .replace(
-        /(\|\s*\(?\{\s*)instructionType: (\w+)\.(\w+)/g,
-        (match, prefix: string, enumName: string, variantName: string) =>
-          enumNames.has(enumName)
-            ? `${prefix}instructionType: typeof ${enumName}.${variantName}`
-            : match,
-      )
-      // The same member once a formatter has wrapped it across lines.
-      .replace(
-        /instructionType: (\w+)\.(\w+);/g,
-        (match, enumName: string, variantName: string) =>
-          enumNames.has(enumName)
-            ? `instructionType: typeof ${enumName}.${variantName};`
-            : match,
-      )
-  );
+  return code
+    // `| { instructionType: X.Y } & ParsedY<TProgram>`
+    .replace(
+      /(\|\s*\(?\{\s*)instructionType: (\w+)\.(\w+)/g,
+      (match, prefix: string, enumName: string, variantName: string) =>
+        enumNames.has(enumName)
+          ? `${prefix}instructionType: typeof ${enumName}.${variantName}`
+          : match,
+    )
+    // The same member once a formatter has wrapped it across lines.
+    .replace(
+      /instructionType: (\w+)\.(\w+);/g,
+      (match, enumName: string, variantName: string) =>
+        enumNames.has(enumName)
+          ? `instructionType: typeof ${enumName}.${variantName};`
+          : match,
+    );
 }
 
 /**

@@ -15,7 +15,6 @@
     "**/out",
     "**/.next",
     "**/dist",
-    "**/.source",
     "**/node_modules",
     "packages/create-coda/template",
     "**/*.json",

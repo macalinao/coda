@@ -30,7 +30,6 @@
   "ignorePatterns": [
     "**/dist",
     "**/.next",
-    "**/.source",
     "**/out",
     "**/.turbo",
     "**/node_modules",

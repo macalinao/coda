@@ -11,18 +11,18 @@
       "clients/*"
     ],
     "catalog": {
-      "typescript": "^7.0.2",
+      "typescript": "^7.1.2",
       "@macalinao/tsconfig": "^4.0.0",
-      "@solana/kit": "^8.5.0",
-      "@solana/program-client-core": "^8.5.0",
-      "@types/bun": "~1.4.4",
-      "codama": "^1.11.0",
-      "@codama/nodes": "^1.11.0",
-      "@codama/nodes-from-anchor": "^1.5.6",
-      "@codama/renderers-core": "^1.4.1",
-      "@codama/visitors-core": "^1.11.0",
-      "ws": "^8.22.0",
-      "tsdown": "^0.23.1"
+      "@solana/kit": "^8.7.0",
+      "@solana/program-client-core": "^8.7.0",
+      "@types/bun": "~1.5.0",
+      "codama": "^1.11.1",
+      "@codama/nodes": "^1.11.1",
+      "@codama/nodes-from-anchor": "^1.5.7",
+      "@codama/renderers-core": "^1.4.2",
+      "@codama/visitors-core": "^1.11.1",
+      "ws": "^8.23.4",
+      "tsdown": "^0.23.13"
     }
   },
   "scripts": {
@@ -50,21 +50,21 @@
     "format": "oxfmt"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.2.0",
     "@size-limit/preset-small-lib": "14.3.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "oxfmt": "0.75.0",
-    "oxlint": "1.90.0",
-    "oxlint-tsgolint": "7.0.2005",
+    "lint-staged": "^17.7.1",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "oxlint-tsgolint": "7.1.2000",
     "size-limit": "14.3.0",
-    "tsdown": "^0.23.1",
-    "turbo": "^2.11.10",
+    "tsdown": "^0.23.13",
+    "turbo": "^2.11.17",
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
-    "wrangler": "^4.152.0"
+    "wrangler": "^4.177.0"
   },
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.4.5",
   "engines": {
     "node": ">=24",
     "bun": ">=1.4.2"
@@ -75,13 +75,12 @@
   "overrides": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "@codama/errors": "^1.11.0",
-    "@codama/nodes": "^1.11.0",
-    "@codama/renderers-core": "^1.4.1",
-    "@codama/visitors-core": "^1.11.0",
-    "js-yaml": "^4.3.2",
-    "brace-expansion": "^5.0.12",
-    "mdast-util-to-hast": "^13.2.1",
-    "baseline-browser-mapping": "^2.11.31"
+    "@codama/errors": "^1.11.1",
+    "@codama/nodes": "^1.11.1",
+    "@codama/renderers-core": "^1.4.2",
+    "@codama/visitors-core": "^1.11.1",
+    "brace-expansion": "^5.1.6",
+    "mdast-util-to-hast": "^13.2.2",
+    "baseline-browser-mapping": "^2.11.46"
   }
 }

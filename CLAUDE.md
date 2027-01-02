@@ -392,15 +392,15 @@ When writing documentation for Coda or generated clients:
 
 ## Documentation Site
 
-The `apps/docs/` folder contains the documentation site built with Fumadocs and Next.js 15. The structure follows the Fumadocs reference implementation in `vendor/fumadocs/apps/docs/`.
+The `apps/docs/` folder contains the documentation site built with Fumadocs and Next.js 16. The structure follows the Fumadocs reference implementation in `vendor/fumadocs/apps/docs/`.
 
 ### Tech Stack
 
-- **Framework**: Next.js 15 with App Router
+- **Framework**: Next.js 16 with App Router
 - **Documentation**: Fumadocs UI
 - **Styling**: Tailwind CSS v4 (no config file needed, uses @source directives)
-- **MDX**: Fumadocs MDX with Shiki syntax highlighting
-- **Themes**: Catppuccin Latte (light) / Catppuccin Mocha (dark) for code blocks
+- **MDX**: Fumadocs MDX with its default syntax highlighting (Highlights)
+- **Themes**: GitHub light and dark for code blocks (the Fumadocs default)
 - **Linting**: oxlint (via the shared root `.oxlintrc.json`)
 
 ### Development
@@ -422,7 +422,7 @@ bun run build   # Build for production
 ### Key Files
 
 - `src/app/layout.config.tsx` - Site branding and navigation
-- `source.config.ts` - MDX and syntax highlighting config
+- `src/lib/source.ts` - MDX collections and page source
 - `src/app/global.css` - Tailwind v4 imports with @source directives
 - `content/docs/` - Documentation content in MDX
 

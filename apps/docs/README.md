@@ -38,15 +38,15 @@ apps/docs/
 ## Configuration
 
 - **Layout**: Site configuration in `src/lib/layout.shared.tsx`
-- **MDX**: MDX processing in `source.config.ts`
+- **MDX**: MDX collections in `src/lib/source.ts`
 - **Styling**: Global styles in `src/app/global.css` (Tailwind v4)
 
 ## Technologies
 
-- **Framework**: Next.js 15 with App Router
+- **Framework**: Next.js 16 with App Router
 - **Documentation**: Fumadocs UI
 - **Styling**: Tailwind CSS v4
-- **MDX**: Fumadocs MDX with Shiki syntax highlighting
+- **MDX**: Fumadocs MDX with its default syntax highlighting (Highlights)
 - **Package Manager**: Bun
 
 ## Using the Cards Component
