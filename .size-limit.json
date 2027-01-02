@@ -247,6 +247,25 @@
     "limit": "10.5 KB"
   },
   {
+    "name": "squads-v4: one instruction",
+    "path": "clients/squads-v4/dist/index.js",
+    "import": "{ getProposalApproveInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "500 B"
+  },
+  {
+    "name": "squads-v4: entire client",
+    "path": "clients/squads-v4/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "12 KB"
+  },
+  {
     "name": "token-metadata: one instruction",
     "path": "clients/token-metadata/dist/index.js",
     "import": "{ getCreateInstruction }",
