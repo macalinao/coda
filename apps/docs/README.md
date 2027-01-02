@@ -43,10 +43,10 @@ apps/docs/
 
 ## Technologies
 
-- **Framework**: Next.js 15 with App Router
+- **Framework**: Next.js 16 with App Router
 - **Documentation**: Fumadocs UI
 - **Styling**: Tailwind CSS v4
-- **MDX**: Fumadocs MDX with Shiki syntax highlighting
+- **MDX**: Fumadocs MDX with its default syntax highlighting (Highlights)
 - **Package Manager**: Bun
 
 ## Using the Cards Component
