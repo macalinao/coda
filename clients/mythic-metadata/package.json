@@ -1,6 +1,6 @@
 {
   "name": "@solana-programs/mythic-metadata",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "TypeScript client for the Mythic Metadata program, which stores the public profiles of DAOs",
   "type": "module",
   "sideEffects": false,

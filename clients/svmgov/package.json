@@ -1,6 +1,6 @@
 {
   "name": "@solana-programs/svmgov",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "TypeScript client for the Solana validator governance program (svmgov)",
   "type": "module",
   "sideEffects": false,

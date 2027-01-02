@@ -1,6 +1,6 @@
 {
   "name": "@solana-programs/raydium-liquidity-locking",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "TypeScript client for the Raydium liquidity locking program (Burn & Earn)",
   "type": "module",
   "sideEffects": false,

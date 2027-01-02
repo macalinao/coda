@@ -1,5 +1,23 @@
 # @macalinao/codama-rename-visitor
 
+## 0.5.3
+
+### Patch Changes
+
+- 119a09f: Update dependencies to their latest versions that are at least 7 days old.
+  
+  - **Codama**: `codama` `^1.11.1`, `@codama/nodes-from-anchor` `^1.5.7`,
+    `@codama/renderers-core` `^1.4.2`, `@codama/renderers-js` `^2.9.1`, and
+    `@codama/renderers-rust` `^3.2.1`. Enums whose variants have custom
+    discriminators now encode those values instead of numbering the variants from
+    zero. The clients in this repository are generated without any change.
+  - **Solana**: `@solana-program/token` `^0.19.0`, `@solana-program/token-2022`
+    `^0.21.0`, and `@solana/sysvars` `^8.7.0`.
+  - **CLI**: `glob` `^15.0.15`, `commander` `^15.1.0`, and `ws` `^8.23.4`, which
+    fixes four denial-of-service vulnerabilities.
+  - **`create-coda`**: new projects use TypeScript `^7.1.2`, oxlint `1.100.0`, and
+    oxlint-tsgolint `7.1.2000`.
+
 ## 0.5.2
 
 ### Patch Changes

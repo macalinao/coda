@@ -1,6 +1,6 @@
 {
   "name": "@solana-programs/raydium-cp-swap",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "TypeScript client for the Raydium constant product AMM program (CPMM)",
   "type": "module",
   "sideEffects": false,
