@@ -39,8 +39,8 @@
     "@solana/kit": "*",
     "@solana/program-client-core": "*",
     "@types/bun": "catalog:",
-    "oxlint": "1.90.0",
-    "oxlint-tsgolint": "7.0.2005",
-    "typescript": "^7.0.2"
+    "oxlint": "1.100.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "typescript": "^7.1.2"
   }
 }

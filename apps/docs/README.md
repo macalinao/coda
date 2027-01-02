@@ -38,7 +38,7 @@ apps/docs/
 ## Configuration
 
 - **Layout**: Site configuration in `src/lib/layout.shared.tsx`
-- **MDX**: MDX processing in `source.config.ts`
+- **MDX**: MDX collections in `src/lib/source.ts`
 - **Styling**: Global styles in `src/app/global.css` (Tailwind v4)
 
 ## Technologies

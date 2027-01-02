@@ -416,7 +416,7 @@ bun run build   # Build for production
 ### Key Files
 
 - `src/app/layout.config.tsx` - Site branding and navigation
-- `source.config.ts` - MDX and syntax highlighting config
+- `src/lib/source.ts` - MDX collections and page source
 - `src/app/global.css` - Tailwind v4 imports with @source directives
 - `content/docs/` - Documentation content in MDX
 
