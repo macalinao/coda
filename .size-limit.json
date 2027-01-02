@@ -228,6 +228,25 @@
     "limit": "18 KB"
   },
   {
+    "name": "raydium-liquidity-locking: one instruction",
+    "path": "clients/raydium-liquidity-locking/dist/index.js",
+    "import": "{ getCollectCpFeesInstruction }",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "1.0 KB"
+  },
+  {
+    "name": "raydium-liquidity-locking: entire client",
+    "path": "clients/raydium-liquidity-locking/dist/index.js",
+    "ignore": [
+      "@solana/kit",
+      "@solana/program-client-core"
+    ],
+    "limit": "4.5 KB"
+  },
+  {
     "name": "spl-governance: one instruction",
     "path": "clients/spl-governance/dist/index.js",
     "import": "{ getCastVoteInstruction }",

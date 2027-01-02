@@ -243,6 +243,23 @@
         "@solana/program-client-core": "^8.5.0",
       },
     },
+    "clients/raydium-liquidity-locking": {
+      "name": "@solana-programs/raydium-liquidity-locking",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@macalinao/coda": "workspace:^",
+        "@macalinao/tsconfig": "catalog:",
+        "@solana/kit": "catalog:",
+        "@solana/program-client-core": "catalog:",
+        "@types/bun": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+      },
+      "peerDependencies": {
+        "@solana/kit": "^8.5.0",
+        "@solana/program-client-core": "^8.5.0",
+      },
+    },
     "clients/spl-governance": {
       "name": "@solana-programs/spl-governance",
       "version": "0.6.2",
@@ -1019,6 +1036,8 @@
     "@solana-programs/orca-whirlpools": ["@solana-programs/orca-whirlpools@workspace:clients/orca-whirlpools"],
 
     "@solana-programs/quarry": ["@solana-programs/quarry@workspace:clients/quarry"],
+
+    "@solana-programs/raydium-liquidity-locking": ["@solana-programs/raydium-liquidity-locking@workspace:clients/raydium-liquidity-locking"],
 
     "@solana-programs/spl-governance": ["@solana-programs/spl-governance@workspace:clients/spl-governance"],
 
